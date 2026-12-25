@@ -1,0 +1,1197 @@
+@font-face {
+  font-family: 'GBAPixel12';
+  src: url('/assets/fonts/gba_pixel_12.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'GBAPixel14';
+  src: url('/assets/fonts/gba_pixel_14.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  border-radius: 0 !important;
+  image-rendering: pixelated;
+  font-family: 'GBAPixel12', monospace;
+  font-weight: normal !important;
+}
+
+/* === Exact Integer-Multiple GBA Pixel Typography Tiers (ZERO 12px/14px tiny text!) === */
+/* 24px = 2.00x of GBAPixel12 | 28px = 2.00x of GBAPixel14 | 36px = 3.00x of GBAPixel12 | 48px = 4.00x of GBAPixel12 */
+.px-24 {
+  font-family: 'GBAPixel12', monospace;
+  font-size: 24px;
+  line-height: 1.3;
+}
+
+.px-28 {
+  font-family: 'GBAPixel14', monospace;
+  font-size: 28px;
+  line-height: 1.25;
+}
+
+.px-36 {
+  font-family: 'GBAPixel12', monospace;
+  font-size: 36px;
+  line-height: 1.42;
+}
+
+.px-48 {
+  font-family: 'GBAPixel12', monospace;
+  font-size: 48px;
+  line-height: 1.25;
+}
+
+:root {
+  --fe-blue-bg: #1c2d52;
+  --fe-blue-dark: #121d38;
+  --fe-gold: #e6c670;
+  --fe-white: #f2ead8;
+  --fe-lime: #78d878;
+  --poke-ink: #26221c;
+  --poke-ink-sub: #585044;
+  --poke-shadow-light: #cfc5ae;
+  --fe-shadow-dark: #0c101e;
+  --hp-green: #48c462;
+  --hp-amber: #dca232;
+  --hp-red: #d83c34;
+  --exp-cyan: #54b4d8;
+}
+
+html,
+body {
+  width: 100vw;
+  height: 100vh;
+  background: #121418;
+  color: var(--poke-ink);
+  font-family: 'GBAPixel12', monospace;
+  font-size: 24px;
+  line-height: 1.3;
+  overflow: hidden;
+}
+
+.pixel-img,
+img {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* === Centered Focal-Zone GBA/NDS Tactical Console Frame (Eliminates Wide-Monitor Edge Scatter!) === */
+#game-viewport {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at center, #22201c 0%, #0e0d0c 100%);
+  overflow: hidden;
+}
+
+#console-shell {
+  width: min(100vw, 1320px);
+  height: min(100vh, 860px);
+  display: flex;
+  flex-direction: row;
+  background: #16181c;
+  border: 4px solid #b8944a;
+  box-shadow:
+    0 0 0 4px #0a0a0c,
+    0 18px 48px rgba(0, 0, 0, 0.82);
+  overflow: hidden;
+}
+
+#gba-sidebar {
+  width: 342px;
+  height: 100%;
+  flex-shrink: 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      #1a243b 0px,
+      #1a243b 4px,
+      #141c2e 4px,
+      #141c2e 8px
+    );
+  border-right: 4px solid #0c0e14;
+  box-shadow: inset -3px 0 0 #b8944a;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 5px;
+  overflow: hidden;
+  z-index: 20;
+}
+
+#map-stage {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  background: #18281c;
+  overflow: hidden;
+}
+
+#diorama-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#ui-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+#ui-layer .interactive {
+  pointer-events: auto;
+}
+
+/* === 4 Authentic GBA Reference Frames (Matching Fire Emblem GBA & Pokémon Emerald!) === */
+
+/* 1. Fire Emblem GBA Royal Blue + Gold Trim Stat Box (Images 1 & 2) */
+.fe-blue-panel {
+  background: transparent;
+  color: var(--fe-white);
+  border-style: solid;
+  border-width: 12px;
+  border-image: url('/assets/ui/fe_royal_blue.png') 15 fill stretch;
+  text-shadow: 2px 2px 0 var(--fe-shadow-dark);
+}
+
+/* 2. Pokémon Emerald Teal-Mint Rim + Pure Crisp White Speech/Info Box (Images 5 & 6) */
+.poke-white-box {
+  background: transparent;
+  color: var(--poke-ink);
+  border-style: solid;
+  border-width: 14px;
+  border-image: url('/assets/ui/poke_white_teal.png') 15 fill stretch;
+  text-shadow: 2px 2px 0 var(--poke-shadow-light);
+}
+
+/* 3. Pokémon Emerald Sapphire-Blue Rim + Pure Crisp White 2x2 Command Box (Image 3 Right) */
+.poke-cmd-box {
+  background: transparent;
+  color: var(--poke-ink);
+  border-style: solid;
+  border-width: 12px;
+  border-image: url('/assets/ui/poke_cmd_white.png') 15 fill stretch;
+  text-shadow: 2px 2px 0 var(--poke-shadow-light);
+}
+
+/* 4. Pokémon Emerald Rich Teal Battle Text Box (Image 3 Left & Image 4) */
+.poke-emerald-box {
+  background: transparent;
+  color: #f8fcf8;
+  border-style: solid;
+  border-width: 14px;
+  border-image: url('/assets/ui/poke_emerald_teal.png') 15 fill stretch;
+  text-shadow: 2px 2px 0 #143832;
+}
+
+/* Warm Antique Parchment Plaque (for Nameplates & Headers) */
+.fe-parchment-box {
+  background: transparent;
+  color: #241a10;
+  border-style: solid;
+  border-width: 12px;
+  border-image: url('/assets/ui/fe_parchment.png') 15 fill stretch;
+  text-shadow: 2px 2px 0 #d8cca8;
+}
+
+/* === Authentic GBA Pixel Buttons (24px Crisp Text!) === */
+.poke-btn {
+  background: transparent;
+  color: var(--poke-ink);
+  border-style: solid;
+  border-width: 8px;
+  border-image: url('/assets/ui/fe_btn_cream.png') 12 fill stretch;
+  padding: 2px 8px;
+  font-family: 'GBAPixel12', monospace;
+  font-size: 24px;
+  line-height: 1.15;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-shadow: 2px 2px 0 #dcd0b0;
+}
+
+.poke-btn:hover:not(:disabled),
+.poke-btn.active {
+  border-image: url('/assets/ui/btn_hover.png') 9 fill stretch;
+  color: #103060;
+  text-shadow: 2px 2px 0 #dceeff;
+}
+
+.poke-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+}
+
+.poke-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.poke-btn-blue {
+  border-image: url('/assets/ui/btn_blue.png') 9 fill stretch;
+  color: #ffffff !important;
+  text-shadow: 2px 2px 0 #102448;
+}
+
+.poke-btn-green {
+  border-image: url('/assets/ui/btn_green.png') 9 fill stretch;
+  color: #ffffff !important;
+  text-shadow: 2px 2px 0 #10301c;
+}
+
+.poke-btn-red {
+  border-image: url('/assets/ui/btn_red.png') 9 fill stretch;
+  color: #ffffff !important;
+  text-shadow: 2px 2px 0 #481010;
+}
+
+.poke-btn-sm {
+  border-width: 6px;
+  padding: 1px 6px;
+  font-size: 20px;
+  line-height: 1.1;
+  gap: 3px;
+}
+
+.sb-mini-tags {
+  display: flex;
+  gap: 3px;
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+
+.sb-mini-tags .type-tag,
+.sb-mini-tags .hm-tag {
+  font-size: 18px;
+  padding: 1px 4px;
+  line-height: 1.05;
+  flex-shrink: 0;
+}
+
+.sb-detail-stage {
+  height: 148px;
+  min-height: 148px;
+  max-height: 148px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+/* === GBA Cursors (Matching Image 3 Black `▶` & Images 4/6 Bouncing Red `▼`!) === */
+.px-cursor-r {
+  width: 14px;
+  height: 20px;
+  display: inline-block;
+  flex-shrink: 0;
+  background: url('/assets/ui/cursor_right.png') center / contain no-repeat;
+}
+
+.px-cursor-blank {
+  width: 14px;
+  height: 20px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+@keyframes pokeBounce {
+  0%, 49% { transform: translateY(0); }
+  50%, 100% { transform: translateY(4px); }
+}
+
+.px-cursor-down {
+  width: 22px;
+  height: 20px;
+  display: inline-block;
+  vertical-align: baseline;
+  margin-left: 6px;
+  background: url('/assets/ui/cursor_down.png') center / contain no-repeat;
+  animation: pokeBounce 0.6s steps(1) infinite;
+}
+
+/* === GBA Type & HM Pixel Badges (24px Crisp 2x Scale!) === */
+.type-tag {
+  display: inline-block;
+  padding: 1px 6px;
+  font-family: 'GBAPixel12', monospace;
+  font-size: 24px;
+  line-height: 1.05;
+  color: #ffffff;
+  border: 2px solid #181c20;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.28);
+  text-shadow: 2px 2px 0 #141414;
+}
+
+.hm-tag {
+  display: inline-block;
+  padding: 1px 5px;
+  font-family: 'GBAPixel12', monospace;
+  font-size: 24px;
+  line-height: 1.05;
+  color: #ffffff;
+  border: 2px solid #141820;
+  text-shadow: 2px 2px 0 #101418;
+}
+
+/* === Segmented GBA HP & EXP Bars (Matching Image 3 `HP [======] 190/190`!) === */
+.gba-hp-plate {
+  background: #202824;
+  border: 2px solid #101414;
+  padding: 3px 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gba-hp-label {
+  font-family: 'GBAPixel12', monospace;
+  font-size: 24px;
+  line-height: 1;
+  color: #f8b828;
+  text-shadow: 2px 2px 0 #000000;
+}
+
+.gba-hp-track {
+  flex: 1;
+  height: 12px;
+  background: #3c4844;
+  border: 2px solid #101614;
+}
+
+.gba-hp-fill {
+  height: 100%;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.38) 0 3px, transparent 3px),
+    repeating-linear-gradient(90deg, transparent 0 6px, rgba(16, 22, 20, 0.45) 6px 7px);
+}
+
+.gba-exp-bar {
+  height: 6px;
+  background: #182438;
+  border: 1px solid #0c1420;
+  width: 100%;
+}
+
+.gba-exp-fill {
+  height: 100%;
+  background: var(--exp-cyan);
+}
+
+/* === Fire Emblem GBA Two-Column Stat Table with Gauge Bars (Images 1 & 2!) === */
+.fe-stat-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 10px;
+  row-gap: 4px;
+}
+
+.fe-stat-cell {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 1px;
+  border-bottom: 3px solid #162a64;
+}
+
+.fe-stat-gauge {
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  height: 3px;
+  background: #68b0ff;
+}
+
+.fe-stat-lbl {
+  color: var(--fe-gold);
+  font-size: 24px;
+}
+
+.fe-stat-val {
+  color: var(--fe-white);
+  font-size: 24px;
+}
+
+.fe-stat-val.boosted {
+  color: var(--fe-lime);
+}
+
+/* === Pokémon Emerald `BATTLE MOVES` Clean Row List (Image 5!) === */
+.gba-move-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.gba-move-row {
+  background: #cce8e4;
+  color: var(--poke-ink);
+  border: 2px solid #284858;
+  padding: 2px 5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  text-shadow: 2px 2px 0 #e4f4f0;
+  font-size: 20px;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* === Pokémon Emerald Pure-White `2x2` Command Grid (Image 3 Right: `▶战斗 背包 / 宝可梦 逃跑`!) === */
+.poke-2x2-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 6px;
+  row-gap: 6px;
+}
+
+.poke-2x2-item {
+  background: transparent;
+  border: none;
+  color: var(--poke-ink);
+  font-family: 'GBAPixel14', monospace;
+  font-size: 26px;
+  line-height: 1.15;
+  text-shadow: 2px 2px 0 var(--poke-shadow-light);
+  padding: 2px 2px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  text-align: left;
+  white-space: nowrap;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.poke-2x2-item:hover,
+.poke-2x2-item.selected {
+  color: #102438;
+}
+
+/* === Sidebar Portrait Frame (Striped GBA Summary Window, Image 5!) === */
+.gba-striped-mug {
+  width: 64px;
+  height: 64px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      #f4f8f4 0px,
+      #f4f8f4 4px,
+      #e0ece4 4px,
+      #e0ece4 8px
+    );
+  border: 3px solid #202830;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.gba-striped-mug img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
+/* Compact Free-Roam 5-Column Party Icon Strip (Zero Scrollbar — Fits 10–15 Companions at Once!) */
+.sb-party-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 3px;
+  overflow: hidden;
+}
+
+.sb-party-chip {
+  position: relative;
+  background: #1a3474;
+  border: 2px solid #5880c8;
+  height: 40px;
+  padding: 1px 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #ffffff;
+  font-size: 16px;
+  text-shadow: 1px 1px 0 #0c1630;
+  overflow: hidden;
+}
+
+.sb-party-chip img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.sb-party-lv {
+  position: absolute;
+  right: 2px;
+  bottom: 0px;
+  font-size: 14px;
+  line-height: 1;
+  color: #ffe878;
+  background: rgba(12, 18, 36, 0.78);
+  padding: 0 2px;
+}
+
+.sb-party-chip:hover,
+.sb-party-chip.selected {
+  background: #2c52a8;
+  border-color: var(--fe-gold);
+}
+
+/* === Upper-Right Tactical Dock (Holds Action Menus, Attack Target Info & Prompts — ZERO Center Occlusion!) === */
+.top-right-tactical-dock {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 356px;
+  max-width: calc(100% - 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 21;
+}
+
+/* === Centered Lower-Focal Dialogue Stage (STRICT FIXED 752×176px — Zero Size Jumping Across Pages!) === */
+.fe-dialogue-strip {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 14px;
+  width: min(752px, calc(100% - 24px));
+  height: 176px;
+  min-height: 176px;
+  max-height: 176px;
+  padding: 8px 12px;
+  background: rgba(14, 20, 32, 0.82);
+  border: 3px solid #101622;
+  box-shadow: 6px 6px 0 rgba(8, 12, 20, 0.65);
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  cursor: pointer;
+  overflow: hidden;
+  z-index: 25;
+}
+
+.fe-dialogue-strip.side-right {
+  flex-direction: row-reverse;
+}
+
+/* === Tactics Ogre / Fire Emblem Historical Chronicle Scroll (EXACT SAME 752×176px Frame as Dialogue Strip!) === */
+.fe-chronicle-plaque {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 14px;
+  width: min(752px, calc(100% - 24px));
+  height: 176px;
+  min-height: 176px;
+  max-height: 176px;
+  padding: 12px 20px;
+  background: linear-gradient(180deg, rgba(16, 22, 42, 0.96), rgba(10, 14, 28, 0.96));
+  border: 4px solid #d8b458;
+  box-shadow:
+    inset 0 0 0 3px #2c2414,
+    8px 8px 0 rgba(6, 8, 16, 0.78);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 25;
+}
+
+.fe-chronicle-text {
+  font-family: 'GBAPixel12', monospace;
+  font-size: 30px;
+  line-height: 1.44;
+  color: #f8f0d8;
+  text-shadow: 3px 3px 0 #0c1020;
+  white-space: pre-line;
+  height: 96px;
+  overflow: hidden;
+}
+
+.fe-choice-dock {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 198px;
+  width: min(700px, calc(100% - 36px));
+  padding: 10px 14px;
+  background: rgba(18, 36, 84, 0.96);
+  border: 4px solid #f0d070;
+  box-shadow:
+    inset 0 0 0 2px #10204c,
+    6px 6px 0 rgba(8, 12, 24, 0.75);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 28;
+}
+
+.fe-choice-header {
+  font-family: 'GBAPixel12', monospace;
+  font-size: 24px;
+  color: #ffd868;
+  text-shadow: 2px 2px 0 #101830;
+  border-bottom: 2px solid #4868b0;
+  padding-bottom: 4px;
+}
+
+.fe-choice-btn {
+  width: 100%;
+  text-align: left;
+  padding: 7px 10px;
+  background: #f4f8f4;
+  color: #182830;
+  border: 3px solid #284048;
+  font-family: 'GBAPixel12', monospace;
+  font-size: 24px;
+  line-height: 1.3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.fe-choice-btn.selected,
+.fe-choice-btn:hover {
+  background: #fff2b2;
+  border-color: #d83020;
+  color: #141820;
+}
+
+.fe-mugshot-stage {
+  width: 144px;
+  height: 144px;
+  background: #e8dcc0;
+  border: 4px solid #1c1814;
+  box-shadow:
+    inset 0 0 0 3px #c8a050,
+    inset 0 0 0 5px #f8f0dc;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.fe-mugshot-stage img {
+  width: 134px;
+  height: 134px;
+  object-fit: contain;
+}
+
+.fe-dialogue-strip.side-right .fe-mugshot-stage img {
+  transform: scaleX(-1);
+}
+
+.fe-speech-column {
+  flex: 1;
+  min-width: 0;
+  height: 156px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+}
+
+.fe-dialogue-strip.side-right .fe-speech-column {
+  align-items: flex-end;
+}
+
+.fe-nameplate-bar {
+  width: 100%;
+  height: 36px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: -4px;
+  z-index: 2;
+}
+
+.fe-dialogue-strip.side-right .fe-nameplate-bar {
+  flex-direction: row-reverse;
+}
+
+.fe-nameplate {
+  background: #224292;
+  color: var(--fe-gold);
+  border: 3px solid #181c2c;
+  box-shadow: inset 0 0 0 2px #d8b458;
+  padding: 2px 16px;
+  font-family: 'GBAPixel14', monospace;
+  font-size: 26px;
+  line-height: 1.15;
+  white-space: nowrap;
+  text-shadow: 2px 2px 0 #0e1630;
+}
+
+.fe-speech-box {
+  width: 100%;
+  height: 122px;
+  min-height: 122px;
+  max-height: 122px;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.fe-speech-text {
+  width: 100%;
+  font-family: 'GBAPixel12', monospace;
+  font-size: 30px;
+  line-height: 1.44;
+  color: var(--poke-ink);
+  text-shadow: 2px 2px 0 var(--poke-shadow-light);
+  white-space: pre-line;
+  overflow: hidden;
+}
+
+/* === Pokémon Emerald Centered Lower-Focal Battle Box (STRICT FIXED 720×106px — Never Jumps Size!) === */
+.emerald-battle-box {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 84px;
+  width: min(720px, calc(100% - 28px));
+  height: 106px;
+  min-height: 106px;
+  max-height: 106px;
+  padding: 6px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  overflow: hidden;
+  z-index: 22;
+  box-shadow: 6px 6px 0 rgba(8, 12, 20, 0.65);
+}
+
+/* === Tactics Ogre / HOMM5 / Shining Force Bottom Speed Initiative Order Bar === */
+.initiative-timeline-bar {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 8px;
+  max-width: calc(100% - 16px);
+  padding: 5px 10px;
+  background: rgba(16, 28, 56, 0.95);
+  border: 3px solid #d8b458;
+  box-shadow:
+    inset 0 0 0 2px #101c38,
+    0 5px 0 rgba(8, 12, 20, 0.78);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 21;
+}
+
+.init-label-badge {
+  background: #142248;
+  border: 2px solid #6890d8;
+  color: var(--fe-gold);
+  padding: 4px 6px;
+  font-size: 24px;
+  line-height: 1.05;
+  text-shadow: 2px 2px 0 #0a1024;
+  white-space: nowrap;
+}
+
+.init-slots-track {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.init-unit-card {
+  position: relative;
+  width: 54px;
+  height: 58px;
+  border: 3px solid #5888d8;
+  background: #163878;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 2px 3px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.init-unit-card.team-player {
+  background: linear-gradient(180deg, #1c54b8 0%, #123478 100%);
+  border-color: #78c8ff;
+}
+
+.init-unit-card.team-ally {
+  background: linear-gradient(180deg, #1c7848 0%, #124c2c 100%);
+  border-color: #88f0b0;
+}
+
+.init-unit-card.team-enemy {
+  background: linear-gradient(180deg, #9c2024 0%, #601216 100%);
+  border-color: #ff8880;
+}
+
+.init-unit-card.is-boss {
+  border-color: #ffd848;
+}
+
+.init-unit-card.is-current {
+  width: 62px;
+  height: 62px;
+  border-color: #ffe048;
+  box-shadow:
+    0 0 0 2px #101828,
+    inset 0 0 0 2px #fff4a8;
+  transform: translateY(-2px);
+}
+
+.init-unit-card:hover {
+  outline: 3px solid #78f4ff;
+  outline-offset: 1px;
+}
+
+.init-unit-card img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+
+.init-unit-card.is-current img {
+  width: 46px;
+  height: 46px;
+}
+
+.init-mini-hp {
+  width: 100%;
+  height: 5px;
+  background: #101820;
+  border: 1px solid #080c10;
+}
+
+.init-mini-hp-fill {
+  height: 100%;
+}
+
+.init-spd-pip {
+  position: absolute;
+  top: 1px;
+  right: 2px;
+  font-size: 12px;
+  line-height: 1;
+  padding: 1px 2px;
+  background: rgba(12, 18, 28, 0.85);
+  color: #ffe068;
+}
+
+/* === Title Screen & Starter Setup === */
+.title-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32px 28px 44px;
+}
+
+.title-banner {
+  padding: 14px 36px;
+  text-align: center;
+}
+
+.setup-modal {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 18, 30, 0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 16px;
+  z-index: 30;
+}
+
+.starter-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(268px, 336px));
+  gap: 14px;
+}
+
+.starter-card {
+  padding: 8px 10px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.starter-card.selected {
+  outline: 4px solid #f8c830;
+  outline-offset: -4px;
+}
+
+.starter-card.focus-ring {
+  outline: 4px dashed #f04028;
+  outline-offset: 2px;
+}
+
+.evo-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      #f4f8f4 0px,
+      #f4f8f4 4px,
+      #e0ece4 4px,
+      #e0ece4 8px
+    );
+  border: 3px solid #283838;
+  height: 78px;
+  padding: 4px;
+}
+
+.evo-strip img {
+  max-height: 66px;
+}
+
+/* === Full-Screen GBA Summary / Bag / Map / Dex Screen (Modeled on Image 2 & Image 5!) === */
+.gba-summary-screen {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      #203878 0px,
+      #203878 4px,
+      #1b3068 4px,
+      #1b3068 8px
+    );
+  display: flex;
+  flex-direction: column;
+  z-index: 28;
+}
+
+.gba-summary-topbar {
+  background: linear-gradient(90deg, #7838a8 0%, #9850c8 55%, #e8dce8 56%, #f4ecf4 100%);
+  border-bottom: 4px solid #181424;
+  padding: 6px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.gba-page-dots {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.gba-dot {
+  width: 14px;
+  height: 14px;
+  background: #482068;
+  border: 2px solid #201030;
+}
+
+.gba-dot.active {
+  background: #ffffff;
+}
+
+.gba-summary-body {
+  flex: 1;
+  min-height: 0;
+  padding: 12px 16px;
+  display: grid;
+  grid-template-columns: 0.92fr 1.15fr;
+  gap: 14px;
+}
+
+/* Image 5 Left Mint-Green Pokemon Profile Card */
+.gba-mint-profile {
+  background: #88d8a8;
+  border: 4px solid #1c382c;
+  box-shadow: inset 0 0 0 3px #b8f0cc;
+  padding: 10px 12px;
+  color: #203028;
+  text-shadow: 2px 2px 0 #c8f0d8;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+
+.gba-hero-sprite-stage {
+  height: 132px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      #f8fcf8 0px,
+      #f8fcf8 4px,
+      #e0ece4 4px,
+      #e0ece4 8px
+    );
+  border: 3px solid #284038;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gba-hero-sprite-stage img {
+  max-width: 112px;
+  max-height: 112px;
+}
+
+.list-scroll {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+}
+
+.gba-slot-row {
+  background: #f4fcf8;
+  color: var(--poke-ink);
+  border: 3px solid #284048;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 24px;
+  text-shadow: 2px 2px 0 var(--poke-shadow-light);
+}
+
+.gba-slot-row.selected {
+  background: #fff4b8;
+  border-color: #d82820;
+}
+
+.dex-grid {
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  padding: 4px;
+}
+
+.dex-slot {
+  background: #f4fcf8;
+  border: 3px solid #284048;
+  padding: 6px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 24px;
+  color: var(--poke-ink);
+  text-shadow: 2px 2px 0 var(--poke-shadow-light);
+  cursor: pointer;
+}
+
+.dex-slot.selected {
+  background: #fff4b8;
+  border-color: #d82820;
+}
+
+.dex-slot.unknown {
+  background: #b8c8c0;
+}
+
+.dex-slot.unknown img {
+  filter: brightness(0) opacity(0.32);
+}
+
+.center-modal-wrap {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 18, 28, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 26;
+}
+
+.retro-toast {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 18px;
+  font-size: 24px;
+  z-index: 40;
+  max-width: min(760px, 92%);
+  text-align: center;
+}
+
+/* === 100% Pure-Keyboard Navigation Focus Highlights === */
+#gba-sidebar.kb-focused {
+  box-shadow:
+    inset 0 0 0 3px #ffe048,
+    4px 0 0 #0c1428;
+}
+
+.kb-focus-target {
+  outline: 3px solid #ffe048 !important;
+  outline-offset: 1px;
+  box-shadow:
+    0 0 0 3px #d82820,
+    inset 0 0 0 2px rgba(255, 240, 136, 0.75) !important;
+  position: relative;
+  z-index: 3;
+}
+
+.poke-btn.kb-focus-target,
+.poke-2x2-item.kb-focus-target {
+  background-color: #fff4b0 !important;
+  color: #141c24 !important;
+  text-shadow: none !important;
+}
+
+.sb-party-chip.kb-focus-target {
+  background: #3a68c8 !important;
+  border-color: #ffe048 !important;
+}
+
+.setup-diff-focus {
+  outline: 4px dashed #f04028;
+  outline-offset: 2px;
+}

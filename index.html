@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>宝可梦战棋：白金神奥传 | GBA 像素战棋</title>
+  <link rel="preload" href="./assets/fonts/gba_pixel_12.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="preload" href="./assets/fonts/gba_pixel_14.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="stylesheet" href="./src/ui/styles.css" />
+</head>
+<body>
+  <main id="game-viewport">
+    <div id="console-shell">
+      <aside id="gba-sidebar" class="hidden"></aside>
+      <section id="map-stage">
+        <canvas id="diorama-canvas"></canvas>
+        <div id="ui-layer"></div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>
