@@ -144,19 +144,6 @@ export const BOOK2_MAPS: SinnohMapDef[] = [
         arena: { minX: 19, maxX: 48, minY: 11, maxY: 31 },
         heroBattlePos: { x: 22, y: 23, facing: 1 },
         enemyTactic: 'ambush_surge',
-        splitKind: 'terrain_divide',
-        splitBrief: '风车引水渠将战场一分为二：主阵由西岸陆桥突进，奇袭翼自上游渡渠至河东北坡花甸侧击！',
-        splitGroups: [
-          {
-            label: '河东北坡渡水奇袭翼',
-            x: 35,
-            y: 13,
-            facing: 2,
-            companionIds: ['grass_atu', 'grass_ahan', 'cangya_riolu'],
-            preferArchetypes: ['flier', 'striker'],
-            shareRatio: 0.42,
-          },
-        ],
         objective: {
           kind: 'assassinate',
           title: '越过风车水渠封锁，直接击破东侧导电高台上的「冥王」',
@@ -510,28 +497,6 @@ export const BOOK2_MAPS: SinnohMapDef[] = [
         arena: { minX: 15, maxX: 43, minY: 12, maxY: 32 },
         heroBattlePos: { x: 28, y: 24, facing: 0 },
         enemyTactic: 'pincer',
-        splitKind: 'terrain_divide',
-        splitBrief: '参天古木将密林隔为三处林间空地：主阵守中央苗圃，东西两哨分扼林径阻敌三路渗透！',
-        splitGroups: [
-          {
-            label: '西苔林护卫哨',
-            x: 18,
-            y: 27,
-            facing: 0,
-            companionIds: ['grass_ahan', 'tiequan_machop'],
-            preferArchetypes: ['tank', 'striker'],
-            shareRatio: 0.3,
-          },
-          {
-            label: '东古道游击哨',
-            x: 41,
-            y: 26,
-            facing: 0,
-            companionIds: ['duanfeng', 'grass_atu'],
-            preferArchetypes: ['flier', 'striker'],
-            shareRatio: 0.3,
-          },
-        ],
         objective: {
           kind: 'defend_turns',
           title: '与菜种并肩守住中央古泉苗圃 13 回合',
@@ -904,7 +869,7 @@ export const BOOK2_MAPS: SinnohMapDef[] = [
             pokemonDexPortrait: 92,
             side: 'left',
             focusActor: 'ally_yedeng',
-            text: '（用一缕紫烟扶正被银河逃兵撞歪的银烛台，瞥了你们一眼）啧，又来一拨踩脏地毯的活人。前面那几个穿太空服的蠢货乱翻老爷的保险柜，把宅子顶楼那位真凶婆娘吵醒了。',
+            text: '（你们刚迈进洋馆门槛，一阵阴冷紫雾猛地合拢两侧雕花回廊门，将走在队列两翼的同伴隔进了【西烛台廊】与【东藏书廊】！）……啧，宅子里的迷魂阵连你们的人也拆散了？别慌，顺两侧传送镜面就能往北厅汇合。',
           },
           {
             charId: 'fantina',
@@ -1309,6 +1274,14 @@ export const BOOK2_MAPS: SinnohMapDef[] = [
         badgeReward: { id: 'forest', name: '森林战章' },
         introDialogue: [
           {
+            charId: 'riley',
+            speakerName: '断风 (飞天螳螂)',
+            pokemonDexPortrait: 123,
+            side: 'left',
+            focusActor: 'hero_trainer',
+            text: '（在街角矮檐上按了按右镰）按攻城前咱们分好的三路阵位——大楼中庭埋了红雷，你领中路正街压阵，我带飞翼走【北钟楼巷】，铁拳带重步走【南暗渠街】，三路齐上石阶破她的铁笼！',
+          },
+          {
             charId: 'jupiter',
             side: 'right',
             focusActor: 'eterna_jupiter',
@@ -1504,6 +1477,7 @@ export const BOOK2_MAPS: SinnohMapDef[] = [
       m.rect(38, 7, 44, 25, 'galactic_floor', 2);
       m.rect(38, 9, 38, 11, 'stairs', 1);
       m.rect(38, 20, 38, 22, 'stairs', 1);
+      m.rect(44, 22, 44, 24, 'stairs', 1);
       m.rect(45, 10, 52, 20, 'galactic_floor', 3);
       m.rect(45, 14, 45, 16, 'stairs', 2);
       m.building(48, 6, 4, 3, 'galactic_tower');
@@ -1667,6 +1641,14 @@ export const BOOK2_MAPS: SinnohMapDef[] = [
           },
         ],
         introDialogue: [
+          {
+            charId: 'riley',
+            speakerName: '断风 (飞天螳螂)',
+            pokemonDexPortrait: 123,
+            side: 'left',
+            focusActor: 'hero_trainer',
+            text: '（纵身跃出西侧桥栏，在半空稳住双翼）桥面太窄挤不开！阿土、夜灯随老夫编为【栏外飞翼侧击组】贴西崖空中护航，你带陆地同伴顺主桥面往南冲！',
+          },
           {
             charId: 'volkner',
             speakerName: '雷牙 (勒克猫)',
@@ -1900,6 +1882,14 @@ export const BOOK2_MAPS: SinnohMapDef[] = [
           },
         ],
         introDialogue: [
+          {
+            charId: 'blacksmith',
+            speakerName: '阿憨 (大牙狸)',
+            pokemonDexPortrait: 399,
+            side: 'left',
+            focusActor: 'hero_trainer',
+            text: '（刚冲进沙窟口，头顶爆破震松的钟乳岩轰然塌落，烟尘将搜救支队隔进了【南主洞口】与【东、西两条暗穴】！）大伙都没伤着吧？！别乱，分头顺三条岔道往中央石笋合拢救那只小圆陆鲨！',
+          },
           {
             charId: 'grunt_m',
             speakerName: '银河掘矿头目',
@@ -2207,19 +2197,6 @@ export const BOOK2_MAPS: SinnohMapDef[] = [
         arena: { minX: 13, maxX: 43, minY: 11, maxY: 31 },
         heroBattlePos: { x: 18, y: 22, facing: 1 },
         enemyTactic: 'phalanx',
-        splitKind: 'terrain_divide',
-        splitBrief: '天冠断崖将防线分为西洞口与北侧二层覆雪高台：上下两阵互成掎角阻截赤日重装密集方阵！',
-        splitGroups: [
-          {
-            label: '北覆雪二层高台翼',
-            x: 25,
-            y: 13,
-            facing: 2,
-            companionIds: ['star_ralts', 'leiya_luxio', 'grass_aming'],
-            preferArchetypes: ['artillery', 'striker'],
-            shareRatio: 0.45,
-          },
-        ],
         detachment: {
           squadName: '中线护粮死守支队',
           missionType: '防御死守',

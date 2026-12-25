@@ -143,10 +143,11 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
     encounters: [
       {
         id: 'enc1_r201_barry',
-        chapterLabel: '第一幕 · 河湾夜守',
+        chapterLabel: '第一幕 · 实战教学一 · 河湾夜守',
         name: '春麦与腐木桩',
-        subtitle: '【阻击战 · 坚守12回合】依托弯曲护村河、东西两座杉木桥与桥头圆柑暗雷，在四梯队渡河攻势下守住村北防线 12 回合！',
+        subtitle: '【新手教学第一课：移动、攻击与兵种分工】跟随阿憨与阿土的实战指导，利用双桥地形卡位与后排支援，击退过河先遣队或守满 10 回合！',
         recLevel: 5,
+        isTutorial: true,
         bgm: 'battle',
         triggerX: 25,
         triggerY: 24,
@@ -154,24 +155,11 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
         arena: { minX: 11, maxX: 39, minY: 7, maxY: 27 },
         heroBattlePos: { x: 25, y: 23, facing: 0 },
         enemyTactic: 'pincer',
-        splitKind: 'terrain_divide',
-        splitBrief: '护村河将防线隔为东西双杉木桥：西桥协阿憨与阿鸣阻敌，东桥策应阿土防两翼侧渡！',
-        splitGroups: [
-          {
-            label: '西杉木桥守备组',
-            x: 18,
-            y: 22,
-            facing: 0,
-            allowSinglePartySplit: true,
-            preferArchetypes: ['tank', 'striker'],
-            shareRatio: 0.5,
-          },
-        ],
         objective: {
           kind: 'defend_turns',
-          title: '坚守村口防线 12 回合',
+          title: '击退渡河先遣队（或坚守村口 10 回合）',
           failHint: '任何敌军踏入南侧蓝色防线格，或主将倒下即告失守！',
-          targetTurn: 12,
+          targetTurn: 10,
           defendZone: { minX: 15, maxX: 35, minY: 26, maxY: 27 },
         },
         prelaidMines: [
@@ -249,6 +237,22 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
             text: '老木匠早入土半年了，你跟根烂木头较什么劲！……啧，真蠢透了。喂，拿精灵球的人类，别拿红白球晃我眼睛——要守桥就自己报个章程，打输了我可不会替你收尸。',
           },
           {
+            charId: 'blacksmith',
+            speakerName: '阿憨 (大牙狸)',
+            pokemonDexPortrait: 399,
+            side: 'left',
+            focusActor: 'ally_ahan',
+            text: '后生别慌，打战棋记住兵种本分就行：像俺这种皮厚的【坦克】顶在两格宽的桥南口，就能死死卡住陆军；你作为【领袖/奶妈】留在后排，随时用【背包伤药】和【号令】支援大伙！',
+          },
+          {
+            charId: 'blacksmith',
+            speakerName: '阿土 (姆克儿)',
+            pokemonDexPortrait: 396,
+            side: 'left',
+            focusActor: 'ally_atu',
+            text: '至于我这种【飞行刺客】，河沟和木栏都拦不住翅膀，专挑对面后排脆皮下手！按方向键选同伴、按 [Z] 走蓝格出招，走错了按 [X] 就能撤回——报你的章程吧：',
+          },
+          {
             charId: 'hero',
             side: 'left',
             focusActor: 'hero_trainer',
@@ -289,7 +293,7 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
         ],
         midEvents: [
           {
-            turn: 3,
+            turn: 2,
             dialogue: [
               {
                 charId: 'blacksmith',
@@ -297,71 +301,38 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
                 pokemonDexPortrait: 401,
                 side: 'left',
                 focusActor: 'ally_aming',
-                emote: { actor: 'ally_aming', mark: '!' },
-                text: '阿、阿憨哥……北坡石头后面有铁链磕石头的脆响，不是风吹树枝，是两只戴鲁比绕去东桥浅水滩了……对不起俺是不是喊太响了？',
+                text: '（教学·行动顺与草丛掩体）看屏幕最下方那排【行动顺】头像——谁速度高谁就先出手，行动完会变灰待机！站在【深草丛】里还能借草叶掩护减免受到的伤害哩！',
               },
+            ],
+          },
+          {
+            turn: 4,
+            dialogue: [
               {
                 charId: 'blacksmith',
                 speakerName: '阿土 (姆克儿)',
                 pokemonDexPortrait: 396,
                 side: 'left',
                 focusActor: 'ally_atu',
-                text: '破触角还挺灵。河中心还有两只贴水飞的超音蝠——地雷炸不着翅膀，东头留个能打远程的盯紧水面！',
+                text: '（教学·地雷与集火收残）河面飞来两只小超音蝠！记住桥头的【圆柑地雷】只炸陆地敌人炸不着飞兵；攻击锁敌时按方向键可在射程内敌人间快速切换，优先集火把残血敌人清掉！',
               },
             ],
             spawns: [
-              { speciesId: 'zubat', level: 5, x: 24, y: 12, facing: 2, aiRole: 'vanguard', trainerTag: '贴水夜哨·超音蝠' },
-              { speciesId: 'zubat', level: 5, x: 27, y: 12, facing: 2, aiRole: 'vanguard', trainerTag: '贴水夜哨·超音蝠' },
-              { speciesId: 'houndour', level: 5, x: 33, y: 11, facing: 2, aiRole: 'vanguard', trainerTag: '巡夜火铳·戴鲁比' },
+              { speciesId: 'zubat', level: 3, x: 24, y: 12, facing: 2, aiRole: 'vanguard', trainerTag: '贴水夜哨·超音蝠' },
+              { speciesId: 'zubat', level: 3, x: 27, y: 12, facing: 2, aiRole: 'vanguard', trainerTag: '贴水夜哨·超音蝠' },
             ],
           },
           {
-            turn: 5,
-            dialogue: [
-              {
-                charId: 'grunt_m',
-                speakerName: '前哨长·高森',
-                side: 'right',
-                focusActor: 'r201_raid_cap',
-                text: '东岭道上怎么起马灯了……真砂哨所的人来得这么快？最后压上去试一次西桥，过不去便收兵，别真伤着村里孩子。',
-              },
-            ],
-            spawns: [
-              { speciesId: 'geodude', level: 5, x: 17, y: 11, facing: 2, aiRole: 'vanguard', trainerTag: '殿后重盾·小拳石' },
-              { speciesId: 'stunky', level: 5, x: 31, y: 11, facing: 2, aiRole: 'vanguard', trainerTag: '殿后毒兵·臭鼬噗' },
-            ],
-          },
-          {
-            turn: 8,
+            turn: 6,
             dialogue: [
               {
                 charId: 'blacksmith',
-                speakerName: '阿鸣 (圆法师)',
-                pokemonDexPortrait: 401,
+                speakerName: '阿憨 (大牙狸)',
+                pokemonDexPortrait: 399,
                 side: 'left',
-                focusActor: 'ally_aming',
-                text: '河北岸芦苇丛又有铁锹磕冰声——第二拨巡河步卒分东西两桥摸上来了！',
+                focusActor: 'ally_ahan',
+                text: '（教学·查看属性与招式）稳住桥口就快赢啦！平时按 [Tab] 能切换左侧面板查看【能力数值 1/2 ↔ 招式威力 2/2】，按 [Q] 键还能快速查看对面敌军的情报！',
               },
-            ],
-            spawns: [
-              { speciesId: 'geodude', level: 5, x: 17, y: 11, facing: 2, aiRole: 'vanguard', trainerTag: '二梯重盾·小拳石' },
-              { speciesId: 'houndour', level: 5, x: 33, y: 11, facing: 2, aiRole: 'vanguard', trainerTag: '二梯火铳·戴鲁比' },
-              { speciesId: 'zubat', level: 5, x: 25, y: 12, facing: 2, aiRole: 'vanguard', trainerTag: '掠河夜蝠·超音蝠' },
-            ],
-          },
-          {
-            turn: 10,
-            dialogue: [
-              {
-                charId: 'grunt_m',
-                speakerName: '前哨长·高森',
-                side: 'right',
-                text: '东岭马灯已到三里坡了！预备队最后压上桥头试一次，破不开便吹号收兵！',
-              },
-            ],
-            spawns: [
-              { speciesId: 'stunky', level: 5, x: 19, y: 11, facing: 2, aiRole: 'vanguard', trainerTag: '督战毒兵·臭鼬噗' },
-              { speciesId: 'geodude', level: 5, x: 31, y: 11, facing: 2, aiRole: 'vanguard', trainerTag: '督战岩兵·小拳石' },
             ],
           },
         ],
@@ -443,22 +414,19 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
             team: 'ally',
             trainerTag: '折翼夜哨',
           },
-          // 9 initial enemies + 5 reinforcements = 14-unit multi-wave opening battle!
-          { speciesId: 'stunky', level: 5, x: 17, y: 16, facing: 2, aiRole: 'vanguard', trainerTag: '西路先锋·臭鼬噗' },
-          { speciesId: 'glameow', level: 5, x: 15, y: 15, facing: 2, aiRole: 'vanguard', trainerTag: '西路快刀·魅力喵' },
-          { speciesId: 'geodude', level: 5, x: 19, y: 14, facing: 2, aiRole: 'vanguard', trainerTag: '西桥重盾·小拳石' },
-          { speciesId: 'geodude', level: 5, x: 32, y: 16, facing: 2, aiRole: 'vanguard', trainerTag: '东桥重盾·小拳石' },
-          { speciesId: 'stunky', level: 5, x: 34, y: 15, facing: 2, aiRole: 'vanguard', trainerTag: '东路毒兵·臭鼬噗' },
-          { speciesId: 'zubat', level: 5, x: 25, y: 15, facing: 2, aiRole: 'vanguard', trainerTag: '渡河斥候·超音蝠' },
-          { speciesId: 'budew', level: 5, x: 21, y: 12, facing: 2, aiRole: 'guard', trainerTag: '北岸射手·含羞苞' },
-          { speciesId: 'houndour', level: 6, x: 31, y: 13, facing: 2, aiRole: 'guard', isBoss: true, trainerTag: '压阵火铳·戴鲁比' },
+          // Gentle Tutorial Lesson 1 Enemy Lineup (6 Lv.3-5 raiders + 3 village allies = 9 stage units!)
+          { speciesId: 'stunky', level: 3, x: 17, y: 16, facing: 2, aiRole: 'vanguard', trainerTag: '西路先锋·臭鼬噗' },
+          { speciesId: 'geodude', level: 3, x: 19, y: 14, facing: 2, aiRole: 'vanguard', trainerTag: '西桥重盾·小拳石' },
+          { speciesId: 'geodude', level: 3, x: 32, y: 16, facing: 2, aiRole: 'vanguard', trainerTag: '东桥重盾·小拳石' },
+          { speciesId: 'zubat', level: 3, x: 25, y: 15, facing: 2, aiRole: 'vanguard', trainerTag: '渡河斥候·超音蝠' },
+          { speciesId: 'budew', level: 4, x: 21, y: 12, facing: 2, aiRole: 'guard', trainerTag: '北岸射手·含羞苞' },
           {
             actorKey: 'r201_raid_cap',
             isTrainer: true,
             trainerId: 'grunt_m',
             nickname: '前哨长·高森',
             speciesId: 'houndour',
-            level: 6,
+            level: 5,
             x: 25,
             y: 9,
             facing: 2,
@@ -655,10 +623,11 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
     encounters: [
       {
         id: 'enc3_verity_galactic',
-        chapterLabel: '第二幕 · 迷雾护幼战',
+        chapterLabel: '第二幕 · 实战教学二 · 迷雾护幼战',
         name: '树根下的苔藓',
-        subtitle: '【护卫反击】在赤日静默离去后，与南崖独镰老兵「断风」两翼呼应，护住灵泉畔 Lv.5「小星」并击退伙星三波围猎！',
-        recLevel: 7,
+        subtitle: '【新手教学第二课：属性克制、远程法师与陡崖石阶】善用右上角克制倍率与射程 2-3 特攻招式，与独镰老兵「断风」合力护住灵泉旁的小星！',
+        recLevel: 6,
+        isTutorial: true,
         bgm: 'boss',
         triggerX: 35,
         triggerY: 28,
@@ -666,19 +635,6 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
         arena: { minX: 10, maxX: 39, minY: 20, maxY: 37 },
         heroBattlePos: { x: 36, y: 29, facing: 3 },
         enemyTactic: 'pincer',
-        splitKind: 'terrain_divide',
-        splitBrief: '深苇丛与岩礁分隔湖岸：主阵由东栈道正面迎敌，侧翼涉北湖湾浅滩迂回解围！',
-        splitGroups: [
-          {
-            label: '北湖湾涉滩奇袭翼',
-            x: 33,
-            y: 22,
-            facing: 3,
-            companionIds: ['grass_atu', 'grass_ahan'],
-            preferArchetypes: ['flier', 'striker'],
-            shareRatio: 0.45,
-          },
-        ],
         objective: {
           kind: 'rescue',
           title: '护住灵泉旁的「小星」并击退伙星部众',
@@ -747,6 +703,14 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
             text: '是，赤日大人！……啧，给脸不要脸的小东西！我在帷幕冻巷啃雪块那会儿，谁递给我半顶遮风的帽子？前队压进芦苇滩，把他们连那颗破果子一块踩扁！',
           },
           {
+            charId: 'dawn',
+            speakerName: '小星 (拉鲁拉丝)',
+            pokemonDexPortrait: 280,
+            side: 'left',
+            focusActor: 'vip_xiaoxing',
+            text: '（教学·属性克制与远程法师）小心前面那两只岩石小拳石！它们物防很高，但怕【水系/草系】和【特攻】招式；我的【超能】念力还能克制超音蝠和不良蛙的【毒系】，隔着2格远程打不会挨反击，只是得请前排哥哥挡在我身前……',
+          },
+          {
             charId: 'riley',
             speakerName: '断风 (独镰飞天螳螂)',
             pokemonDexPortrait: 123,
@@ -787,25 +751,7 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
         ],
         midEvents: [
           {
-            turn: 3,
-            dialogue: [
-              {
-                charId: 'dawn',
-                speakerName: '小星 (拉鲁拉丝)',
-                pokemonDexPortrait: 280,
-                side: 'left',
-                focusActor: 'vip_xiaoxing',
-                text: '湖面上有翅膀拍水的急促动静……那个红头发姐姐耳朵后面有冻疮疤，她一着急就会派飞兵抄近路！',
-              },
-            ],
-            spawns: [
-              { speciesId: 'zubat', level: 7, x: 22, y: 21, facing: 2, aiRole: 'vanguard', trainerTag: '掠湖奇袭·超音蝠' },
-              { speciesId: 'zubat', level: 7, x: 28, y: 21, facing: 2, aiRole: 'vanguard', trainerTag: '掠湖奇袭·超音蝠' },
-              { speciesId: 'croagunk', level: 7, x: 14, y: 28, facing: 1, aiRole: 'vanguard', trainerTag: '泥滩毒刃·不良蛙' },
-            ],
-          },
-          {
-            turn: 5,
+            turn: 2,
             dialogue: [
               {
                 charId: 'riley',
@@ -813,27 +759,38 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
                 pokemonDexPortrait: 123,
                 side: 'left',
                 focusActor: 'mentor_duanfeng_1',
-                text: '伙星身边的魅力喵动了——它的抓击速度快，别让脆皮法师站在它五格冲刺线上，拿厚皮的前卫去顶！',
+                text: '（教学·陡峭山崖与石阶山口）看清老夫脚下这道南岸二层陡崖！陆地宝可梦爬不上陡壁，必须走东、西两处【石阶山口】才能登崖；只有我和阿土这种【飞行/飘浮】宝可梦能直接飞越悬崖！',
               },
-            ],
-            spawns: [
-              { speciesId: 'houndour', level: 7, x: 12, y: 33, facing: 1, aiRole: 'vanguard', trainerTag: '南崖增援·戴鲁比' },
-              { speciesId: 'stunky', level: 7, x: 12, y: 25, facing: 1, aiRole: 'vanguard', trainerTag: '西滩增援·臭鼬噗' },
             ],
           },
           {
-            turn: 8,
+            turn: 4,
             dialogue: [
               {
-                charId: 'mars',
-                side: 'right',
-                text: '北岸林道封锁班怎么还没把人拿下？二线猎犬班顺西岸沙洲包上去！',
+                charId: 'dawn',
+                speakerName: '小星 (拉鲁拉丝)',
+                pokemonDexPortrait: 280,
+                side: 'left',
+                focusActor: 'vip_xiaoxing',
+                text: '（教学·治疗支援与灵泉地形）湖面飞来两只超音蝠侦察兵！使用治疗、强化或伤药时，按方向键会自动在己方友军之间快速切换；踩在发光【灵泉】格上每回合还会自动回血！',
               },
             ],
             spawns: [
-              { speciesId: 'houndour', level: 7, x: 12, y: 33, facing: 1, aiRole: 'vanguard', trainerTag: '西岸火猎·戴鲁比' },
-              { speciesId: 'croagunk', level: 7, x: 14, y: 28, facing: 1, aiRole: 'vanguard', trainerTag: '西岸毒刺·不良蛙' },
-              { speciesId: 'zubat', level: 7, x: 25, y: 21, facing: 2, aiRole: 'vanguard', trainerTag: '湖雾飞蝠·超音蝠' },
+              { speciesId: 'zubat', level: 4, x: 25, y: 21, facing: 2, aiRole: 'vanguard', trainerTag: '掠湖奇袭·超音蝠' },
+              { speciesId: 'stunky', level: 4, x: 13, y: 26, facing: 1, aiRole: 'vanguard', trainerTag: '西滩巡哨·臭鼬噗' },
+            ],
+          },
+          {
+            turn: 6,
+            dialogue: [
+              {
+                charId: 'riley',
+                speakerName: '断风 (独镰飞天螳螂)',
+                pokemonDexPortrait: 123,
+                side: 'left',
+                focusActor: 'mentor_duanfeng_1',
+                text: '（教学·头目围攻破甲）对面领队的魅力喵带【头目护甲】，单骑硬拼吃亏——先用降低防御的招式或属性克制招式围攻破甲，就能稳稳拿下！',
+              },
             ],
           },
         ],
@@ -882,12 +839,12 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
             nickname: '小星·拉鲁拉丝',
             companionId: 'star_ralts',
             isVipRescue: true,
-            level: 5,
-            x: 30,
+            level: 6,
+            x: 31,
             y: 28,
             facing: 3,
             team: 'ally',
-            hpMult: 1.25,
+            hpMult: 1.45,
             trainerTag: '树洞幼灵',
           },
           {
@@ -902,22 +859,19 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
             team: 'ally',
             trainerTag: '独镰老兵',
           },
-          // 10 initial enemies + 5 mid-battle spawns = 15-unit tactical lakefront battle!
-          { speciesId: 'geodude', level: 6, x: 24, y: 27, facing: 1, aiRole: 'vanguard', trainerTag: '浅滩重甲·小拳石' },
-          { speciesId: 'geodude', level: 6, x: 24, y: 30, facing: 1, aiRole: 'vanguard', trainerTag: '浅滩重甲·小拳石' },
-          { speciesId: 'croagunk', level: 7, x: 25, y: 32, facing: 1, aiRole: 'vanguard', trainerTag: '芦苇毒刺·不良蛙' },
-          { speciesId: 'stunky', level: 6, x: 21, y: 28, facing: 1, aiRole: 'vanguard', trainerTag: '中路毒雾·臭鼬噗' },
-          { speciesId: 'zubat', level: 6, x: 26, y: 23, facing: 2, aiRole: 'vanguard', trainerTag: '湖面游哨·超音蝠' },
-          { speciesId: 'houndour', level: 7, x: 19, y: 26, facing: 1, aiRole: 'guard', trainerTag: '岸防法师·戴鲁比' },
-          { speciesId: 'budew', level: 7, x: 20, y: 34, facing: 1, aiRole: 'guard', trainerTag: '南崖射手·含羞苞' },
-          { speciesId: 'abra', level: 7, x: 16, y: 34, facing: 1, aiRole: 'guard', trainerTag: '南崖念师·凯西' },
-          { speciesId: 'glameow', level: 8, x: 15, y: 29, facing: 1, aiRole: 'boss', isBoss: true, trainerTag: '伙星亲卫·魅力喵' },
+          // Gentle Tutorial Lesson 2 Enemy Lineup (7 Lv.4-6 Galactic raiders + 2 allies = 9 stage units!)
+          { speciesId: 'geodude', level: 4, x: 24, y: 27, facing: 1, aiRole: 'vanguard', trainerTag: '浅滩重甲·小拳石' },
+          { speciesId: 'croagunk', level: 5, x: 25, y: 31, facing: 1, aiRole: 'vanguard', trainerTag: '芦苇毒刺·不良蛙' },
+          { speciesId: 'zubat', level: 4, x: 26, y: 23, facing: 2, aiRole: 'vanguard', trainerTag: '湖面游哨·超音蝠' },
+          { speciesId: 'stunky', level: 5, x: 20, y: 28, facing: 1, aiRole: 'guard', trainerTag: '中路毒雾·臭鼬噗' },
+          { speciesId: 'budew', level: 5, x: 20, y: 34, facing: 1, aiRole: 'guard', trainerTag: '南崖射手·含羞苞' },
+          { speciesId: 'glameow', level: 6, x: 15, y: 29, facing: 1, aiRole: 'boss', isBoss: true, trainerTag: '伙星亲卫·魅力喵' },
           {
             actorKey: 'verity_mars_sub',
             isTrainer: true,
             trainerId: 'mars',
             speciesId: 'glameow',
-            level: 8,
+            level: 6,
             x: 12,
             y: 29,
             facing: 1,
@@ -1207,6 +1161,14 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
           { x: 28, y: 12, team: 'player' },
         ],
         introDialogue: [
+          {
+            charId: 'blacksmith',
+            speakerName: '阿土 (姆克儿)',
+            pokemonDexPortrait: 396,
+            side: 'left',
+            focusActor: 'hero_trainer',
+            text: '（压低翅膀掠过谷口，朝西北山梁努了努嘴）谷底押运队结的是重盾密集方阵，全挤在下面硬撞太亏——我刚引机动侧翼顺西坡羊肠小道摸上了【西北二层岩脊】，你们主力在南谷口吸住正兵，听哨声顺石阶俯冲夹击！',
+          },
           {
             charId: 'grunt_m',
             speakerName: '银河督矿官',
@@ -1581,6 +1543,12 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
           minEscapeCount: 3,
         },
         introDialogue: [
+          {
+            charId: 'looker',
+            side: 'left',
+            focusActor: 'jub_saturn',
+            text: '（十字街口宵禁铁栅轰然落下，将先行探进北坊巷道的半数同伴与我的侦察哨隔在了北街！）当心！银河巡防队把南北街区切断了，北巷的伙伴先靠拢我，杀开中桥封锁往运河东岸突围！',
+          },
           {
             charId: 'saturn',
             side: 'right',
@@ -1984,19 +1952,6 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
         arena: { minX: 19, maxX: 48, minY: 6, maxY: 25 },
         heroBattlePos: { x: 22, y: 19, facing: 1 },
         enemyTactic: 'phalanx',
-        splitKind: 'pincer_breach',
-        splitBrief: '荒谷草洼隔开南北双石阶：主阵攻南坡正阶，北翼由北麓断崖同步仰攻敌方密集台阵！',
-        splitGroups: [
-          {
-            label: '北麓断崖仰攻翼',
-            x: 25,
-            y: 10,
-            facing: 1,
-            companionIds: ['grass_atu', 'star_ralts'],
-            preferArchetypes: ['flier', 'artillery', 'striker'],
-            shareRatio: 0.45,
-          },
-        ],
         objective: {
           kind: 'rout',
           title: '分南北两道石阶仰攻古祠高台，在实战中折服「铁拳·腕力」',
@@ -2417,6 +2372,14 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
         },
         introDialogue: [
           {
+            charId: 'maylene',
+            speakerName: '铁拳 (腕力)',
+            pokemonDexPortrait: 66,
+            side: 'left',
+            focusActor: 'hero_trainer',
+            text: '（一拳砸开东侧通风铁箅，朝熔岩裂隙对岸挥手）井底中央被岩浆沟劈成了两半，挤在一条巷道里施展不开！我领侧翼分队从北梯上【东侧二层高岩台】绕过去，你们走西面主矿轨，到南头铁闸汇合救瓢太！',
+          },
+          {
             charId: 'roark',
             side: 'left',
             focusActor: 'vip_roark',
@@ -2644,6 +2607,12 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
         ],
         badgeReward: { id: 'coal', name: '石炭战章' },
         introDialogue: [
+          {
+            charId: 'roark',
+            side: 'left',
+            focusActor: 'ally_roark_siege',
+            text: '（压低矿灯指了指北面城垣暗门）山岳炮垒正阶摆了密集盾墙，全挤南门太吃亏——入战前我已按矿工检修暗道，把你们的奇袭分队引到了【北角楼石阶口】，待会儿南北双梯齐登破阵！',
+          },
           {
             charId: 'saturn',
             side: 'right',

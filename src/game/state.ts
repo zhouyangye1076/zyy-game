@@ -1,6 +1,6 @@
 import { assets } from '../engine/assets';
 import { SaveManager } from '../engine/save';
-import { AIRole, BattleUnit, Facing, RoleTendency, UnitMoveSlot } from '../tactics/types';
+import { AIRole, BattleUnit, Facing, PokeType, RoleTendency, UnitMoveSlot } from '../tactics/types';
 import { CHARACTERS } from './data/characters';
 import { getMove } from './data/moves';
 import {
@@ -88,11 +88,24 @@ export interface RosterPokemon {
   movePPs: Record<string, number>;
 }
 
+export interface PlayerHabitProfile {
+  battlesSampled: number;
+  meleeAttacks: number;
+  rangedAttacks: number;
+  aoeAttacks: number;
+  statusBuffMoves: number;
+  defensiveWaits: number;
+  earlyRushHits: number;
+  typeUsage: Partial<Record<PokeType, number>>;
+}
+
 export interface CampaignSaveData {
   version: number;
   heroId: 'lucas' | 'dawn';
   starterId: string;
   difficulty?: GameDifficulty;
+  /** Recorded player combat habits used by subsequent enemy commanders to adapt counter-tactics! */
+  habitProfile?: PlayerHabitProfile;
   /** Current interconnected Sinnoh map ID (20 full handcrafted maps & dungeons!) */
   currentMapId: string;
   worldX: number;
@@ -266,6 +279,16 @@ export function createNewCampaign(
     unlockedMaps: ['map1_twinleaf_201'],
     roster: [starter],
     caughtSpecies: [starterId],
+    habitProfile: {
+      battlesSampled: 0,
+      meleeAttacks: 0,
+      rangedAttacks: 0,
+      aoeAttacks: 0,
+      statusBuffMoves: 0,
+      defensiveWaits: 0,
+      earlyRushHits: 0,
+      typeUsage: {},
+    },
     inventory: {
       potion: 8,
       super_potion: 4,
@@ -492,6 +515,10 @@ export interface UnitSpawnSpec {
   trainerTag?: string;
   trainerPortrait?: string;
   hpMult?: number;
+  offMult?: number;
+  defMult?: number;
+  spdMult?: number;
+  heldItem?: string;
 }
 
 export function spawnStageBattleUnit(
@@ -569,8 +596,10 @@ export function spawnStageBattleUnit(
   // Tuned for 10–30 Turn Multi-Wave SRPG Line Warfare + 4-Tier Player-Selectable Difficulty!
   // Player companions have heroic sustain across 3 enemy echelon waves; regular enemies deal steady attritional pressure without overwhelming!
   const hpFactor = !isEnemy ? 1.24 : (spec.isBoss ? 1.65 : 1.02) * diffMeta.enemyHpMult;
-  const offFactor = !isEnemy ? 1.02 : (spec.isBoss ? 0.85 : 0.75) * diffMeta.enemyOffMult;
-  const defFactor = !isEnemy ? 1.12 : (spec.isBoss ? 1.06 : 0.96) * diffMeta.enemyDefMult;
+  const offFactor =
+    (!isEnemy ? 1.02 : (spec.isBoss ? 0.85 : 0.75) * diffMeta.enemyOffMult) * (spec.offMult ?? 1);
+  const defFactor =
+    (!isEnemy ? 1.12 : (spec.isBoss ? 1.06 : 0.96) * diffMeta.enemyDefMult) * (spec.defMult ?? 1);
 
   const maxHp = Math.max(10, Math.round(st.maxHp * hpFactor * (spec.hpMult ?? 1)));
   const unlocked = [...getUnlockedMoveIds(spec.speciesId, spec.level)];
@@ -612,7 +641,8 @@ export function spawnStageBattleUnit(
     def: Math.round(st.def * defFactor),
     spAtk: Math.round(st.spAtk * offFactor),
     spDef: Math.round(st.spDef * defFactor),
-    spd: st.spd,
+    spd: Math.max(4, Math.round(st.spd * (spec.spdMult ?? 1))),
+    heldItem: spec.heldItem,
     moveRange: sp.moveRange,
     jump: sp.jump,
     types: [...sp.types],

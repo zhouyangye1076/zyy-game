@@ -128,19 +128,6 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
         arena: { minX: 16, maxX: 48, minY: 27, maxY: 44 },
         heroBattlePos: { x: 18, y: 36, facing: 1 },
         enemyTactic: 'phalanx',
-        splitKind: 'terrain_divide',
-        splitBrief: '立志湖残水潭将泥盆隔为西堤与北沙梁：主阵正面迎击镇星密集方阵，北翼越水奇袭敌军侧肋！',
-        splitGroups: [
-          {
-            label: '北沙洲越水奇袭翼',
-            x: 21,
-            y: 28,
-            facing: 2,
-            companionIds: ['fufeng_buizel', 'shafeng_gible', 'tiexin_metang'],
-            preferArchetypes: ['striker', 'tank', 'flier'],
-            shareRatio: 0.45,
-          },
-        ],
         detachment: {
           squadName: '南线立志湖追击支队',
           missionType: '进攻攻坚',
@@ -388,7 +375,7 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
             pokemonDexPortrait: 215,
             side: 'left',
             focusActor: 'ally_shuangren',
-            text: '（蹲在一棵刻着三道新鲜斜痕的落叶松下，也不说话，只拿利爪指了指树下两条冻得像镜子一样光滑的冰溜道，又朝中间埋着银河伏兵的雪窝打了个叉）……',
+            text: '（暴风雪狂飙将踏上冰坡的支队顺着冻沟滑散成【西冰道先锋】、【中路主阵】与【东冰道先锋】三股！落叶松下的狃拉抬起利爪指了指左右两条镜面冰溜道，又朝中间埋伏兵的雪窝打了个叉）……',
           },
           {
             charId: 'riley',
@@ -725,6 +712,12 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
         },
         badgeReward: { id: 'icicle', name: '冰河战章' },
         introDialogue: [
+          {
+            charId: 'candice',
+            side: 'left',
+            focusActor: 'hero_trainer',
+            text: '（在雪岭垭口一挥手）岁星想拿两翼包死湖心！霜刃领【西冰岸滑击组】、苍牙与雷牙领【东冰岸滑击组】从左右冰滩同步杀出，主阵正面突入救阿驯！',
+          },
           {
             charId: 'jupiter',
             side: 'right',
@@ -1115,6 +1108,14 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
         },
         introDialogue: [
           {
+            charId: 'dawn',
+            speakerName: '小星 (沙奈朵)',
+            pokemonDexPortrait: 282,
+            side: 'left',
+            focusActor: 'hero_trainer',
+            text: '（潜入总部的入口分流跃迁阵列闪烁微光，将潜入队分送到了【西苍蓝传送区】、【中央主控廊】与【东金黄传送区】！）别慌，踩上对应颜色的跃迁板就能直通楼上冥王的锁控台！',
+          },
+          {
             charId: 'charon',
             side: 'right',
             focusActor: 'hq_charon_core',
@@ -1309,7 +1310,13 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
             charId: 'volkner',
             side: 'left',
             focusActor: 'ally_volkner',
-            text: '（蹲在灯塔配电箱前拧紧最后一颗铜螺母，站起身拍了拍手上的机油）……二十年前在滨海工学院，赤日就坐我斜前排。那时候他画的供暖阀门图纸全校第一，就是从来不画检修人进出的逃生口。',
+            text: '（蹲在灯塔配电箱前拧紧最后一颗铜螺母，站起身指向两侧海面）我已经让铁拳、沙锋和浮风前压守住【西导电栈桥】，雷牙、断风和阿憨布防【东海岬防空台】，咱们守紧中枢基座！',
+          },
+          {
+            charId: 'volkner',
+            side: 'left',
+            focusActor: 'ally_volkner',
+            text: '……二十年前在滨海工学院，赤日就坐我斜前排。那时候他画的供暖阀门图纸全校第一，就是从来不画检修人进出的逃生口。',
           },
           {
             charId: 'volkner',
@@ -1871,6 +1878,12 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
         },
         introDialogue: [
           {
+            charId: 'cynthia',
+            side: 'left',
+            focusActor: 'hero_trainer',
+            text: '（十五骑全军在枪之柱神殿入口展开：左翼突击群协阿驯攻西廊，右翼重装群破东柱，主阵直指中央锁台！）三大干部想分三面夹死我们，按三翼阵位迎战！',
+          },
+          {
             charId: 'blacksmith',
             speakerName: '阿憨 (大牙狸)',
             pokemonDexPortrait: 399,
@@ -2108,6 +2121,12 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
           failHint: '终局全员大会战！左翼可借苍蓝跃迁阵直袭顶层侧后，中军与右翼正面破阵！',
         },
         introDialogue: [
+          {
+            charId: 'cynthia',
+            side: 'left',
+            focusActor: 'hero_trainer',
+            text: '（穿过时空裂隙的失重牵引将十五骑全军分别抛落在【西、中、东三座浮空星桥】上！）脚下星桥在北面赤日的主岩台相连，三路稳步推进会师！',
+          },
           {
             charId: 'cyrus',
             side: 'right',

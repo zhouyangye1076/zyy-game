@@ -192,6 +192,8 @@ export interface WorldEncounterDef {
   name: string;
   subtitle: string;
   recLevel: number;
+  /** Marks guided opening tutorial chapters (Ch.1 & Ch.2) with gentler enemy scaling, live HUD coaching & deterministic terrain */
+  isTutorial?: boolean;
   repeatable?: boolean;
   bgm: 'battle' | 'boss';
   triggerX: number;
@@ -473,7 +475,34 @@ export function createMapCanvas(
     }
 
     for (const p of mapDef.portals) {
-      const ph = inB(p.x, p.y) ? grid[p.y][p.x].height : baseHeight;
+      // Align portal landing pad elevation with nearest interior walkable road/floor so border portals never sit on a sheer cliff!
+      let ph = inB(p.x, p.y) ? grid[p.y][p.x].height : baseHeight;
+      for (const [dx, dy] of [
+        [1, 0],
+        [-1, 0],
+        [0, 1],
+        [0, -1],
+        [2, 0],
+        [-2, 0],
+        [0, 2],
+        [0, -2],
+      ]) {
+        const ix = p.x + dx;
+        const iy = p.y + dy;
+        if (
+          inB(ix, iy) &&
+          ix >= 2 &&
+          ix <= w - 3 &&
+          iy >= 2 &&
+          iy <= h - 3 &&
+          !grid[iy][ix].blocked &&
+          grid[iy][ix].terrain !== 'water' &&
+          grid[iy][ix].terrain !== 'lava'
+        ) {
+          ph = grid[iy][ix].height;
+          break;
+        }
+      }
       for (let dy = -1; dy <= 1; dy++) {
         for (let dx = -1; dx <= 1; dx++) {
           const px = p.x + dx;
@@ -483,9 +512,9 @@ export function createMapCanvas(
               grid[py][px].blocked = false;
               grid[py][px].deco = undefined;
               grid[py][px].ledge = undefined;
+              grid[py][px].height = ph;
               if (grid[py][px].terrain === 'water' || grid[py][px].terrain === 'lava') {
                 grid[py][px].terrain = 'road';
-                grid[py][px].height = ph;
               }
             }
           }
@@ -495,6 +524,7 @@ export function createMapCanvas(
         grid[p.y][p.x].blocked = false;
         grid[p.y][p.x].deco = undefined;
         grid[p.y][p.x].ledge = undefined;
+        grid[p.y][p.x].height = ph;
         grid[p.y][p.x].terrain = 'portal_mat';
       }
     }

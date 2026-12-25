@@ -602,35 +602,38 @@ export function drawNDSTile(
     }
   }
 
-  // Crisp Pixel Rim & Side Escarpment Shading on Elevated Mountain Plateaus
-  const northH = tiles[y - 1]?.[x]?.height ?? cell.height;
-  const westH = tiles[y]?.[x - 1]?.height ?? cell.height;
-  const eastH = tiles[y]?.[x + 1]?.height ?? cell.height;
+  // Crisp Sheer-Cliff Parapet Rim & Side Escarpment Walls on Elevated Mountain Plateaus (Impassable without Stairs!)
+  const northCell = tiles[y - 1]?.[x];
+  const westCell = tiles[y]?.[x - 1];
+  const eastCell = tiles[y]?.[x + 1];
+  const northH = northCell?.height ?? cell.height;
+  const westH = westCell?.height ?? cell.height;
+  const eastH = eastCell?.height ?? cell.height;
   const pxStep = Math.max(2, Math.round(ts / 32));
 
-  if (cell.height > northH && cell.terrain !== 'stairs') {
-    ctx.fillStyle = cell.terrain === 'snow' ? '#d2dade' : '#b8a27e';
+  if (cell.height > northH && cell.terrain !== 'stairs' && northCell?.terrain !== 'stairs') {
+    ctx.fillStyle = cell.terrain === 'snow' ? '#dce6ec' : '#c6ae86';
+    ctx.fillRect(sx, sy + pxStep * 2, ts, pxStep * 2);
+    ctx.fillStyle = '#241a12';
     ctx.fillRect(sx, sy, ts, pxStep * 2);
-    ctx.fillStyle = '#2c221a';
-    ctx.fillRect(sx, sy, ts, pxStep);
-  } else if (northH > cell.height && cell.terrain !== 'stairs') {
-    ctx.fillStyle = 'rgba(16, 16, 14, 0.30)';
+  } else if (northH > cell.height && cell.terrain !== 'stairs' && northCell?.terrain !== 'stairs') {
+    ctx.fillStyle = 'rgba(16, 16, 14, 0.34)';
     ctx.fillRect(sx, sy, ts, pxStep * 3);
   }
-  if (cell.height > westH && cell.terrain !== 'stairs') {
-    ctx.fillStyle = '#ae9876';
-    ctx.fillRect(sx + pxStep, sy, pxStep, ts);
-    ctx.fillStyle = '#2c221a';
-    ctx.fillRect(sx, sy, pxStep, ts);
-  } else if (westH > cell.height) {
-    ctx.fillStyle = 'rgba(16, 20, 18, 0.22)';
+  if (cell.height > westH && cell.terrain !== 'stairs' && westCell?.terrain !== 'stairs') {
+    ctx.fillStyle = '#bca27c';
+    ctx.fillRect(sx + pxStep * 2, sy, pxStep * 2, ts);
+    ctx.fillStyle = '#241a12';
+    ctx.fillRect(sx, sy, pxStep * 2, ts);
+  } else if (westH > cell.height && cell.terrain !== 'stairs' && westCell?.terrain !== 'stairs') {
+    ctx.fillStyle = 'rgba(16, 20, 18, 0.26)';
     ctx.fillRect(sx, sy, pxStep * 3, ts);
   }
-  if (cell.height > eastH && cell.terrain !== 'stairs') {
-    ctx.fillStyle = '#684c34';
-    ctx.fillRect(sx + ts - pxStep * 2, sy, pxStep, ts);
-    ctx.fillStyle = '#2c2016';
-    ctx.fillRect(sx + ts - pxStep, sy, pxStep, ts);
+  if (cell.height > eastH && cell.terrain !== 'stairs' && eastCell?.terrain !== 'stairs') {
+    ctx.fillStyle = '#6c4e36';
+    ctx.fillRect(sx + ts - pxStep * 4, sy, pxStep * 2, ts);
+    ctx.fillStyle = '#20160e';
+    ctx.fillRect(sx + ts - pxStep * 2, sy, pxStep * 2, ts);
   }
 
   // Soft Dappled Forest-Canopy Shadow along woodland edges so tree lines blend organically into clearings!

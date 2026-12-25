@@ -4,6 +4,18 @@ import { facingFromDelta, getUnitArchetype, MAX_STAT_STAGE, previewDamage } from
 
 export type EnemyTacticMode = 'phalanx' | 'pincer' | 'ambush_surge';
 
+/** Dynamic AI counter-modifiers driven by the player's recorded combat habit profile! */
+export interface AIAdaptiveModifier {
+  /** Spreads enemy units >= 2 tiles apart to deny multi-hit AOE wipeouts */
+  antiAoeDispersion?: boolean;
+  /** Extra priority for enemy Fliers & Strikers to flank and hunt player Ranged Mages/Supports */
+  diveBacklineBoost?: number;
+  /** Extra focus-fire priority against lone overextended player frontrunners */
+  isolatePunishBoost?: number;
+  /** Wakes secondary guard/boss echelons N turns earlier to break passive turtling */
+  earlyWakeBonus?: number;
+}
+
 export const ENEMY_TACTIC_META: Record<
   EnemyTacticMode,
   { tag: string; title: string; color: string; desc: string }
@@ -88,7 +100,8 @@ export function decideUnitTurn(
   turnNumber = 1,
   focusCounts?: Map<string, number>,
   enemyPushGoal?: { x: number; y: number },
-  enemyTactic: EnemyTacticMode = 'phalanx'
+  enemyTactic: EnemyTacticMode = 'phalanx',
+  adaptiveMod?: AIAdaptiveModifier
 ): AIDecision {
   const isFriendlySide = unit.team === 'player' || unit.team === 'ally';
   const foes = allUnits.filter(
@@ -159,7 +172,7 @@ export function decideUnitTurn(
       }
     } else if (role === 'guard') {
       const anyVanguardLeft = comrades.some((c) => (c.aiRole ?? 'vanguard') === 'vanguard');
-      const guardWakeTurn =
+      const rawWake =
         enemyTactic === 'pincer'
           ? 3
           : enemyTactic === 'ambush_surge'
@@ -167,6 +180,7 @@ export function decideUnitTurn(
           : enemyPushGoal
           ? 3
           : 4;
+      const guardWakeTurn = Math.max(2, rawWake - (adaptiveMod?.earlyWakeBonus ?? 0));
       if (
         nearestPlayerDist <= unit.moveRange + maxMoveR + 3 ||
         turnNumber >= guardWakeTurn ||
@@ -176,7 +190,8 @@ export function decideUnitTurn(
       }
     } else if (role === 'boss') {
       const nonBossLeft = comrades.some((c) => !c.isBoss && !c.isTrainer);
-      const bossWakeTurn = enemyPushGoal ? 6 : enemyTactic === 'phalanx' ? 7 : 8;
+      const rawBossWake = enemyPushGoal ? 6 : enemyTactic === 'phalanx' ? 7 : 8;
+      const bossWakeTurn = Math.max(4, rawBossWake - (adaptiveMod?.earlyWakeBonus ?? 0));
       if (
         nearestPlayerDist <= unit.moveRange + maxMoveR + 2 ||
         turnNumber >= bossWakeTurn ||
@@ -274,7 +289,11 @@ export function decideUnitTurn(
     ).length;
 
     if (unit.team === 'enemy') {
-      if (enemyTactic === 'phalanx') {
+      if (adaptiveMod?.antiAoeDispersion) {
+        // Player habitually spams AOE moves: refuse to clump adjacent to comrades!
+        if (adjComrades1 >= 1) formationScore -= adjComrades1 * 6.5;
+        else if (nearbyComrades2 >= 1) formationScore += 3.0;
+      } else if (enemyTactic === 'phalanx') {
         // Phalanx: fight shoulder-to-shoulder in a tight mutual-support wall; never feed solo into 3+ foes!
         formationScore += Math.min(3, nearbyComrades2) * 4.2 + Math.min(2, adjComrades1) * 2.2;
         if (nearbyComrades2 === 0 && activeComrades.length >= 2 && foesWithin3 >= 3) {
@@ -404,7 +423,17 @@ export function decideUnitTurn(
                   (targetArch === 'artillery' || targetArch === 'support')
                 ) {
                   const dist = Math.abs(occ.x - node.x) + Math.abs(occ.y - node.y);
-                  actionScore += dist === 1 ? 16 : 10;
+                  actionScore += (dist === 1 ? 16 : 10) + (unit.team === 'enemy' ? adaptiveMod?.diveBacklineBoost ?? 0 : 0);
+                }
+
+                // Adaptive Anti-Rush Trap: punish isolated player frontrunners who sprint ahead without support!
+                if (unit.team === 'enemy' && (adaptiveMod?.isolatePunishBoost ?? 0) > 0) {
+                  const targetAlliesNear = foes.filter(
+                    (f) => f.uid !== occ.uid && Math.abs(f.x - occ.x) + Math.abs(f.y - occ.y) <= 2
+                  ).length;
+                  if (targetAlliesNear === 0) {
+                    actionScore += adaptiveMod!.isolatePunishBoost!;
+                  }
                 }
 
                 // Pincer Crossfire Bonus (`两翼夹击加成`): reward attacking from opposite/orthogonal side of a comrade!
@@ -480,10 +509,13 @@ export function decideUnitTurn(
     const a = getUnitArchetype(f);
     return a === 'artillery' || a === 'support';
   });
+  const huntBackline =
+    myArch === 'flier' ||
+    (unit.team === 'enemy' && myArch === 'striker' && (adaptiveMod?.diveBacklineBoost ?? 0) > 0);
   const anchorTargets =
     isRearSupport && comrades.some((c) => !c.isTrainer)
       ? comrades.filter((c) => !c.isTrainer)
-      : myArch === 'flier' && backlineFoes.length > 0
+      : huntBackline && backlineFoes.length > 0
       ? backlineFoes
       : foes;
 
@@ -567,6 +599,12 @@ export function decideUnitTurn(
     let score = (desiredGap > 0 ? Math.abs(minD - desiredGap) * 1.15 : minD) + goalPull;
 
     if (unit.team === 'enemy') {
+      if (adaptiveMod?.antiAoeDispersion) {
+        const cramped = activeComrades.filter(
+          (c) => Math.abs(c.x - node.x) + Math.abs(c.y - node.y) <= 1
+        ).length;
+        score += cramped * 1.8;
+      }
       if (enemyTactic === 'phalanx' && nearbyPhalanxPartners.length > 0) {
         // Pull units into a cohesive 1..2-tile battle wall alongside advancing partners!
         const nearestPartnerD = Math.min(

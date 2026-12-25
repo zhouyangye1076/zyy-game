@@ -168,19 +168,6 @@ export const BOOK3_MAPS: SinnohMapDef[] = [
         arena: { minX: 28, maxX: 52, minY: 8, maxY: 31 },
         heroBattlePos: { x: 30, y: 24, facing: 1 },
         enemyTactic: 'ambush_surge',
-        splitKind: 'story_split',
-        splitBrief: '灵塔浓雾将队伍隔在南塔门与北碑廊两处阶口，幽魂伺机成群反扑，须南北对进净化高坛！',
-        splitGroups: [
-          {
-            label: '北碑廊净化侧翼',
-            x: 31,
-            y: 11,
-            facing: 1,
-            companionIds: ['leiya_luxio', 'star_ralts', 'yedeng_gastly'],
-            preferArchetypes: ['artillery', 'striker'],
-            shareRatio: 0.45,
-          },
-        ],
         detachment: {
           squadName: '灵塔镇魂轻装支队',
           missionType: '进攻攻坚',
@@ -565,6 +552,14 @@ export const BOOK3_MAPS: SinnohMapDef[] = [
         ],
         introDialogue: [
           {
+            charId: 'riley',
+            speakerName: '断风 (飞天螳螂)',
+            pokemonDexPortrait: 123,
+            side: 'left',
+            focusActor: 'hero_trainer',
+            text: '（借浓雾掩护在涧口低声分兵）押运车队在北崖设了暗哨——浮风、阿土、夜灯随老夫编为【北苇滩潜渡奇袭组】从上游涉雾摸过去，你带小星和阿鸣在南山道正面策应！',
+          },
+          {
             charId: 'blacksmith',
             speakerName: '阿鸣 (圆法师)',
             pokemonDexPortrait: 401,
@@ -903,6 +898,14 @@ export const BOOK3_MAPS: SinnohMapDef[] = [
         },
         badgeReward: { id: 'cobble', name: '铺石战章' },
         introDialogue: [
+          {
+            charId: 'riley',
+            speakerName: '断风 (飞天螳螂)',
+            pokemonDexPortrait: 123,
+            side: 'left',
+            focusActor: 'hero_trainer',
+            text: '（在街口指向北侧陨石坑道）银河卫队结了密集铁桶阵把阿驯围在东仓前！我带阿土和沙锋走【北陨石街夹击翼】绕他们侧肋，你领铁拳和苍牙从正西大街强攻破盾！',
+          },
           {
             charId: 'maylene',
             side: 'right',
@@ -1271,7 +1274,7 @@ export const BOOK3_MAPS: SinnohMapDef[] = [
             charId: 'wake',
             side: 'left',
             focusActor: 'ally_wake',
-            text: '瞧见东心岛那座金闸盘没有？水再涨半尺，下游十几个渔村的苇棚就全泡塌了！我的暴鲤龙替你们吸引中洲电炮，你们水陆并进抢闸盘！',
+            text: '瞧见东心岛那座金闸盘没有？水再涨半尺，下游十几个渔村的苇棚就全泡塌了！我已经把你们善水会飞的浮风、阿土和夜灯引去【北苇泽水道】横渡奇袭，陆地主力随我沿木浮桥推进！',
           },
           {
             charId: 'wake',
@@ -1549,19 +1552,6 @@ export const BOOK3_MAPS: SinnohMapDef[] = [
         arena: { minX: 10, maxX: 37, minY: 12, maxY: 32 },
         heroBattlePos: { x: 29, y: 22, facing: 3 },
         enemyTactic: 'pincer',
-        splitKind: 'terrain_divide',
-        splitBrief: '下沉圣坛盆地与北侧二层神苑高坡上下分隔，敌军两翼分兵突袭壁画窟，须高台与坛前协同阻击！',
-        splitGroups: [
-          {
-            label: '北神苑二层高坡翼',
-            x: 25,
-            y: 13,
-            facing: 2,
-            companionIds: ['shafeng_gible', 'leiya_luxio', 'yedeng_gastly'],
-            preferArchetypes: ['artillery', 'flier', 'striker'],
-            shareRatio: 0.45,
-          },
-        ],
         detachment: {
           squadName: '北麓护脉死守支队',
           missionType: '防御死守',
@@ -1902,19 +1892,6 @@ export const BOOK3_MAPS: SinnohMapDef[] = [
         arena: { minX: 7, maxX: 33, minY: 12, maxY: 36 },
         heroBattlePos: { x: 30, y: 22, facing: 3 },
         enemyTactic: 'phalanx',
-        splitKind: 'terrain_divide',
-        splitBrief: '磁暴深坑上下铁轨分隔：主阵同亚玄于东升降梯正面顶住钢铁密集方阵，北翼循北矿道侧击！',
-        splitGroups: [
-          {
-            label: '北矿轨破甲侧翼',
-            x: 28,
-            y: 14,
-            facing: 3,
-            companionIds: ['tiequan_machop', 'duanfeng', 'shafeng_gible'],
-            preferArchetypes: ['striker', 'flier', 'tank'],
-            shareRatio: 0.45,
-          },
-        ],
         detachment: {
           squadName: '西海破枷攻坚支队',
           missionType: '进攻攻坚',

@@ -47,11 +47,18 @@ export function isHumanWalkable(cell: TileCell | undefined, allowSurf = false): 
 }
 
 export function canStepElevation(curCell: TileCell, nextCell: TileCell, maxJump: number): boolean {
+  if (maxJump >= 4) return true; // Flying / Levitate Pokémon soar freely over sheer cliffs!
   const diff = Math.abs(nextCell.height - curCell.height);
+  if (diff === 0) return true;
   if (curCell.terrain === 'stairs' || nextCell.terrain === 'stairs') {
-    return diff <= Math.max(2, maxJump);
+    return diff <= 2;
   }
-  return diff <= maxJump;
+  // Surfing/wading between water (height=0) and shoreline/sandbank (height=1)
+  if ((curCell.terrain === 'water' || nextCell.terrain === 'water') && diff <= 1) {
+    return true;
+  }
+  // Sheer mountain cliffs & elevated ramparts are strictly impassable without stairs!
+  return false;
 }
 
 export function getMoveCost(unit: BattleUnit, cell: TileCell): number {
@@ -99,7 +106,7 @@ export function computeMovableTiles(
     unit.moveMode === 'levitate' ||
     unit.abilityId === 'levitate' ||
     unit.types.includes('Flying');
-  const effectiveJump = floats ? 5 : Math.max(1, unit.jump);
+  const effectiveJump = floats ? 5 : 1;
 
   const occupiedByEnemy = new Set<string>();
   const occupiedByAlly = new Set<string>();

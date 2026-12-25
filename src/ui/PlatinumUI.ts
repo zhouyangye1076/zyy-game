@@ -1,4 +1,5 @@
 import { assets } from '../engine/assets';
+import { analyzePlayerHabits } from '../game/battleRandomizer';
 import { navigateGrid2D, SinnohWorldEngine } from '../game/SinnohWorldEngine';
 import { getAbility } from '../game/data/abilities';
 import { CHARACTERS, getCharacterMugshot } from '../game/data/characters';
@@ -2018,8 +2019,17 @@ export class PlatinumUIManager {
           </div>`
         : '';
 
+    const coachTip = b.getActiveTutorialCoachTip();
+    const tutorialCoachHTML = coachTip
+      ? `<div class="fe-blue-panel" style="position:absolute; top:10px; left:12px; width:min(410px, calc(100% - 392px)); padding:5px 10px; z-index:20; pointer-events:none; display:flex; flex-direction:column; gap:3px; overflow:hidden;">
+           <div style="color:#ffe068; font-size:21px; line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${coachTip.title}</div>
+           <div style="color:#e8f4ff; font-size:19px; line-height:1.25;">${coachTip.body}</div>
+         </div>`
+      : '';
+
     this.root.innerHTML = `
       ${toastHTML}
+      ${tutorialCoachHTML}
       ${topRightDockHTML}
       ${battleBoxHTML}
       ${initiativeBarHTML}
@@ -2583,6 +2593,10 @@ export class PlatinumUIManager {
             </div>
 
             <div class="poke-white-box" style="line-height:1.45; display:flex; flex-direction:column; gap:4px;">
+              ${(() => {
+                const hpInfo = analyzePlayerHabits(save.habitProfile, false);
+                return `<div style="color:#5c3410; border-bottom:2px solid #c8dcd4; padding-bottom:3px; font-size:20px;">【统帅战风记录】${hpInfo.habitSummary}${hpInfo.counterTag ? ` → 敌军预警：【${hpInfo.counterTag}】` : ''}</div>`;
+              })()}
               ${
                 mapDet
                   ? `<div style="color:#184880; border-bottom:2px solid #c8dcd4; padding-bottom:3px;">【分遣军令】本幕由「${mapDet.squadName}」执行【${mapDet.missionType}】——${mapDet.parallelFrontNote}</div>`

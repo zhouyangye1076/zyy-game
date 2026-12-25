@@ -3,6 +3,16 @@ import { GBAAudio } from '../engine/audio';
 import { GBAInput } from '../engine/input';
 import { decideUnitTurn, ENEMY_TACTIC_META, EnemyTacticMode, reconstructPath } from '../tactics/ai';
 import {
+  analyzePlayerHabits,
+  applyDynamicBattlefieldTerrain,
+  EnemyHabitCounterPlan,
+  ensureHabitProfile,
+  randomizeEncounterEnemySpecs,
+  recordBattleCompletedHabit,
+  recordPlayerMoveHabit,
+  recordPlayerWaitHabit,
+} from './battleRandomizer';
+import {
   CombatPreview,
   countGrassrootsBrothersNearby,
   facingFromDelta,
@@ -421,6 +431,8 @@ export class SinnohWorldEngine {
   // Active In-Place Tactical Encounter State
   public activeEncounter: WorldEncounterDef | null = null;
   public arenaBounds: ArenaBounds | undefined = undefined;
+  public activeCounterPlan: EnemyHabitCounterPlan | null = null;
+  public activeVariationSummary = '';
   private preBattleHeroPos = { x: 28, y: 23, facing: 2 as Facing };
 
   public turnNumber = 1;
@@ -706,9 +718,12 @@ export class SinnohWorldEngine {
   }
 
   public enterFreeRoam(snapCameraImmediate = false, triggerAreaSign = false) {
+    this.rebuildWorldMap();
     this.worldPhase = 'free_roam';
     this.mode = 'roam_idle';
     this.activeEncounter = null;
+    this.activeCounterPlan = null;
+    this.activeVariationSummary = '';
     this.arenaBounds = undefined;
     this.roamPath = [];
     this.isIceSliding = false;
@@ -958,7 +973,9 @@ export class SinnohWorldEngine {
     if (enc.id !== 'enc13_wayward_cave' && foes.length > 0) {
       const heal = this.currentMap.npcs.find((n) => n.role === 'heal');
       const camp =
-        !heal || this.currentMap.id === 'map21_hq_sunyshore'
+        enc.id === 'enc28_distortion_cyrus_finale'
+          ? { x: 51, y: 42 }
+          : !heal || this.currentMap.id === 'map21_hq_sunyshore'
           ? startPos
           : {
               x: Math.round((startPos.x + heal.x) * 0.5),
@@ -1022,18 +1039,23 @@ export class SinnohWorldEngine {
 
     while (q.length > 0) {
       const [cx, cy] = q.shift()!;
-      for (const [dx, dy] of [
-        [0, 1],
-        [0, -1],
-        [1, 0],
-        [-1, 0],
-      ]) {
-        const nx = cx + dx;
-        const ny = cy + dy;
+      const curCell = this.tiles[cy]?.[cx];
+      if (!curCell) continue;
+      const nextCoords: [number, number, boolean][] = [
+        [cx, cy + 1, false],
+        [cx, cy - 1, false],
+        [cx + 1, cy, false],
+        [cx - 1, cy, false],
+      ];
+      if (curCell.warpTo) {
+        nextCoords.push([curCell.warpTo.x, curCell.warpTo.y, true]);
+      }
+      for (const [nx, ny, viaWarp] of nextCoords) {
         const nk = `${nx},${ny}`;
         if (nx < 0 || ny < 0 || nx >= this.mapW || ny >= this.mapH || openVis.has(nk)) continue;
         const cell = this.tiles[ny]?.[nx];
         if (!cell || !isHumanWalkable(cell, true)) continue;
+        if (!viaWarp && !canStepElevation(curCell, cell, 1)) continue;
         const cls = this.classifyWarZoneTile(enc, later, startOrigin, nx, ny);
         if (cls.tag === 'open') {
           openVis.add(nk);
@@ -1916,7 +1938,25 @@ export class SinnohWorldEngine {
     this.turnNumber = 1;
     this.escapedCount = 0;
     this.triggeredMidTurns.clear();
+    // Reset to clean base grid before applying fresh per-entry procedural terrain & enemy variations!
+    this.rebuildWorldMap();
     this.clearAllBattlefieldMines();
+
+    this.campaign.habitProfile = ensureHabitProfile(this.campaign.habitProfile);
+    this.activeCounterPlan = analyzePlayerHabits(this.campaign.habitProfile, Boolean(enc.isTutorial));
+    const battleSeed = Math.floor(Math.random() * 0x7fffffff) || 1337;
+    const terrainVar = applyDynamicBattlefieldTerrain(enc, this.tiles, [], battleSeed);
+    const enemyVar = randomizeEncounterEnemySpecs(
+      enc,
+      enc.units,
+      this.tiles,
+      this.activeCounterPlan,
+      battleSeed
+    );
+    this.activeVariationSummary = [terrainVar.terrainNote, enemyVar.rosterNote]
+      .filter(Boolean)
+      .join(' · ');
+
     for (const pm of enc.prelaidMines ?? []) {
       if (this.tiles[pm.y]?.[pm.x]) {
         this.tiles[pm.y][pm.x].landmine = { team: pm.team, kind: 'blast' };
@@ -1943,8 +1983,17 @@ export class SinnohWorldEngine {
     this.heroUnit = battleHero;
 
     const curDiff = this.campaign.difficulty ?? 'standard';
-    const npcCombatUnits = enc.units.map((spec, idx) => {
-      const u = spawnStageBattleUnit(spec, idx, curDiff);
+    const tutEase = enc.id === 'enc1_r201_barry' ? 0.76 : enc.isTutorial ? 0.84 : 1.0;
+    const npcCombatUnits = enemyVar.specs.map((spec, idx) => {
+      const easedSpec =
+        tutEase < 1 && (spec.team ?? 'enemy') === 'enemy'
+          ? {
+              ...spec,
+              offMult: (spec.offMult ?? 1) * tutEase,
+              hpMult: (spec.hpMult ?? 1) * (enc.id === 'enc1_r201_barry' ? 0.85 : 0.9),
+            }
+          : spec;
+      const u = spawnStageBattleUnit(easedSpec, idx, curDiff);
       u.hideOverheadBar = false;
       return u;
     });
@@ -2129,11 +2178,29 @@ export class SinnohWorldEngine {
       this.triggerBattleOpeningAbilities();
       if (!this.battleNotice) {
         const posture = this.getBattleTacticalPostureSummary();
-        if (enc.detachment) {
+        const counterLine = this.activeCounterPlan?.counterNotice ?? '';
+        const varSuffix = this.activeVariationSummary ? `（战场动态：${this.activeVariationSummary}）` : '';
+        if (enc.isTutorial) {
+          this.showBattleNotice(
+            enc.id === 'enc1_r201_barry'
+              ? '【实战教学·第一课】移动走位、兵种分工与桥头卡位'
+              : '【实战教学·第二课】属性克制、远程炮台与峭壁石阶',
+            enc.id === 'enc1_r201_barry'
+              ? '左上角会随操作实时给出提示，友军伙伴也会在战斗中逐步指导！'
+              : '留意右上角【克制倍率】与南岸【二层峭壁石阶】，善用远程与治疗！',
+            4.2
+          );
+        } else if (counterLine) {
+          this.showBattleNotice(
+            `【敌情反制 · ${this.activeCounterPlan?.counterTag}】敌阵：${posture.enemyTag}`,
+            `${counterLine}${varSuffix}`,
+            4.2
+          );
+        } else if (enc.detachment) {
           const catchNote =
             caughtUpNames.length > 0
-              ? `分线同步 Lv.${Math.max(1, enc.recLevel - 2)}+ · 敌阵【${posture.enemyTag}】${posture.splitDetail}`
-              : `敌阵【${posture.enemyTag}】· ${posture.splitDetail || enc.detachment.parallelFrontNote}`;
+              ? `分线同步 Lv.${Math.max(1, enc.recLevel - 2)}+ · 敌阵【${posture.enemyTag}】${varSuffix}`
+              : `${posture.splitDetail || enc.detachment.parallelFrontNote}${varSuffix}`;
           this.showBattleNotice(
             `【${enc.detachment.squadName} · ${posture.ourTag}】对决【${posture.enemyTag}】！`,
             catchNote,
@@ -2142,7 +2209,7 @@ export class SinnohWorldEngine {
         } else {
           this.showBattleNotice(
             `战役态势：【我军·${posture.ourTag}】对决【敌军·${posture.enemyTag}】！`,
-            posture.splitDetail || posture.enemyDesc,
+            `${posture.splitDetail || posture.enemyDesc}${varSuffix}`,
             3.6
           );
         }
@@ -2291,7 +2358,68 @@ export class SinnohWorldEngine {
   }
 
   public getActiveEnemyTactic(): EnemyTacticMode {
-    return this.activeEncounter?.enemyTactic ?? 'phalanx';
+    return (
+      this.activeCounterPlan?.overrideTactic ??
+      this.activeEncounter?.enemyTactic ??
+      'phalanx'
+    );
+  }
+
+  public getActiveTutorialCoachTip(): { title: string; body: string } | null {
+    const enc = this.activeEncounter;
+    if (!enc?.isTutorial || this.worldPhase !== 'tactical_battle') return null;
+    if (
+      this.mode === 'dialogue' ||
+      this.mode === 'action_anim' ||
+      this.mode === 'ai_turn' ||
+      this.mode === 'victory_summary' ||
+      this.mode === 'defeat' ||
+      this.mode === 'evolve_anim' ||
+      this.mode === 'move_learn'
+    ) {
+      return null;
+    }
+    const isLesson2 = enc.id !== 'enc1_r201_barry';
+    switch (this.mode) {
+      case 'explore':
+        return {
+          title: isLesson2 ? '◆ 教学指引 · 观察敌情' : '◆ 教学指引 · 第1步：选定行动同伴',
+          body: '按方向键移动光标，或直接按 [Z] 聚焦当前轮到行动的己方单位（点敌军可查看其威胁范围）。',
+        };
+      case 'move_select':
+        return isLesson2
+          ? {
+              title: '◆ 教学指引 · 峭壁阻挡与石阶山口',
+              body: '陡峭山崖陆军爬不上去，必须走【石阶】上下；唯有飞行/飘浮宝可梦可直接飞越峭壁！法师宜留后排2格。',
+            }
+          : {
+              title: '◆ 教学指引 · 第2步：移动与兵种站位',
+              body: '蓝格为可走范围：坦克宜卡住2格木桥头挡路，深草丛可减伤；刺客/飞行系可跨河侧击，主将留后排支援！',
+            };
+      case 'action_menu':
+        return {
+          title: '◆ 教学指引 · 第3步：下达战术指令',
+          body: '【战斗】施放招式，【背包】给受伤友军喂伤药；若走错位置，按 [X] 或选【撤回】即可重走！',
+        };
+      case 'skill_select':
+        return isLesson2
+          ? {
+              title: '◆ 教学指引 · 属性克制与物/特分工',
+              body: '超能克毒、水/草克岩石、电/岩克飞行！对高物防岩石怪用【特攻】更痛，灰色无目标表示射程内无敌军。',
+            }
+          : {
+              title: '◆ 教学指引 · 查看招式威力与射程',
+              body: '留意每招的【威力·物/特】与下方【射程】：射程 2-3 可隔空白嫖近战敌军，不会吃到反击！',
+            };
+      case 'skill_target':
+      case 'item_target':
+        return {
+          title: '◆ 教学指引 · 第4步：快速锁敌与伤害预测',
+          body: '按 ▲▼◀▶ 可在射程内有效目标间一键切换！先看右上角【预计掉血与克制倍率】，确认无误按 [Z] 出手！',
+        };
+      default:
+        return null;
+    }
   }
 
   public getBattleTacticalPostureSummary(): {
@@ -2301,23 +2429,25 @@ export class SinnohWorldEngine {
     enemyTag: string;
     enemyColor: string;
     enemyDesc: string;
+    counterTag: string;
   } {
     const enc = this.activeEncounter;
-    const enemyMode: EnemyTacticMode = enc?.enemyTactic ?? 'phalanx';
+    const enemyMode: EnemyTacticMode = this.getActiveEnemyTactic();
     const meta = ENEMY_TACTIC_META[enemyMode];
     const wingCount =
       (enc?.splitGroups?.length ?? 0) > 0
         ? enc!.splitGroups!.length
         : enc?.detachment?.wingSpawns?.length ?? 0;
     const kindMap: Record<TacticalSplitKind, string> = {
-      terrain_divide: '地形分割',
+      terrain_divide: '地形分兵',
       story_split: '剧情分兵',
-      pincer_breach: '多路夹击',
+      pincer_breach: '分路夹击',
     };
-    const ourTag =
-      wingCount > 0
-        ? `${enc?.splitKind ? kindMap[enc.splitKind] : '分兵'}(${wingCount + 1}路)`
-        : '主力合阵';
+    const ourTag = enc?.isTutorial
+      ? '实战教学'
+      : wingCount > 0
+      ? `${enc?.splitKind ? kindMap[enc.splitKind] : '分兵'}(${wingCount + 1}路)`
+      : '主力合阵';
     const wingNames = (
       enc?.splitGroups?.map((g) => g.label) ??
       enc?.detachment?.wingSpawns?.map((w) => w.label) ??
@@ -2328,13 +2458,21 @@ export class SinnohWorldEngine {
       : wingNames
       ? `分兵阵位：主阵 + ${wingNames}`
       : '';
+    const counterTag = this.activeCounterPlan?.counterTag ?? '';
     return {
       ourTag,
       splitDetail,
       enemyMode,
-      enemyTag: meta.tag,
+      enemyTag: counterTag ? `${meta.tag}·${counterTag}` : meta.tag,
       enemyColor: meta.color,
-      enemyDesc: `${meta.title}——${meta.desc}`,
+      enemyDesc: [
+        `${meta.title}——${meta.desc}`,
+        this.activeCounterPlan?.counterNotice ?? '',
+        this.activeVariationSummary ? `本局随机地形/配兵：${this.activeVariationSummary}` : '',
+      ]
+        .filter(Boolean)
+        .join(' ｜ '),
+      counterTag,
     };
   }
 
@@ -2359,6 +2497,9 @@ export class SinnohWorldEngine {
   public finishBattleAndResumeExploration(wasVictory: boolean) {
     this.clearAllBattlefieldMines();
     this.syncAllPlayerUnitsToRoster();
+    this.campaign.habitProfile = ensureHabitProfile(this.campaign.habitProfile);
+    recordBattleCompletedHabit(this.campaign.habitProfile);
+    saveStore.save(this.campaign);
 
     if (wasVictory) {
       let rx = this.heroUnit.x;
@@ -3201,7 +3342,8 @@ export class SinnohWorldEngine {
           this.turnNumber,
           undefined,
           this.getEnemyObjectivePushGoal(),
-          this.getActiveEnemyTactic()
+          this.getActiveEnemyTactic(),
+          this.activeCounterPlan?.aiMod
         );
         if (probeDec.path.length <= 1 && probeDec.actionType === 'wait') {
           next.facing = probeDec.endFacing;
@@ -3411,6 +3553,10 @@ export class SinnohWorldEngine {
       this.audio.sfx('confirm');
       this.callbacks.onUIUpdate();
     } else {
+      if (this.activeUnit.team === 'player') {
+        this.campaign.habitProfile = ensureHabitProfile(this.campaign.habitProfile);
+        recordPlayerWaitHabit(this.campaign.habitProfile);
+      }
       // Auto-guard toward nearest living enemy when standing by so frontline tanks don't expose their back!
       const nearestFoe = this.units
         .filter((f) => f.team === 'enemy' && f.hp > 0 && !f.hiddenInCutscene)
@@ -5231,6 +5377,20 @@ export class SinnohWorldEngine {
     usedSlot?: { pp: number; maxPP: number }
   ): string {
     const aoe = computeAOETiles(attacker.x, attacker.y, tx, ty, move, this.tiles, this.arenaBounds);
+    if (attacker.team === 'player' && !move.placeMine) {
+      const foeHits = aoe.filter((c) => {
+        const u = this.unitAt(c.x, c.y);
+        return Boolean(u && u.team === 'enemy');
+      }).length;
+      this.campaign.habitProfile = ensureHabitProfile(this.campaign.habitProfile);
+      recordPlayerMoveHabit(
+        this.campaign.habitProfile,
+        move,
+        Math.abs(tx - attacker.x) + Math.abs(ty - attacker.y),
+        this.turnNumber,
+        foeHits
+      );
+    }
     let expEarned = 0;
     let triggeredPressure = false;
     const refRecLv = this.activeEncounter?.recLevel ?? attacker.level;
@@ -6062,7 +6222,8 @@ export class SinnohWorldEngine {
       this.turnNumber,
       actor.team === 'enemy' ? this.enemyPhaseFocusCounts : undefined,
       this.getEnemyObjectivePushGoal(),
-      this.getActiveEnemyTactic()
+      this.getActiveEnemyTactic(),
+      this.activeCounterPlan?.aiMod
     );
 
     if (dec.path.length <= 1 && dec.actionType === 'wait') {
