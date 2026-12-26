@@ -1,6 +1,7 @@
 # 宝可梦战棋：神奥战记（GBA / NDS 像素史诗战棋）
 
-👉 **在线畅玩地址（点击即玩）：[https://zhouyangye1076.github.io/zyy-game/](https://zhouyangye1076.github.io/zyy-game/)**
+👉 **在线畅玩地址（点击即玩）：[https://zhouyangye1076.github.io/zyy-game/](https://zhouyangye1076.github.io/zyy-game/)**  
+📜 **历次版本更新记录：[CHANGELOG.md](./CHANGELOG.md)**（当前版本：`v1.2.0`）
 
 融合《鬼武者战略版》《火焰纹章（GBA 三部曲）》《皇家骑士团》的战术战棋骨架与《宝可梦 白金／心金魂银》神奥世界观的纯前端网页战棋（SRPG）游戏。无需后端服务器，存档自动保存在浏览器本地（`localStorage`），直接点击上方网页链接即可游玩。
 
