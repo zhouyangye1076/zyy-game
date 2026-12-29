@@ -178,10 +178,10 @@ export function resolveLiveCompanionIdentity(
       u.name.startsWith(`${profile.callSign}·`) ||
       u.name.startsWith(`${profile.callSign} (`));
 
-  // Priority 1: Live unit currently standing on the battlefield / map (100% visual consistency!)
+  // Priority 1: Live unit currently standing on the battlefield / map (including 0-HP unit delivering retreat quote!)
   const liveUnit =
-    units.find((u) => u.hp > 0 && !u.npcId && matchesUnit(u)) ??
-    units.find((u) => u.hp > 0 && matchesUnit(u));
+    units.find((u) => (u.hp > 0 || u.retreatPending) && !u.npcId && matchesUnit(u)) ??
+    units.find((u) => (u.hp > 0 || u.retreatPending) && matchesUnit(u));
 
   // Priority 2: Player's current campaign roster member
   const rosterMon = save?.roster.find(

@@ -365,4 +365,10 @@ export interface BattleUnit {
   emote?: UnitEmote;
   emoteTimer?: number;
   hiddenInCutscene?: boolean;
+  /** True once this unit's Fire Emblem style defeat/retreat quote has been queued/played */
+  retreatQuotePlayed?: boolean;
+  /** Keeps a 0-HP unit visibly reeling on the map until its retreat quote finishes */
+  retreatPending?: boolean;
+  /** Smooth post-quote flicker & dissolve fade-out timer (seconds) before disappearing */
+  retreatFadeTimer?: number;
 }

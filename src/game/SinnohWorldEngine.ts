@@ -18,6 +18,10 @@ import {
   resolveLiveCompanionIdentity,
 } from './companionStage';
 import {
+  buildUnitDefeatRetreatLine,
+  shouldPlayDefeatRetreatQuote,
+} from './defeatQuotes';
+import {
   CombatPreview,
   countGrassrootsBrothersNearby,
   facingFromDelta,
@@ -512,6 +516,8 @@ export class SinnohWorldEngine {
     dirY: number;
   }[] = [];
   public activeSpeakerUid: string | null = null;
+  private pendingRetreatQueue: BattleUnit[] = [];
+  private retreatDissolveHold: { timer: number; onDone: () => void } | null = null;
 
   public bannerText = '';
   private bannerTimer = 0;
@@ -751,6 +757,8 @@ export class SinnohWorldEngine {
     this.cutsceneWalks = [];
     this.cutsceneGestures = [];
     this.activeSpeakerUid = null;
+    this.pendingRetreatQueue = [];
+    this.retreatDissolveHold = null;
 
     this.audio.playBGM(this.currentMap.bgm);
 
@@ -1459,7 +1467,22 @@ export class SinnohWorldEngine {
         `${u.name} 发动【怪力撞石】！`,
         `巨石砸中 ${foe.name}，造成 ${crashDmg} 点伤害${foe.hp <= 0 ? '并将其击倒' : ''}！`
       );
+      if (foe.hp <= 0) {
+        this.enqueueDefeatRetreatIfEligible(foe);
+      }
       this.awardExp(u, 34);
+      this.enqueueForcedEnemyCommanderRetreats();
+      if (this.pendingRetreatQueue.length > 0) {
+        this.playPendingRetreatQuotes(() => {
+          if (this.checkVictoryOrDefeat()) return;
+          if (this.pendingMoveLearns.length > 0) {
+            this.startNextMoveLearn('finish_turn');
+            return;
+          }
+          this.completeActiveUnitTurn('move');
+        });
+        return;
+      }
       if (this.checkVictoryOrDefeat()) return;
     } else if (this.tiles[by]?.[bx] && this.tiles[by][bx].terrain !== 'water') {
       this.tiles[by][bx].deco = 'boulder';
@@ -1933,6 +1956,17 @@ export class SinnohWorldEngine {
       }
     }
 
+    if (this.retreatDissolveHold) {
+      this.retreatDissolveHold.timer -= dt * spd;
+      if (this.retreatDissolveHold.timer <= 0) {
+        const done = this.retreatDissolveHold.onDone;
+        this.retreatDissolveHold = null;
+        done();
+        this.callbacks.onUIUpdate();
+      }
+      return true;
+    }
+
     return false;
   }
 
@@ -1957,6 +1991,8 @@ export class SinnohWorldEngine {
     this.turnNumber = 1;
     this.escapedCount = 0;
     this.triggeredMidTurns.clear();
+    this.pendingRetreatQueue = [];
+    this.retreatDissolveHold = null;
     // Reset to clean base grid before applying fresh per-entry procedural terrain & enemy variations!
     this.rebuildWorldMap();
     this.clearAllBattlefieldMines();
@@ -2633,7 +2669,7 @@ export class SinnohWorldEngine {
       if (compInfo.liveUnit) return compInfo.liveUnit;
       const hiddenComp = this.units.find(
         (u) =>
-          u.hp > 0 &&
+          (u.hp > 0 || u.retreatPending) &&
           !u.isTrainer &&
           (u.companionId === compInfo.profile.companionId ||
             u.name === compInfo.profile.callSign ||
@@ -2650,7 +2686,7 @@ export class SinnohWorldEngine {
     // 3. Explicit focusActor when it matches the speaker's side or trainerId / speakerName
     if (beat.focusActor && beat.focusActor !== 'hero_trainer') {
       const explicit = this.units.find(
-        (u) => u.hp > 0 && (u.uid === beat.focusActor || u.npcId === beat.focusActor)
+        (u) => (u.hp > 0 || u.retreatPending) && (u.uid === beat.focusActor || u.npcId === beat.focusActor)
       );
       if (explicit) {
         const sameSide =
@@ -2666,7 +2702,7 @@ export class SinnohWorldEngine {
     if (beat.speakerName) {
       const byName = this.units.find(
         (u) =>
-          u.hp > 0 &&
+          (u.hp > 0 || u.retreatPending) &&
           (u.name === beat.speakerName ||
             u.overheadQuestTag?.includes(beat.speakerName!))
       );
@@ -2674,7 +2710,7 @@ export class SinnohWorldEngine {
     }
 
     const byTrainer = this.units.find(
-      (u) => u.hp > 0 && u.isTrainer && u.trainerId === beat.charId
+      (u) => (u.hp > 0 || u.retreatPending) && u.isTrainer && u.trainerId === beat.charId
     );
     if (byTrainer) return byTrainer;
 
@@ -4204,6 +4240,9 @@ export class SinnohWorldEngine {
       }
 
       if (u.flashFrames && u.flashFrames > 0) u.flashFrames--;
+      if (u.retreatFadeTimer && u.retreatFadeTimer > 0) {
+        u.retreatFadeTimer = Math.max(0, u.retreatFadeTimer - dt);
+      }
       if (u.emoteTimer && u.emoteTimer > 0) {
         u.emoteTimer -= dt;
         if (u.emoteTimer <= 0) u.emote = undefined;
@@ -5629,29 +5668,41 @@ export class SinnohWorldEngine {
           return;
         }
         const afterAction = seq.afterAction;
-        seq.attacker.animState = 'idle';
-        seq.attacker.lungeX = 0;
-        seq.attacker.lungeY = 0;
-        seq.attacker.jumpArc = 0;
+        const actingUnit = seq.attacker;
+        const seqKind = seq.kind;
+        const seqMove = seq.move;
+        actingUnit.animState = 'idle';
+        actingUnit.lungeX = 0;
+        actingUnit.lungeY = 0;
+        actingUnit.jumpArc = 0;
         this.activeCombatPresentation = null;
 
-        if (this.checkVictoryOrDefeat()) return;
+        const finishPostCombatResolution = () => {
+          if (this.checkVictoryOrDefeat()) return;
 
-        if (this.evolveQueue.length > 0) {
-          this.startNextEvolution(afterAction);
-        } else if (this.pendingMoveLearns.length > 0) {
-          this.startNextMoveLearn(afterAction);
-        } else if (afterAction === 'finish_turn') {
-          this.completeActiveUnitTurn();
-        } else {
-          seq.attacker.acted = true;
-          seq.attacker.wt += getActionRecoveryWT(
-            seq.attacker,
-            seq.kind === 'item' ? 'item' : 'move',
-            seq.move
-          );
-          this.advanceToNextInitiativeTurn(false);
+          if (this.evolveQueue.length > 0) {
+            this.startNextEvolution(afterAction);
+          } else if (this.pendingMoveLearns.length > 0) {
+            this.startNextMoveLearn(afterAction);
+          } else if (afterAction === 'finish_turn') {
+            this.completeActiveUnitTurn();
+          } else {
+            actingUnit.acted = true;
+            actingUnit.wt += getActionRecoveryWT(
+              actingUnit,
+              seqKind === 'item' ? 'item' : 'move',
+              seqMove
+            );
+            this.advanceToNextInitiativeTurn(false);
+          }
+        };
+
+        this.enqueueForcedEnemyCommanderRetreats();
+        if (this.pendingRetreatQueue.length > 0) {
+          this.playPendingRetreatQuotes(finishPostCombatResolution);
+          return;
         }
+        finishPostCombatResolution();
       }
     }
   }
@@ -6013,6 +6064,9 @@ export class SinnohWorldEngine {
       occ.flashFrames = 16;
       occ.animState = 'hurt';
       occ.animTimer = 0.55;
+      if (occ.hp <= 0) {
+        this.enqueueDefeatRetreatIfEligible(occ);
+      }
       this.triggerUnitGesture(
         occ,
         'recoil_back',
@@ -6143,7 +6197,11 @@ export class SinnohWorldEngine {
         }
       }
 
-      if (!sameSide) {
+      if (sameSide) {
+        if (occ.hp <= 0) {
+          logs.push(`${occ.name} 力竭退场`);
+        }
+      } else {
         if (occ.hp <= 0) {
           logs.push(`${occ.name} 倒下了`);
           expEarned += this.scaleExpByLevel(attacker.level, occ.level, 56);
@@ -6690,6 +6748,88 @@ export class SinnohWorldEngine {
     return true;
   }
 
+  private enqueueDefeatRetreatIfEligible(unit: BattleUnit) {
+    if (this.worldPhase !== 'tactical_battle') return;
+    if (unit.retreatQuotePlayed || !shouldPlayDefeatRetreatQuote(unit)) return;
+    unit.retreatQuotePlayed = true;
+    unit.retreatPending = true;
+    unit.animState = 'hurt';
+    unit.animTimer = 2.0;
+    this.pendingRetreatQueue.push(unit);
+  }
+
+  /**
+   * When all enemy Pokémon are wiped out and no reserve wave remains, any surviving
+   * Enemy Trainer Commanders are forced to withdraw — queue their retreat quotes too!
+   */
+  private enqueueForcedEnemyCommanderRetreats() {
+    if (this.worldPhase !== 'tactical_battle' || !this.activeEncounter) return;
+    const aliveEnemyMons = this.units.filter(
+      (u) => u.team === 'enemy' && !u.isTrainer && u.hp > 0
+    );
+    if (aliveEnemyMons.length > 0) return;
+
+    const hasPendingEnemyWave = Boolean(
+      this.activeEncounter.midEvents?.some(
+        (m) =>
+          !this.triggeredMidTurns.has(m.turn) &&
+          (m.spawns ?? []).some((s) => (s.team ?? 'enemy') === 'enemy')
+      )
+    );
+    if (hasPendingEnemyWave) return;
+
+    const aliveEnemyTrainers = this.units.filter(
+      (u) => u.team === 'enemy' && u.isTrainer && u.hp > 0
+    );
+    for (const et of aliveEnemyTrainers) {
+      et.hp = 0;
+      this.enqueueDefeatRetreatIfEligible(et);
+    }
+  }
+
+  private playPendingRetreatQuotes(onAllDone: () => void) {
+    const nextFallen = this.pendingRetreatQueue.shift();
+    if (!nextFallen) {
+      onAllDone();
+      return;
+    }
+
+    nextFallen.animState = 'hurt';
+    nextFallen.animTimer = 2.0;
+    const retreatLine = buildUnitDefeatRetreatLine(nextFallen, this.units, this.campaign);
+
+    this.playDialogue([retreatLine], () => {
+      nextFallen.retreatPending = false;
+      nextFallen.retreatFadeTimer = 0.44;
+      nextFallen.flashFrames = 12;
+      this.audio.sfx('cancel');
+      this.addVFX(
+        nextFallen.x,
+        nextFallen.y,
+        nextFallen.x,
+        nextFallen.y,
+        nextFallen.team === 'enemy' ? '#ffa078' : '#88e0ff',
+        'burst',
+        0.44
+      );
+      this.addCallout(
+        nextFallen.x,
+        nextFallen.y,
+        nextFallen.team === 'enemy' ? `${nextFallen.name} 败退!` : `${nextFallen.name} 退场!`,
+        nextFallen.team === 'enemy' ? '#ffd878' : '#98ecff'
+      );
+
+      if (this.pendingRetreatQueue.length > 0) {
+        this.playPendingRetreatQuotes(onAllDone);
+      } else {
+        // Hold 0.38s so the player watches the unit flicker and dissolve off the map before next event!
+        this.mode = 'action_anim';
+        this.retreatDissolveHold = { timer: 0.38, onDone: onAllDone };
+        this.callbacks.onUIUpdate();
+      }
+    });
+  }
+
   private checkVictoryOrDefeat(): boolean {
     const heroAlive = this.units.some((u) => u.isHeroLeader && u.hp > 0);
     const playerMonsAlive = this.units.some(
@@ -6997,7 +7137,13 @@ export class SinnohWorldEngine {
     // whenever a Pokémon or character stands behind it — ZERO occlusion anywhere on the battlefield!
     const rearFocusCoords: { x: number; y: number }[] = [];
     for (const u of this.units) {
-      if (u.hp <= 0 || u.hiddenInCutscene) continue;
+      const isRetreatVisible = Boolean(
+        u.retreatPending || (u.retreatFadeTimer && u.retreatFadeTimer > 0)
+      );
+      if ((u.hp <= 0 && !isRetreatVisible) || u.hiddenInCutscene) continue;
+      if (u.retreatPending) {
+        u.animState = 'hurt';
+      }
       rearFocusCoords.push({
         x: Math.round(u.renderX ?? u.x),
         y: Math.round(u.renderY ?? u.y),
@@ -7138,7 +7284,13 @@ export class SinnohWorldEngine {
         : null;
 
     for (const u of this.units) {
-      if (u.hp <= 0 || u.hiddenInCutscene) continue;
+      const isRetreatVisible = Boolean(
+        u.retreatPending || (u.retreatFadeTimer && u.retreatFadeTimer > 0)
+      );
+      if ((u.hp <= 0 && !isRetreatVisible) || u.hiddenInCutscene) continue;
+      if (u.retreatPending) {
+        u.animState = 'hurt';
+      }
       const isCutsceneWalking = this.cutsceneWalks.some((cw) => cw.unit.uid === u.uid);
       const isInterpolating =
         isCutsceneWalking ||
@@ -7173,6 +7325,13 @@ export class SinnohWorldEngine {
         ) {
           occludeAlpha = 0.48;
         }
+      }
+      if (u.retreatFadeTimer && u.retreatFadeTimer > 0) {
+        const ratio = Math.max(0, Math.min(1, u.retreatFadeTimer / 0.44));
+        const flicker = Math.floor(u.retreatFadeTimer * 30) % 2 === 0 ? 0.96 : 0.34;
+        occludeAlpha *= ratio * flicker;
+      } else if (u.retreatPending) {
+        occludeAlpha *= 0.88;
       }
       const isCurrentTurn =
         this.worldPhase === 'tactical_battle' &&
