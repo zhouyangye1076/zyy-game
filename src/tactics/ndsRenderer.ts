@@ -881,6 +881,7 @@ export function resolveNDSCardinalRows(facing: Facing): {
 export interface NDSUnitRenderOpts {
   isCurrentTurn?: boolean;
   isTimelineHovered?: boolean;
+  isSpeaking?: boolean;
   occludeAlpha?: number;
   offsetPxX?: number;
 }
@@ -926,7 +927,18 @@ export function drawNDSUnit(
   ctx.ellipse(centerX, standY, 24 * z, 9 * z, 0, 0, Math.PI * 2);
   ctx.fill();
 
-  if (!unit.hideOverheadBar && (opts?.isCurrentTurn || opts?.isTimelineHovered)) {
+  if (opts?.isSpeaking) {
+    const pulse = Math.round(Math.sin(tick * 9) * 3 * z);
+    const rw = Math.round(60 * z) + pulse;
+    const rh = Math.round(22 * z);
+    const rx = Math.round(centerX - rw / 2);
+    const ry = Math.round(standY - rh * 0.5);
+    ctx.fillStyle = 'rgba(255, 232, 112, 0.24)';
+    ctx.fillRect(rx, ry, rw, rh);
+    ctx.strokeStyle = '#fff078';
+    ctx.lineWidth = Math.max(2, pxU + 1);
+    ctx.strokeRect(rx, ry, rw, rh);
+  } else if (!unit.hideOverheadBar && (opts?.isCurrentTurn || opts?.isTimelineHovered)) {
     const pulse = Math.round(Math.sin(tick * 7) * 2 * z);
     const rw = Math.round(56 * z) + pulse;
     const rh = Math.round(20 * z);
@@ -1192,7 +1204,14 @@ export function drawNDSUnit(
     ctx.fillRect(Math.round(centerX - ew / 2 - 2), Math.round(popY - eh - 2), ew + 4, eh + 4);
     ctx.fillStyle = '#f8fcf8';
     ctx.fillRect(Math.round(centerX - ew / 2), Math.round(popY - eh), ew, eh);
-    ctx.fillStyle = unit.emote === '!' || unit.emote === '怒' ? '#d82820' : '#242c30';
+    ctx.fillStyle =
+      unit.emote === '!' || unit.emote === '怒'
+        ? '#d82820'
+        : unit.emote === '♥'
+        ? '#d83878'
+        : unit.emote === '汗'
+        ? '#2878c8'
+        : '#242c30';
     ctx.font = '24px "GBAPixel12", monospace';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';

@@ -1,5 +1,6 @@
 import { assets } from '../engine/assets';
 import { analyzePlayerHabits } from '../game/battleRandomizer';
+import { resolveLiveCompanionIdentity } from '../game/companionStage';
 import { navigateGrid2D, SinnohWorldEngine } from '../game/SinnohWorldEngine';
 import { getAbility } from '../game/data/abilities';
 import { CHARACTERS, getCharacterMugshot } from '../game/data/characters';
@@ -1323,19 +1324,20 @@ export class PlatinumUIManager {
     const speaker = CHARACTERS[speakerKey] ?? CHARACTERS.rowan;
     let displayName = line?.speakerName ?? speaker.name;
     let resolvedDexPortrait = line?.pokemonDexPortrait;
-    if (line?.speakerName) {
-      const callMatch = line.speakerName.match(/^([^ (（]+)\s*[(（][^)）]+[)）]/);
-      const callSign = callMatch?.[1];
-      const save = this.callbacks.getSave();
-      const liveMon = callSign
-        ? save?.roster.find((r) => r.nickname?.startsWith(`${callSign}·`))
-        : undefined;
-      if (liveMon) {
-        const liveSp = SPECIES[liveMon.speciesId];
-        if (liveSp) {
-          displayName = `${callSign} (${liveSp.name})`;
-          if (resolvedDexPortrait) resolvedDexPortrait = liveSp.dexNo;
-        }
+    const companionInfo = resolveLiveCompanionIdentity(
+      line?.speakerName,
+      engine?.units ?? [],
+      this.callbacks.getSave()
+    );
+    if (companionInfo) {
+      displayName = companionInfo.displayName;
+      resolvedDexPortrait = companionInfo.dexNo;
+    } else if (resolvedDexPortrait && line?.focusActor && engine) {
+      const actorUnit = engine.units.find(
+        (u) => !u.isTrainer && (u.uid === line.focusActor || u.npcId === line.focusActor)
+      );
+      if (actorUnit) {
+        resolvedDexPortrait = actorUnit.dexNo;
       }
     }
     const isPokeMug = Boolean(resolvedDexPortrait);

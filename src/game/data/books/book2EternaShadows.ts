@@ -32,7 +32,7 @@ export const BOOK2_MAPS: SinnohMapDef[] = [
         speakerName: '断风·飞天螳螂',
         pokemonDexPortrait: 123,
         side: 'left',
-        text: '（蹲在水渠边掬了一捧河水闻了闻）水里有变压器漏出来的焦油味。东桥头水草底下藏着个橙色的小水獭，嘴角还挂着麻绳毛刺——怕是刚咬断过银河团的驳船缆绳。',
+        text: '这水渠里有变压器漏出来的焦油味！东桥头水草底下藏着个橙色小水獭，嘴角还挂着麻绳毛刺——怕是刚咬断过银河团的驳船缆绳。',
       },
     ],
     portals: [
@@ -125,7 +125,7 @@ export const BOOK2_MAPS: SinnohMapDef[] = [
             speakerName: '苍牙 (利欧路)',
             pokemonDexPortrait: 447,
             side: 'left',
-            text: '（伸爪接住一片飘下来的粉花瓣，翻来覆去闻了半天）……在铁筒里十年只闻见过铁锈味。阿憨哥说这叫花瓣，不能当干粮吃，可闻着胸口挺轻快的。',
+            text: '……在铁筒里十年只闻见过铁锈味。阿憨哥说风里飘的这叫花瓣，不能当干粮吃，可闻着胸口挺轻快的。',
           },
         ],
       },
@@ -165,7 +165,7 @@ export const BOOK2_MAPS: SinnohMapDef[] = [
             charId: 'charon',
             side: 'right',
             focusActor: 'windworks_charon',
-            text: '（蹲在蓄电箱旁拿螺丝刀敲了敲读数表，头也不抬）咔呵呵……山梨那老顽固当年在评议会批我「滥用活体电流」，也不看看如今这座风车一夜攒下的高纯度电能，抵得上他写十年进化论文！',
+            text: '咔呵呵……山梨那老顽固当年在评议会批我「滥用活体电流」，也不看看如今这座风车一夜攒下的高纯度电能，抵得上他写十年进化论文！',
           },
           {
             charId: 'charon',
@@ -180,7 +180,7 @@ export const BOOK2_MAPS: SinnohMapDef[] = [
             side: 'left',
             focusActor: 'ally_fufeng',
             emote: { actor: 'ally_fufeng', mark: '怒' },
-            text: '（从南河湾芦苇根探出半个脑袋，吐掉嘴里嚼断的铜皮线头）老头子教我认了四年的顺水溜，全叫这破铁闸憋成死水臭沟了！岸上拿旗子的，你们替我吸住桥头那两只臭鼬，我顺水沟摸过去咬他裤腿！',
+            text: '呸，铜皮线头真难嚼！老头子教我认了四年的顺水溜，全叫这破铁闸憋成死水臭沟了！岸上拿旗子的，你们替我吸住桥头那两只臭鼬，我顺水沟摸过去咬他裤腿！',
           },
           {
             charId: 'riley',
@@ -285,7 +285,7 @@ export const BOOK2_MAPS: SinnohMapDef[] = [
             pokemonDexPortrait: 418,
             side: 'left',
             focusActor: 'hero_trainer',
-            text: '（一爪子拍落水坝闸杆，听着河水重新哗啦啦顺回老河道，满意地抖了抖胡须）水声顺耳多了。老放排人胳膊没好利索出不了船，北边湿原和百代河汊多，我替你们趟水路吧。',
+            text: '水坝闸杆放下来了，河水顺回老河道，水声顺耳多了！老放排人胳膊没好利索出不了船，北边湿原和百代河汊多，我替你们趟水路吧。',
           },
         ],
         units: [
@@ -392,7 +392,7 @@ export const BOOK2_MAPS: SinnohMapDef[] = [
         speakerName: '阿鸣 (圆法师)',
         pokemonDexPortrait: 401,
         side: 'left',
-        text: '（走到半明半暗的树荫里反而没那么缩脖子了，触角微微张开）……以前在祝庆老爷家黑布笼子里关久了，看不见亮光俺倒安心。前头三十步苔藓底下有药草味，还有人拿剪刀修树枝的轻响。',
+        text: '……以前在祝庆老爷家黑布笼子里关久了，走到这半明半暗的树荫里俺倒安心。前头三十步苔藓底下有药草味，还有人修剪树枝的轻响。',
       },
     ],
     portals: [
@@ -478,7 +478,7 @@ export const BOOK2_MAPS: SinnohMapDef[] = [
             speakerName: '断风·飞天螳螂',
             pokemonDexPortrait: 123,
             side: 'left',
-            text: '（正拿那块要回来的桐油磨刀石慢条斯理蹭着右镰刀刃）西北角小树后头有栋荒了三十年的老洋馆，里头倒没银河兵，就是总有股老蜡油味。打完林子里的仗有空可以去瞧瞧，备齐恶系或幽灵招式再去。',
+            text: '有桐油磨刀石在手，刀口快多了。西北角小树后头有栋荒了三十年的老洋馆，里头倒没银河兵，就是总有股老蜡油味。打完林子里的仗有空可以去瞧瞧，备齐恶系或幽灵招式再去。',
           },
         ],
       },
@@ -513,7 +513,7 @@ export const BOOK2_MAPS: SinnohMapDef[] = [
             charId: 'gardenia',
             side: 'left',
             focusActor: 'ally_gardenia',
-            text: '（蹲在古泉边拿麻布包好最后一株冻伤的樱花宝根须，抬头压低声音）别踩北边那片白三叶草，底下全是刚挪过来的幼苗。银河团今天换了不挂铃铛的猎蝠营，连我的罗丝雷朵都摸不准他们从哪条树道摸过来。',
+            text: '小声些，别踩北边那片白三叶草，底下全是刚挪过来的冻伤樱花宝幼苗。银河团今天换了不挂铃铛的猎蝠营，连我的罗丝雷朵都摸不准他们从哪条树道摸过来。',
           },
           {
             charId: 'blacksmith',
@@ -522,7 +522,7 @@ export const BOOK2_MAPS: SinnohMapDef[] = [
             side: 'left',
             focusActor: 'hero_trainer',
             emote: { actor: 'hero_trainer', mark: '!' },
-            text: '（把裂了一道缝的右触角贴在潮湿的树根上，小声开口）北道和西道刚才虫子突然不叫了……是贴地爬的毒骷蛙和臭鼬，西边四双脚，北边五双脚；东边树冠顶上还有三只收着翅膀滑过来的蝠群。',
+            text: '北道和西道刚才虫子突然不叫了……树根传来的动静是贴地爬的毒骷蛙和臭鼬，西边四双脚，北边五双脚；东边树冠顶上还有三只收着翅膀滑过来的蝠群！',
           },
           {
             charId: 'gardenia',
@@ -869,7 +869,7 @@ export const BOOK2_MAPS: SinnohMapDef[] = [
             pokemonDexPortrait: 92,
             side: 'left',
             focusActor: 'ally_yedeng',
-            text: '（你们刚迈进洋馆门槛，一阵阴冷紫雾猛地合拢两侧雕花回廊门，将走在队列两翼的同伴隔进了【西烛台廊】与【东藏书廊】！）……啧，宅子里的迷魂阵连你们的人也拆散了？别慌，顺两侧传送镜面就能往北厅汇合。',
+            text: '啧，你们刚迈进门槛，宅子里的阴冷紫雾就把两侧雕花回廊门合拢，把你们两翼同伴隔进【西烛台廊】与【东藏书廊】了？别慌，顺两侧传送镜面就能往北厅汇合。',
           },
           {
             charId: 'fantina',
@@ -983,7 +983,7 @@ export const BOOK2_MAPS: SinnohMapDef[] = [
             pokemonDexPortrait: 92,
             side: 'left',
             focusActor: 'hero_trainer',
-            text: '（飘到长桌尽头，看着壁炉上那张早就褪色发黄的全家福，呼出一口冷气把十二支银蜡烛挨个吹灭）……三十年喽。连银河团翻出来的城都旧报纸上都登着，那家少爷早在满金市买新庄园了，哪还记得这桌银刀叉。',
+            text: '……这十二支银蜡烛也该吹灭了，三十年喽。连银河团翻出来的城都旧报纸上都登着，那家少爷早在满金市买新庄园了，哪还记得壁炉上的老照片和这桌银刀叉。',
           },
           {
             charId: 'blacksmith',
@@ -1279,13 +1279,13 @@ export const BOOK2_MAPS: SinnohMapDef[] = [
             pokemonDexPortrait: 123,
             side: 'left',
             focusActor: 'hero_trainer',
-            text: '（在街角矮檐上按了按右镰）按攻城前咱们分好的三路阵位——大楼中庭埋了红雷，你领中路正街压阵，我带飞翼走【北钟楼巷】，铁拳带重步走【南暗渠街】，三路齐上石阶破她的铁笼！',
+            text: '按攻城前咱们分好的三路阵位——大楼中庭埋了红雷，你领中路正街压阵，我带飞翼走【北钟楼巷】，铁拳带重步走【南暗渠街】，三路齐上石阶破她的铁笼！',
           },
           {
             charId: 'jupiter',
             side: 'right',
             focusActor: 'eterna_jupiter',
-            text: '（靠在三层铁笼栏杆边修着指甲，瞥了一眼城下）我当是谁把冥王那老废物从风车所撵回来了。菜种馆主，昨天百代商会那几位老爷来求我发通行证时，可没一个人提过要把留在馆里的搭档领走。',
+            text: '我当是谁把冥王那老废物从风车所撵回来了。菜种馆主，昨天百代商会那几位老爷来求我发通行证时，可没一个人提过要把留在馆里的搭档领走。',
           },
           {
             charId: 'jupiter',
@@ -1300,7 +1300,7 @@ export const BOOK2_MAPS: SinnohMapDef[] = [
             side: 'left',
             focusActor: 'hero_trainer',
             emote: { actor: 'hero_trainer', mark: '怒' },
-            text: '（羽毛根根炸起，死死盯着三楼铁笼里那只左翅撞出血的波波）……跑了的主人是混账，关你拿铁锁链扣它们什么事？！把笼子钥匙给我吐出来！',
+            text: '三楼铁笼里那只波波左翅都撞出血了！跑了的主人是混账，关你拿铁锁链扣它们什么事？！把笼子钥匙给我吐出来！',
           },
           {
             charId: 'riley',
@@ -1394,13 +1394,13 @@ export const BOOK2_MAPS: SinnohMapDef[] = [
             pokemonDexPortrait: 396,
             side: 'left',
             focusActor: 'hero_trainer',
-            text: '（啪嗒一声踩下总控电钮，二十几个铁笼门同时弹开；阿土飞上栏杆把那只伤翅波波拨出笼门，头也不回地飞了下来）……往南林子自己找果子吃去，别再傻乎乎等人来领了。',
+            text: '总控电钮踩开了！喂，铁笼里那只伤翅波波，笼门弹开了就自己往南林子找果子吃去，别再傻乎乎等人来领了！',
           },
           {
             charId: 'jupiter',
             side: 'right',
             focusActor: 'hero_trainer',
-            text: '（看着没用精灵球却老老实实落在你肩头旁边的阿土，眯了眯眼）……连球锁都没下，倒肯替你拼命。有意思。百代观测数据我已经发往【帷幕大本营】了，咱们北边冰湖再会。',
+            text: '……连精灵球锁都没下，这只小雀倒肯替你拼命。有意思。百代观测数据我已经发往【帷幕大本营】了，咱们北边冰湖再会。',
           },
           {
             charId: 'gardenia',
@@ -1562,7 +1562,7 @@ export const BOOK2_MAPS: SinnohMapDef[] = [
           {
             charId: 'nurse',
             side: 'left',
-            text: '桥上的【雷牙（勒克猫）】是我们边防传令站退下来的老斥候犬，左耳缺口是被银河弩箭射穿的。打通长桥南下后，还能绕去东侧桥底的【迷幻沙窟】探索！',
+            text: '桥上的【雷牙】是我们边防传令站退下来的老斥候犬，左耳缺口是被银河弩箭射穿的。打通长桥南下后，还能绕去东侧桥底的【迷幻沙窟】探索！',
           },
         ],
       },
@@ -1647,7 +1647,7 @@ export const BOOK2_MAPS: SinnohMapDef[] = [
             pokemonDexPortrait: 123,
             side: 'left',
             focusActor: 'hero_trainer',
-            text: '（纵身跃出西侧桥栏，在半空稳住双翼）桥面太窄挤不开！阿土、夜灯随老夫编为【栏外飞翼侧击组】贴西崖空中护航，你带陆地同伴顺主桥面往南冲！',
+            text: '桥面太窄挤不开！阿土、夜灯随老夫编为【栏外飞翼侧击组】贴西崖空中护航，你带陆地同伴顺主桥面往南冲！',
           },
           {
             charId: 'volkner',
@@ -1655,7 +1655,7 @@ export const BOOK2_MAPS: SinnohMapDef[] = [
             pokemonDexPortrait: 404,
             side: 'left',
             focusActor: 'ally_leiya',
-            text: '（左耳缺了一角，前爪按着半截折断的驿站铜哨蹲在北桥桩旁，毛发在横风里纹丝不乱）口令不对别过白线。……是百代方向下来的义勇军？南头三道桥桩都被银河骑队堵上了。',
+            text: '口令不对别过桥桩白线！……是百代方向下来的义勇军？南头三道桥桩都被银河骑队堵上了。',
           },
           {
             charId: 'blacksmith',
@@ -1663,7 +1663,7 @@ export const BOOK2_MAPS: SinnohMapDef[] = [
             pokemonDexPortrait: 396,
             side: 'left',
             focusActor: 'hero_trainer',
-            text: '（落在桥栏铁索上抖了抖羽毛）啧，驿站人都跑光半个月了，你还拿爪子在桥板画条白线守空亭子，给鬼看呐？',
+            text: '啧，驿站人都跑光半个月了，你还按着半截破铜哨在桥板画白线守空亭子，给鬼看呐？',
           },
           {
             charId: 'volkner',
@@ -1671,7 +1671,7 @@ export const BOOK2_MAPS: SinnohMapDef[] = [
             pokemonDexPortrait: 404,
             side: 'left',
             focusActor: 'ally_leiya',
-            text: '（没接阿土的刺话，只用前爪拨响了栏杆下挂着的生锈报风铜铃）……峡谷起雾时，桥底走夜路的菜农听不见这只铃，就不敢过塌方段。南边银河快骑每刻钟巡一趟，陆兵压桥面，长翅膀的从栏杆外头切他们后腰火炮：',
+            text: '……栏杆下挂着报风铜铃，峡谷起雾时桥底走夜路的菜农听不见铃响，就不敢过塌方段。南边银河快骑每刻钟巡一趟，陆兵压桥面，长翅膀的从栏杆外头切他们后腰火炮：',
             choices: [
               {
                 label: '重甲在桥心结盾墙硬推，断风与阿土飞出桥栏外悬空剪除敌后火炮【全军攻势+1】',
@@ -1764,7 +1764,7 @@ export const BOOK2_MAPS: SinnohMapDef[] = [
             pokemonDexPortrait: 404,
             side: 'left',
             focusActor: 'hero_trainer',
-            text: '（走到南驿站空信箱前，把嘴里衔了半个月的防水邮袋塞进铁槽锁好，转过身朝你低了低头）……最后一班信交讫了。你们军纪严整，若缺夜间巡哨，算我一号。',
+            text: '……衔了半个月的防水邮袋总算投进南驿站信箱了，最后一班信交讫。你们军纪严整，若缺夜间巡哨，算我一号。',
           },
           {
             charId: 'volkner',
@@ -1888,7 +1888,7 @@ export const BOOK2_MAPS: SinnohMapDef[] = [
             pokemonDexPortrait: 399,
             side: 'left',
             focusActor: 'hero_trainer',
-            text: '（刚冲进沙窟口，头顶爆破震松的钟乳岩轰然塌落，烟尘将搜救支队隔进了【南主洞口】与【东、西两条暗穴】！）大伙都没伤着吧？！别乱，分头顺三条岔道往中央石笋合拢救那只小圆陆鲨！',
+            text: '不好！洞口爆破震松的钟乳岩塌下来，把搜救支队隔进【南主洞口】与【东、西两条暗穴】了！大伙都没伤着吧？别乱，分头顺三条岔道往中央石笋合拢救那只小圆陆鲨！',
           },
           {
             charId: 'grunt_m',
@@ -1912,7 +1912,7 @@ export const BOOK2_MAPS: SinnohMapDef[] = [
             pokemonDexPortrait: 404,
             side: 'left',
             focusActor: 'hero_trainer',
-            text: '（低头嗅了嗅沙地里露出的半截白色测绳，默默绕开测绳踏上西侧碎石）……是百代地理所老测量员打的桩绳。那老头以前每次过栈桥都给我的水盆添半瓢凉水。别叫那帮掘矿兵踩烂他的桩子。',
+            text: '……沙地里露出的这半截白测绳，是百代地理所老测量员打的桩绳。那老头以前每次过栈桥都给我的水盆添半瓢凉水，别叫那帮掘矿兵踩烂他的桩子。',
           },
           {
             charId: 'hero',
@@ -1965,7 +1965,8 @@ export const BOOK2_MAPS: SinnohMapDef[] = [
                 side: 'left',
                 focusActor: 'vip_shafeng',
                 emote: { actor: 'vip_shafeng', mark: '怒' },
-                text: '（哪怕鳞片擦出血痕仍死死用前爪按住沙土里的旧铜罗盘，一口龙之怒喷退靠近的不良蛙）嘎呜——！！',
+                gesture: 'challenge_strike',
+                text: '嘎呜——！！谁也别想碰沙土底下这枚旧铜罗盘！',
               },
             ],
             spawns: [
@@ -1978,8 +1979,8 @@ export const BOOK2_MAPS: SinnohMapDef[] = [
             dialogue: [
               {
                 charId: 'maylene',
-                speakerName: '铁拳 (豪力)',
-                pokemonDexPortrait: 67,
+                speakerName: '铁拳 (腕力)',
+                pokemonDexPortrait: 66,
                 side: 'left',
                 text: '东侧暗巷又钻出两只掘进岩兵，护紧圆陆鲨别让落石砸着它！',
               },
@@ -1997,7 +1998,7 @@ export const BOOK2_MAPS: SinnohMapDef[] = [
             pokemonDexPortrait: 399,
             side: 'left',
             focusActor: 'hero_trainer',
-            text: '（帮着刨开塌方碎石，把老旅人的旧帆布包端端正正垒上石堆立了个标记，只把那枚挂绳铜罗盘递给圆陆鲨）……包埋妥了，雨水冲不着。',
+            text: '……老旅人的旧帆布包俺用石块垒妥立好标记了，雨水冲不着。这枚挂绳铜罗盘就留给你收着吧，小家伙。',
           },
           {
             charId: 'cynthia',
@@ -2005,7 +2006,8 @@ export const BOOK2_MAPS: SinnohMapDef[] = [
             pokemonDexPortrait: 443,
             side: 'left',
             focusActor: 'hero_trainer',
-            text: '（低头拿鼻子拱了拱阿憨垒好的三块平石子，又叼起铜罗盘轻轻塞进主将脚边的行囊侧袋，安静地蹲在了队伍最前排）……',
+            gesture: 'step_forward',
+            text: '……嘎呜。铜罗盘先交给你行囊保管，往后前排探路算我一个！',
           },
         ],
         units: [
@@ -2166,7 +2168,7 @@ export const BOOK2_MAPS: SinnohMapDef[] = [
       {
         id: 'm12_camp_aming',
         charId: 'blacksmith',
-        speciesId: 'kricketune',
+        speciesId: 'kricketot',
         nameTag: '雪锅旁·阿鸣 [支队夜话]',
         x: 12,
         y: 25,
@@ -2175,10 +2177,10 @@ export const BOOK2_MAPS: SinnohMapDef[] = [
         dialogue: [
           {
             charId: 'blacksmith',
-            speakerName: '阿鸣 (音箱蟀)',
-            pokemonDexPortrait: 402,
+            speakerName: '阿鸣 (圆法师)',
+            pokemonDexPortrait: 401,
             side: 'left',
-            text: '（拿两根长须弦刃轻轻敲着空铁罐边缘试音）断风前辈带着阿土、浮风、夜灯和刚入伙的小陆鲨先去东坡索桥探路了。……过完这座山人就多了，大哥说往后免不了分兵走夜路，我得把听风辨雷的本事练瓷实些，总不能回回都躲在大哥尾巴后头。',
+            text: '断风前辈带着阿土、浮风、夜灯和刚入伙的沙锋先去东坡索桥探路了。大哥说往后免不了分兵走夜路，我得把听风辨雷的本事练瓷实些，总不能回回都躲在大哥尾巴后头。',
           },
         ],
       },
@@ -2227,7 +2229,7 @@ export const BOOK2_MAPS: SinnohMapDef[] = [
             charId: 'cyrus',
             side: 'right',
             focusActor: 'coronet_vanguard_lead',
-            text: '（把一张折得方方正正的抄报单搁在路边界石上，用一块碎雪岩压住边角）黑金一号高炉重燃的第三天，祝庆商会与黑金矿工工会已经在为四成冬季炭价打官司，昨晚还砸伤了两个司磅学徒。',
+            text: '界石上压着刚送来的抄报单：黑金一号高炉重燃的第三天，祝庆商会与黑金矿工工会已经在为四成冬季炭价打官司，昨晚还砸伤了两个司磅学徒。',
           },
           {
             charId: 'cyrus',
@@ -2241,13 +2243,13 @@ export const BOOK2_MAPS: SinnohMapDef[] = [
             pokemonDexPortrait: 399,
             side: 'left',
             focusActor: 'hero_trainer',
-            text: '（挠了挠冻得发白的后耳根，老老实实接话）……木桥修好了过两年也会朽，水渠清完了明年开春还会淤泥。秦老爹说朽了再拿新楔子补上就是了，哪有怕桥烂就先把河填死的道理。',
+            text: '……木桥修好了过两年也会朽，水渠清完了明年开春还会淤泥。秦老爹说朽了再拿新楔子补上就是了，哪有怕桥烂就先把河填死的道理。',
           },
           {
             charId: 'cyrus',
             side: 'right',
             focusActor: 'coronet_vanguard_lead',
-            text: '（垂目看了这只沾着煤灰的大牙狸两秒，没有反驳，转身走向东侧雪岭）……修补匠的算法么。等到了枪之柱顶，我会让你们亲眼看见永远不需要修补的图纸。护卫队，清开山口道路。',
+            text: '……修补匠的算法么。等到了枪之柱顶，我会让你们亲眼看见永远不需要修补的图纸。护卫队，清开山口道路！',
           },
           {
             charId: 'volkner',
@@ -2256,7 +2258,7 @@ export const BOOK2_MAPS: SinnohMapDef[] = [
             side: 'left',
             focusActor: 'hero_trainer',
             emote: { actor: 'hero_trainer', mark: '!' },
-            text: '（前爪伏低，颈毛迸出细碎电弧）当心！他留下的不是普通杂兵，是天冠山地亲卫——前排全是手快脚快的狃拉与叉字蝠！断风他们还没过完东坡索桥，把西面三格蓝线扎死，撑足六回合：',
+            text: '当心！他留下的不是普通杂兵，是天冠山地亲卫——前排全是手快脚快的狃拉与叉字蝠！断风他们还没过完东坡索桥，把西面三格蓝线扎死，撑足六回合：',
             choices: [
               {
                 label: '铁拳与重甲并排封死中路石阶，雷牙专职防空点杀扑来的叉字蝠【全军铁壁+1】',
@@ -2366,7 +2368,7 @@ export const BOOK2_MAPS: SinnohMapDef[] = [
             pokemonDexPortrait: 399,
             side: 'left',
             focusActor: 'hero_trainer',
-            text: '（走过去把界石上那张争炭诉状抄报单捡起来，仔细抖掉雪渣，裹住包里怕潮的备用火石揣好）……纸挺厚实，留着包火石正好。赤日先生没下过矿井，不知道昨天吵完架，黑金送去双叶村的两车炭照样一筐没少。',
+            text: '……界石上那张争炭抄报单纸挺厚实，俺捡起来包备用火石正好。赤日先生没下过矿井，不知道昨天吵完架，黑金送去双叶村的两车炭照样一筐没少。',
           },
           {
             charId: 'volkner',
@@ -2374,7 +2376,7 @@ export const BOOK2_MAPS: SinnohMapDef[] = [
             pokemonDexPortrait: 404,
             side: 'left',
             focusActor: 'hero_trainer',
-            text: '（竖起缺角左耳听了听东谷远处传来的三声竹哨）……是断风前辈约定的平安哨，四十辆篷车全过完索桥了。东坡下去就是【家缘圣都】与【209号失落灵塔】，我们下山汇合！',
+            text: '……听，东谷远处传来了三声竹哨！是断风前辈约定的平安哨，四十辆篷车全过完索桥了。东坡下去就是【家缘圣都】与【209号失落灵塔】，我们下山汇合！',
           },
         ],
         units: [

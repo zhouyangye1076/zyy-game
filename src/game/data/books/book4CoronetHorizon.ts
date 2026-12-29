@@ -29,10 +29,10 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
       },
       {
         charId: 'wake',
-        speakerName: '浮风 (浮潜鼬)',
-        pokemonDexPortrait: 419,
+        speakerName: '浮风 (泳圈鼬)',
+        pokemonDexPortrait: 418,
         side: 'left',
-        text: '（跳下干裂的湖岸，拿水枪往几条快干死的鲤鱼王鳃上喷水，声音发沉）……连鱼苗窝都炸干了。那个撑黑伞管账的家伙还在湖心窟口没走！',
+        text: '……连湖底鱼苗窝都炸干了，只剩浅坑几点水洼。那个撑黑伞管账的家伙还在湖心窟口没走！',
       },
     ],
     portals: [
@@ -152,12 +152,12 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
             charId: 'saturn',
             side: 'right',
             focusActor: 'valor_saturn',
-            text: '（靴子陷在半干的湖泥里，一条搁浅的鲤鱼王扑腾着把泥点溅在他摊开的账册上；他伸拇指去擦，反而把整页损耗数字抹成了一团黑印）……药量明明按冥王给的临界值减了两成，暗河裂口怎么会大到这种地步。',
+            text: '……湖泥里全是搁浅乱扑的鱼群。药量明明按冥王给的临界值减了两成，暗河裂口怎么会大到这种地步……',
           },
           {
             charId: 'dawn',
-            speakerName: '小星 (沙奈朵)',
-            pokemonDexPortrait: 282,
+            speakerName: '小星 (拉鲁拉丝)',
+            pokemonDexPortrait: 280,
             side: 'left',
             focusActor: 'hero_trainer',
             text: '……他手里的笔停了很久。他在算账册上没写进去的那些鱼和水鸟，算不平了。',
@@ -167,7 +167,7 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
             side: 'right',
             focusActor: 'valor_saturn',
             emote: { actor: 'valor_saturn', mark: '怒' },
-            text: '（啪地合上脏污的册子）闭嘴！意志之神亚克诺姆已经送进帷幕总部的提取槽了！账签下一半要是停笔，前面炸掉的水坝和矿坑就全成了彻头彻尾的废账——后排重炮开火，谁也别想从这儿追去帷幕市！',
+            text: '闭嘴！意志之神亚克诺姆已经送进帷幕总部的提取槽了！账签下一半要是停笔，前面炸掉的水坝和矿坑就全成了彻头彻尾的废账——后排重炮开火，谁也别想从这儿追去帷幕市！',
           },
           {
             charId: 'hero',
@@ -183,8 +183,8 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
                 followUp: [
                   {
                     charId: 'wake',
-                    speakerName: '浮风 (浮潜鼬)',
-                    pokemonDexPortrait: 419,
+                    speakerName: '浮风 (泳圈鼬)',
+                    pokemonDexPortrait: 418,
                     side: 'left',
                     focusActor: 'hero_trainer',
                     text: '泥坑里剩的那几汪水够我借力了——先把他那台抽水泵砸烂！',
@@ -261,13 +261,13 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
             pokemonDexPortrait: 375,
             side: 'left',
             focusActor: 'hero_trainer',
-            text: '（没理会跌坐在地的镇星，默默降下钢爪在龟裂湖泥里犁出一条三尺深的水渠，将南北残存水洼连通；阿憨和浮风顺着渠沟把搁浅的鲤鱼王一条条拨进活水里）……本机铁爪宽度为大牙狸之3.2倍，代为开沟可节省四成工时。',
+            text: '……南北残存水洼的水渠已由本机铁爪犁通，阿憨与浮风可将搁浅鱼群导入活水。本机铁爪宽度为阿憨之3.2倍，代为开沟可节省四成工时。',
           },
           {
             charId: 'saturn',
             side: 'right',
             focusActor: 'hero_trainer',
-            text: '（看着脚边顺着泥沟重新游动的鲤鱼王，良久没有去捡掉在泥里的指挥棒）……我们在总部听到的演说里，赤日大人说新世界是留给全团兄弟的。',
+            text: '……渠沟里的鲤鱼王又活过来了……我们在总部听到的演说里，赤日大人明明说新世界是留给全团兄弟的。',
           },
           {
             charId: 'saturn',
@@ -375,7 +375,8 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
             pokemonDexPortrait: 215,
             side: 'left',
             focusActor: 'ally_shuangren',
-            text: '（暴风雪狂飙将踏上冰坡的支队顺着冻沟滑散成【西冰道先锋】、【中路主阵】与【东冰道先锋】三股！落叶松下的狃拉抬起利爪指了指左右两条镜面冰溜道，又朝中间埋伏兵的雪窝打了个叉）……',
+            gesture: 'double_hop',
+            text: '……暴风雪将支队顺冻沟滑散成了【西冰道先锋】、【中路主阵】与【东冰道先锋】三股！中路雪窝有伏兵，顺我刻过三道爪痕的左右两条镜面冰溜道突进！',
           },
           {
             charId: 'riley',
@@ -403,7 +404,8 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
                     pokemonDexPortrait: 215,
                     side: 'left',
                     focusActor: 'ally_shuangren',
-                    text: '（轻啸一声率先滑上西冰道，一爪挑翻拦路的超音蝠哨兵！）',
+                    gesture: 'challenge_strike',
+                    text: '西冰道交给我开路，前排拦路哨兵一爪清掉！',
                   },
                 ],
               },
@@ -414,8 +416,8 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
                 followUp: [
                   {
                     charId: 'maylene',
-                    speakerName: '铁拳 (豪力)',
-                    pokemonDexPortrait: 67,
+                    speakerName: '铁拳 (腕力)',
+                    pokemonDexPortrait: 66,
                     side: 'left',
                     focusActor: 'hero_trainer',
                     text: '冰树妖和冰鬼护交给俺跟火系弟兄，保证砸出一条热乎道来！',
@@ -478,7 +480,7 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
             pokemonDexPortrait: 399,
             side: 'left',
             focusActor: 'hero_trainer',
-            text: '（把一块包在怀里没冻硬的干麦饼搁在松树根上）……谢了啊，刻树皮的兄弟。没你那三道印子，俺这短腿准得栽进雪坑里。',
+            text: '……这块揣怀里没冻硬的干麦饼归你啦，刻树皮的兄弟。没你那三道印子，俺这短腿准得栽进雪坑里。',
           },
           {
             charId: 'candice',
@@ -486,7 +488,8 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
             pokemonDexPortrait: 215,
             side: 'left',
             focusActor: 'hero_trainer',
-            text: '（低头叼起半块麦饼，把剩下半块推回阿憨爪边，转身一跃跳上通往【切锋与睿智湖】的北坡石桩，回头等你们跟上）……',
+            gesture: 'double_hop',
+            text: '……麦饼分一半就够。北坡往【切锋与睿智湖】的风口暗沟多，跟紧我的脚印走。',
           },
         ],
         units: [
@@ -586,7 +589,7 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
       {
         charId: 'candice',
         side: 'right',
-        text: '（拄着磨卷刃的冰镐在南坡迎上你们）你们总算到了！阿驯昨天赶在岁星封湖前救出了守湖巫女，今天上午没贪一步功，硬是在湖口两块大石头中间跟我轮流换班顶了四个时辰！快上去接他下来！',
+        text: '你们总算到了！阿驯昨天赶在岁星封湖前救出了守湖巫女，今天上午没贪一步功，硬是在湖口两块大石头中间跟我轮流换班顶了四个时辰！快上去接他下来！',
       },
     ],
     portals: [
@@ -653,7 +656,7 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
             speakerName: '霜刃 (狃拉)',
             pokemonDexPortrait: 215,
             side: 'left',
-            text: '（不肯进暖帐篷，只蹲在雪地里拿冰爪把湿松枝削去冻皮，码在医护所火塘门口；雷牙蹲在两步外替她守风口，两只老行伍谁也没说话，却默契地留出了东、西两条冰岸冲锋道）……',
+            text: '……暖帐篷里太闷，我跟雷牙在火塘外劈松枝守风口就行。北面湖岸东西两侧结了厚冰，明天冲阵走左右两条冰岸冲锋道最快。',
           },
         ],
       },
@@ -716,7 +719,7 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
             charId: 'candice',
             side: 'left',
             focusActor: 'hero_trainer',
-            text: '（在雪岭垭口一挥手）岁星想拿两翼包死湖心！霜刃领【西冰岸滑击组】、苍牙与雷牙领【东冰岸滑击组】从左右冰滩同步杀出，主阵正面突入救阿驯！',
+            text: '岁星想拿两翼包死湖心！霜刃领【西冰岸滑击组】、苍牙与雷牙领【东冰岸滑击组】从左右冰滩同步杀出，主阵正面突入救阿驯！',
           },
           {
             charId: 'jupiter',
@@ -728,7 +731,7 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
             charId: 'barry',
             side: 'left',
             focusActor: 'vip_barry_snow',
-            text: '（把冻僵的左手揣进外套内衬捂着一只药瓶，右手拍了拍身旁姆克鹰覆霜的翅膀）……拖住你这支亲卫营半天，他们从南坡上来就少挨半天毒雾。这笔买卖不亏。',
+            text: '……拖住你这支亲卫营半天，他们从南坡上来就少挨半天毒雾。有姆克鹰陪我顶在雪垒口，这笔买卖不亏！',
           },
           {
             charId: 'blacksmith',
@@ -817,7 +820,7 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
             charId: 'barry',
             side: 'left',
             focusActor: 'hero_trainer',
-            text: '（一屁股坐在雪坎上长舒一口白气，从贴胸口的内衬里摸出半瓶还温乎的厉害伤药抛给落在旁边的阿土）……接着，搁外兜怕冻成冰坨子，揣怀里给你留了半瓶。岁星那只臭鼬坦克左后腿被我削伤了，下次在山顶撞见，往她左路切。',
+            text: '……呼，阿土接着！这半瓶厉害伤药搁外兜怕冻成冰坨子，我一直揣在胸口内衬里给你留着。岁星那只臭鼬坦克左后腿被我削伤了，下次在山顶撞见，往她左路切！',
           },
           {
             charId: 'blacksmith',
@@ -825,7 +828,7 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
             pokemonDexPortrait: 396,
             side: 'left',
             focusActor: 'hero_trainer',
-            text: '（拿爪子按住温热的药瓶，偏过头哼了一声，却没像往常那样踢回去）……谁稀罕你体温捂过的药水。赶紧滚去烤火，别冻死在半道还得阿憨挖坑。',
+            text: '……哼，谁稀罕你体温捂过的药水，这回先替你收着。赶紧去火塘边烤火，别冻死在半道还得阿憨挖坑！',
           },
           {
             charId: 'candice',
@@ -998,7 +1001,7 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
           {
             charId: 'nurse',
             side: 'left',
-            text: '西区是银河总部双色传送迷阵（斩首冥王锁控台即可解放三湖神），东区海岬是滨海市第八道馆主电次的雷霆灯塔保卫战！两战之间随时来我这儿回满状态！',
+            text: '西区是银河总部双色传送迷阵——斩首冥王锁控台即可解放三湖神；东区海岬是滨海市第八道馆主电次的雷霆灯塔保卫战！两战之间随时来我这儿回满状态！',
           },
         ],
       },
@@ -1021,7 +1024,7 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
       {
         id: 'm21_camp_leiya_beacon',
         charId: 'volkner',
-        speciesId: 'luxray',
+        speciesId: 'luxio',
         nameTag: '蓄电待命·雷牙 [支队夜话]',
         x: 33,
         y: 28,
@@ -1030,10 +1033,10 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
         dialogue: [
           {
             charId: 'volkner',
-            speakerName: '雷牙 (伦琴猫)',
-            pokemonDexPortrait: 405,
+            speakerName: '雷牙 (勒克猫)',
+            pokemonDexPortrait: 404,
             side: 'left',
-            text: '（颈鬃蓄满幽蓝电光，目光望向东边海雾里的灯塔光束）小星、铁心、霜刃他们六个脚程轻，去西楼踩传送板救湖神最合适；东边海岬灯塔跟206栈桥一样是给夜路人指命的灯，由我和阿憨、铁拳、浮风八个死守！',
+            text: '小星、铁心、霜刃他们六个脚程轻，去西楼踩传送板救湖神最合适；东边海岬灯塔跟206栈桥一样是给夜路人指命的灯，由我和阿憨、铁拳、浮风八个死守！',
           },
         ],
       },
@@ -1109,22 +1112,22 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
         introDialogue: [
           {
             charId: 'dawn',
-            speakerName: '小星 (沙奈朵)',
-            pokemonDexPortrait: 282,
+            speakerName: '小星 (拉鲁拉丝)',
+            pokemonDexPortrait: 280,
             side: 'left',
             focusActor: 'hero_trainer',
-            text: '（潜入总部的入口分流跃迁阵列闪烁微光，将潜入队分送到了【西苍蓝传送区】、【中央主控廊】与【东金黄传送区】！）别慌，踩上对应颜色的跃迁板就能直通楼上冥王的锁控台！',
+            text: '入口分流跃迁阵列把我们潜入队分送到了【西苍蓝传送区】、【中央主控廊】与【东金黄传送区】！别慌，踩上对应颜色的跃迁板就能直通楼上冥王的锁控台！',
           },
           {
             charId: 'charon',
             side: 'right',
             focusActor: 'hq_charon_core',
-            text: '（往手提箱里塞着专利图纸，头也不回地催促警卫）赤日那疯子真以为我会陪他去山顶喂时空裂缝？把三只湖神的残余结晶抽干我就坐潜艇去合众养老——把传送门电网全开，拦住外头那群土包子！',
+            text: '专利图纸都装进手提箱了！赤日那疯子真以为我会陪他去山顶喂时空裂缝？把三只湖神的残余结晶抽干我就坐潜艇去合众养老——把传送门电网全开，拦住外头那群土包子！',
           },
           {
             charId: 'dawn',
-            speakerName: '小星 (沙奈朵)',
-            pokemonDexPortrait: 282,
+            speakerName: '小星 (拉鲁拉丝)',
+            pokemonDexPortrait: 280,
             side: 'left',
             focusActor: 'hero_trainer',
             emote: { actor: 'hero_trainer', mark: '!' },
@@ -1132,8 +1135,8 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
           },
           {
             charId: 'elder',
-            speakerName: '铁心 (巨金怪)',
-            pokemonDexPortrait: 376,
+            speakerName: '铁心 (金属怪)',
+            pokemonDexPortrait: 375,
             side: 'left',
             focusActor: 'hero_trainer',
             text: '总部内部相位坐标已解析：西侧苍蓝踏板直通中层西翼，东侧金黄踏板直跃顶层拘束台侧门。请求下达突击序列：',
@@ -1145,11 +1148,12 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
                 followUp: [
                   {
                     charId: 'candice',
-                    speakerName: '霜刃 (玛狃拉)',
-                    pokemonDexPortrait: 461,
+                    speakerName: '霜刃 (狃拉)',
+                    pokemonDexPortrait: 215,
                     side: 'left',
                     focusActor: 'hero_trainer',
-                    text: '（冰爪轻点金黄踏板方位，蓄势待发准备一击封喉！）',
+                    gesture: 'challenge_strike',
+                    text: '金黄跃迁踏板方位已锁定，看我直切楼上锁控台一击封喉！',
                   },
                 ],
               },
@@ -1160,8 +1164,8 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
                 followUp: [
                   {
                     charId: 'fantina',
-                    speakerName: '夜灯 (耿鬼)',
-                    pokemonDexPortrait: 94,
+                    speakerName: '夜灯 (鬼斯)',
+                    pokemonDexPortrait: 92,
                     side: 'left',
                     focusActor: 'hero_trainer',
                     text: '我在百代老洋馆钻了三十年夹墙，先踩蓝踏板飘过去替你们探清出口电网！',
@@ -1310,7 +1314,7 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
             charId: 'volkner',
             side: 'left',
             focusActor: 'ally_volkner',
-            text: '（蹲在灯塔配电箱前拧紧最后一颗铜螺母，站起身指向两侧海面）我已经让铁拳、沙锋和浮风前压守住【西导电栈桥】，雷牙、断风和阿憨布防【东海岬防空台】，咱们守紧中枢基座！',
+            text: '灯塔配电箱最后一颗铜螺母拧紧了！我已经让铁拳、沙锋和浮风前压守住【西导电栈桥】，雷牙、断风和阿憨布防【东海岬防空台】，咱们守紧中枢基座！',
           },
           {
             charId: 'volkner',
@@ -1344,8 +1348,8 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
                 followUp: [
                   {
                     charId: 'wake',
-                    speakerName: '浮风 (浮潜鼬)',
-                    pokemonDexPortrait: 419,
+                    speakerName: '浮风 (泳圈鼬)',
+                    pokemonDexPortrait: 418,
                     side: 'left',
                     focusActor: 'hero_trainer',
                     text: '海水涨潮了，两侧栈桥外头的火炮手交给我跟飞兵去收拾！',
@@ -1367,11 +1371,11 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
               },
               {
                 charId: 'volkner',
-                speakerName: '雷牙 (伦琴猫)',
-                pokemonDexPortrait: 405,
+                speakerName: '雷牙 (勒克猫)',
+                pokemonDexPortrait: 404,
                 side: 'left',
                 focusActor: 'hero_trainer',
-                text: '（见炮火震松了副配电箱闸刀，一口咬住铜接线柱将自身雷电稳稳导入航标灯回路；阿憨立刻拿榆木楔子顶死配电室铁门）……灯丝稳住了。东海面飞过来的杂碎，交给我和断风！',
+                text: '……副配电箱闸刀的回路我拿雷电接稳了，阿憨也用榆木楔子顶死了铁门！东海面飞过来的杂碎，交给我和断风！',
               },
             ],
             spawns: [
@@ -1415,7 +1419,7 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
             charId: 'volkner',
             side: 'left',
             focusActor: 'hero_trainer',
-            text: '（抬头看了一眼穿透夜云稳稳旋转的金色灯塔光柱，从工装兜里摸出最后一枚八角徽章抛给你）航标灯没灭过一秒。这枚【灯塔战章】归你——神奥八座战区的徽章，你们连队靠双脚拿齐了。',
+            text: '航标灯穿透夜云，一秒也没灭过！接着，这枚【灯塔战章】归你——神奥八座战区的徽章，你们连队靠双脚拿齐了！',
           },
           {
             charId: 'volkner',
@@ -1610,7 +1614,7 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
       {
         id: 'm22_camp_ahan_reunion',
         charId: 'blacksmith',
-        speciesId: 'bibarel',
+        speciesId: 'bidoof',
         nameTag: '清点木牌·阿憨 [全军会师]',
         x: 21,
         y: 45,
@@ -1619,10 +1623,10 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
         dialogue: [
           {
             charId: 'blacksmith',
-            speakerName: '阿憨 (大尾狸)',
-            pokemonDexPortrait: 400,
+            speakerName: '阿憨 (大牙狸)',
+            pokemonDexPortrait: 399,
             side: 'left',
-            text: '（蹲在雪地篝火边，把十四块刻着牙印和爪痕的木牌一块块摆齐）打双叶西木桥出来时才咱们四个，后来在各条道上分头打阻击、救沙窟、守灯塔……今天总算十四位弟兄一个不少全聚齐在这堆火边上了！',
+            text: '十四块刻着牙印和爪痕的木牌俺都摆齐啦！打双叶西木桥出来时才咱们四个，后来在各条道上分头打阻击、救沙窟、守灯塔……今天总算十四位弟兄一个不少全聚齐在这堆火边上了！',
           },
         ],
       },
@@ -1709,7 +1713,7 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
             pokemonDexPortrait: 123,
             side: 'left',
             focusActor: 'hero_trainer',
-            text: '（仰头望了眼四层陡得挂不住雪的青石崖阶，用右镰尖磕掉靴底冰碴）过了上面那道石门就是枪之柱。风从北往南灌，走台阶的兄弟低着头贴岩壁上，会飞的跟老夫先去上头拔他们弓弩手：',
+            text: '过了上面四层陡峭青石崖阶那道石门就是枪之柱！风从北往南灌，走台阶的兄弟低着头贴岩壁上，会飞的跟老夫先去上头拔他们弓弩手：',
             choices: [
               {
                 label: '断风、阿土与夜灯直飞三四层高崖切敌远程，主力稳步拾级而上【全军攻势+1】',
@@ -1733,8 +1737,8 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
                 followUp: [
                   {
                     charId: 'elder',
-                    speakerName: '铁心 (巨金怪)',
-                    pokemonDexPortrait: 376,
+                    speakerName: '铁心 (金属怪)',
+                    pokemonDexPortrait: 375,
                     side: 'left',
                     focusActor: 'hero_trainer',
                     text: '海拔落差已计算完毕，本机担任第一梯阶护盾。',
@@ -1750,8 +1754,8 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
             dialogue: [
               {
                 charId: 'riley',
-                speakerName: '苍牙 (路卡利欧)',
-                pokemonDexPortrait: 448,
+                speakerName: '苍牙 (利欧路)',
+                pokemonDexPortrait: 447,
                 side: 'left',
                 focusActor: 'hero_trainer',
                 text: '山顶枪之柱方向传来了帝牙卢卡与帕路奇亚痛苦的嘶鸣——快抢占 (11,11) 石门冲进大殿！',
@@ -1881,7 +1885,7 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
             charId: 'cynthia',
             side: 'left',
             focusActor: 'hero_trainer',
-            text: '（十五骑全军在枪之柱神殿入口展开：左翼突击群协阿驯攻西廊，右翼重装群破东柱，主阵直指中央锁台！）三大干部想分三面夹死我们，按三翼阵位迎战！',
+            text: '十五骑全军已在枪之柱神殿入口三路展开：左翼突击群协阿驯攻西廊，右翼重装群破东柱，主阵直指中央锁台！三大干部想分三面夹死我们，按三翼阵位迎战！',
           },
           {
             charId: 'blacksmith',
@@ -1889,7 +1893,7 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
             pokemonDexPortrait: 399,
             side: 'left',
             focusActor: 'hero_trainer',
-            text: '（上台阶前替阿鸣紧背带，摸出半颗用干树叶包了十几层的风干橙橙果，愣了愣抬头看向阿土）……三弟，这不你打双叶村出来一直藏在尾羽底下说「哪天散伙自己飞走吃」的那颗退路果么，咋塞老二袋里了？',
+            text: '……咦？三弟，阿鸣背袋里咋揣着半颗干树叶包了十几层的风干橙橙果？这不你打双叶村出来一直藏在尾羽底下说「哪天散伙自己飞走吃」的那颗退路果么？',
           },
           {
             charId: 'blacksmith',
@@ -1897,7 +1901,7 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
             pokemonDexPortrait: 396,
             side: 'left',
             focusActor: 'hero_trainer',
-            text: '（把脑袋拧向柱廊外翻滚的黑云，爪子使劲抓了抓石砖）……山顶风大，揣羽毛里嫌沉、压翅膀。谁爱吃谁吃，啰嗦什么！',
+            text: '……山顶风大，揣羽毛里嫌沉、压翅膀！谁爱吃谁吃，啰嗦什么！',
           },
           {
             charId: 'mars',
@@ -1910,13 +1914,13 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
             charId: 'jupiter',
             side: 'right',
             focusActor: 'spear_jupiter_sub',
-            text: '（看了一眼祭坛北头连看都没回头看她们一眼的赤日背影，指尖顿了一下，还是握紧了精灵球）……走到这一步，回不了头了。全军列阵！',
+            text: '……赤日大人连头也不回地往祭坛北头去了……走到这一步，我们已经回不了头了。全军列阵！',
           },
           {
             charId: 'barry',
             side: 'left',
             focusActor: 'ally_barry_spear',
-            text: '（站在金阶左侧朝你点了点头，再无半分急躁）岁星左路归我钉住。中路锁链台上的伙星交给你——只要打断她的锁链主控器，上面被强控的双神就能挣脱！',
+            text: '岁星左路归我钉住！中路锁链台上的伙星交给你——只要打断她的锁链主控器，上面被强控的双神就能挣脱！',
             choices: [
               {
                 label: '中路主力借石柱掩护全速突进，绕开双神正面直斩伙星锁链台【决死攻势+1】',
@@ -1962,8 +1966,8 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
             dialogue: [
               {
                 charId: 'dawn',
-                speakerName: '小星 (沙奈朵)',
-                pokemonDexPortrait: 282,
+                speakerName: '小星 (拉鲁拉丝)',
+                pokemonDexPortrait: 280,
                 side: 'left',
                 focusActor: 'hero_trainer',
                 text: '三湖的艾姆利多它们飞到祭坛上空帮我们压住双神的时空震荡了！趁现在冲上北坛打碎伙星手里的红链控制器！',
@@ -2001,13 +2005,14 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
             charId: 'mars',
             side: 'right',
             focusActor: 'hero_trainer',
-            text: '（扑到塌陷的黑洞边缘伸出手，却只抓到赤日飘落的一片残破黑披风角，呆呆跪在碎石上）……赤日大人……明明说好要带我们一起去的……',
+            gesture: 'recoil_back',
+            text: '……赤日大人被黑洞拖进去了……怎么只留下一片残破披风角……明明说好要带我们一起去的……',
           },
           {
             charId: 'cynthia',
             side: 'left',
             focusActor: 'hero_trainer',
-            text: '（赶上枪之柱，指着东侧开启的金色空间跃迁踏板）如果任由骑拉帝纳在【毁坏的世界】里暴走，神奥现实山河的支撑柱也会跟着崩塌！我和阿驯在枪之柱稳住时空裂口并看管双干部——穿过东侧跃迁通道，去给这场霜裂之战画上句号吧！',
+            text: '看东侧开启的金色空间跃迁踏板！如果任由骑拉帝纳在【毁坏的世界】里暴走，神奥现实山河的支撑柱也会跟着崩塌！我和阿驯在枪之柱稳住时空裂口并看管双干部——穿过东侧跃迁通道，去给这场霜裂之战画上句号吧！',
           },
         ],
         units: [
@@ -2125,13 +2130,13 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
             charId: 'cynthia',
             side: 'left',
             focusActor: 'hero_trainer',
-            text: '（穿过时空裂隙的失重牵引将十五骑全军分别抛落在【西、中、东三座浮空星桥】上！）脚下星桥在北面赤日的主岩台相连，三路稳步推进会师！',
+            text: '穿过时空裂隙的失重牵引将十五骑全军分别抛落在了【西、中、东三座浮空星桥】上！脚下星桥在北面赤日的主岩台相连，三路稳步推进会师！',
           },
           {
             charId: 'cyrus',
             side: 'right',
             focusActor: 'finale_cyrus',
-            text: '（站在最高处一块静止悬浮的紫黑岩台上，低头看了看自己不再走动的秒表，神情竟有几分罕见的舒展）……没有时间滴答，没有季节寒暑，也没有任何人心的怨怼与噪音。这里就是我一直在算的零损耗终点。',
+            text: '……连我手里的秒表都不再走动了。没有时间滴答，没有季节寒暑，也没有任何人心的怨怼与噪音。这里就是我一直在算的零损耗终点。',
           },
           {
             charId: 'cyrus',
@@ -2141,8 +2146,8 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
           },
           {
             charId: 'dawn',
-            speakerName: '小星 (沙奈朵)',
-            pokemonDexPortrait: 282,
+            speakerName: '小星 (拉鲁拉丝)',
+            pokemonDexPortrait: 280,
             side: 'left',
             focusActor: 'hero_trainer',
             text: '……这儿确实一点也不痛了。可是站在这块石头上，连阿憨大哥烤果子的焦香味、还有阿鸣晚上的琴声也全都闻不见听不着了。',
@@ -2193,11 +2198,11 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
             dialogue: [
               {
                 charId: 'elder',
-                speakerName: '铁心 (巨金怪)',
-                pokemonDexPortrait: 376,
+                speakerName: '铁心 (金属怪)',
+                pokemonDexPortrait: 375,
                 side: 'left',
                 focusActor: 'hero_trainer',
-                text: '（右翼磁爪扣死漂浮岩板稳住落脚点；沙锋叼紧行囊里的旧铜罗盘顶在铁拳与苍牙侧翼，雷牙电弧封死高空；左翼霜刃与夜灯已借跃迁晶光摸向三层后腰）右翼重力锚定完成——全连队十四骑，阵线完整率百分之百！',
+                text: '右翼漂浮岩板重力锚定完成——沙锋、铁拳、苍牙与雷牙防线严整，左翼霜刃与夜灯已借跃迁晶光摸向三层后腰，全连队十四骑阵线完整率百分之百！',
               },
               {
                 charId: 'blacksmith',
@@ -2205,7 +2210,8 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
                 pokemonDexPortrait: 401,
                 side: 'left',
                 focusActor: 'hero_trainer',
-                text: '（在中军石阶上使劲拉响胸前发音器，清脆的虫鸣声硬生生压过了死寂虚空的耳鸣）小星说这儿听不见琴声——那我就站在大哥和三弟中间拉大声点，叫大家伙儿听着声往前冲！',
+                gesture: 'cheer_hop',
+                text: '小星说这片虚空里听不见琴声——那我就站在大哥和三弟中间把虫鸣拉到最响，叫大家伙儿听着声往前冲！',
               },
             ],
           },
@@ -2275,7 +2281,7 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
             charId: 'cyrus',
             side: 'right',
             focusActor: 'hero_trainer',
-            text: '（站在即将合拢的光门内侧没有迈步，目光平静地扫过你身旁那只没进化的大牙狸、裂触角的圆法师、焦翅尖的姆克儿和缺左镰的飞天螳螂）……你们赢了这一仗。可回去之后，明年开春双叶村和祝庆市还是会为分水闸吵架，木桥过三年照样会烂。',
+            text: '……你们赢了这一仗。可带着这一身泥灰与裂痕的伙伴走回光门那边之后，明年开春双叶村和祝庆市还是会为分水闸吵架，木桥过三年照样会烂。',
           },
           {
             charId: 'blacksmith',
@@ -2283,13 +2289,13 @@ export const BOOK4_MAPS: SinnohMapDef[] = [
             pokemonDexPortrait: 399,
             side: 'left',
             focusActor: 'hero_trainer',
-            text: '（拍了拍背上装木楔子的破帆布袋，语气跟第一天在双叶西桥糊泥时一模一样）烂了开春再削两根新榆木桩子换上就是了呗。家里灶上还煨着春麦粥呢，主将，门要关了，咱们顺石阶回吧。',
+            text: '烂了开春再从工具袋里削两根新榆木桩子换上就是了呗！家里灶上还煨着春麦粥呢，主将，光门要关了，咱们顺石阶回吧！',
           },
           {
             charId: 'cyrus',
             side: 'right',
             focusActor: 'hero_trainer',
-            text: '（怔了一瞬，独自转身走向无声无息的浮岩深处）……去吧。我留在这片不用换木桩的虚空里，继续算我的下一张图纸。',
+            text: '……去吧。我留在这片不用换木桩的虚空里，继续算我的下一张图纸。',
           },
           {
             charId: 'elder',

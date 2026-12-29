@@ -1,5 +1,6 @@
 import { EnemyTacticMode } from '../../tactics/ai';
 import { ArenaBounds, Facing, PropType, TerrainType, TileCell, UnitArchetype, UnitEmote } from '../../tactics/types';
+import type { CutsceneGesture } from '../companionStage';
 import { UnitSpawnSpec } from '../state';
 
 export type WeatherType =
@@ -32,6 +33,7 @@ export interface StoryDialogueLine {
   focusActor?: string;
   moveActor?: { actor: string; x: number; y: number; facing?: Facing };
   emote?: { actor: string; mark: UnitEmote };
+  gesture?: CutsceneGesture;
   summonActors?: { thrower: string; targets: string[] };
 }
 

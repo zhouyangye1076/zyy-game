@@ -13,6 +13,11 @@ import {
   recordPlayerWaitHabit,
 } from './battleRandomizer';
 import {
+  CutsceneGesture,
+  inferDialogueStageAction,
+  resolveLiveCompanionIdentity,
+} from './companionStage';
+import {
   CombatPreview,
   countGrassrootsBrothersNearby,
   facingFromDelta,
@@ -498,6 +503,15 @@ export class SinnohWorldEngine {
   /** Live GBA Staged Combat Banner & Animation Sequence */
   public activeCombatPresentation: ActiveCombatPresentation | null = null;
   private cutsceneWalks: CutsceneWalkTween[] = [];
+  private cutsceneGestures: {
+    unit: BattleUnit;
+    gesture: CutsceneGesture;
+    elapsed: number;
+    duration: number;
+    dirX: number;
+    dirY: number;
+  }[] = [];
+  public activeSpeakerUid: string | null = null;
 
   public bannerText = '';
   private bannerTimer = 0;
@@ -505,7 +519,7 @@ export class SinnohWorldEngine {
 
   private evolveQueue: { unit: BattleUnit; fromId: string; toId: string }[] = [];
   public activeEvolve: { unit: BattleUnit; fromId: string; toId: string; timer: number } | null = null;
-  private resumeAfterEvolve: 'finish_turn' | 'ai_turn' = 'finish_turn';
+  private resumeAfterEvolve: 'finish_turn' | 'ai_turn' | 'victory_summary' = 'finish_turn';
 
   public pendingMoveLearns: { unit: BattleUnit; newMoveId: string; levelLearned: number }[] = [];
   public activeMoveLearn: {
@@ -514,7 +528,7 @@ export class SinnohWorldEngine {
     levelLearned: number;
     cursorIdx: number;
   } | null = null;
-  private resumeAfterMoveLearn: 'finish_turn' | 'ai_turn' = 'finish_turn';
+  private resumeAfterMoveLearn: 'finish_turn' | 'ai_turn' | 'victory_summary' = 'finish_turn';
 
   public joinedCompanionsSummary: StoryJoinReward[] = [];
   public lootDrops: { itemId: string; count: number }[] = [];
@@ -735,6 +749,8 @@ export class SinnohWorldEngine {
     this.activeCombatPresentation = null;
     this.aiPendingDecision = null;
     this.cutsceneWalks = [];
+    this.cutsceneGestures = [];
+    this.activeSpeakerUid = null;
 
     this.audio.playBGM(this.currentMap.bgm);
 
@@ -799,12 +815,12 @@ export class SinnohWorldEngine {
     // Current Map NPCs (Supports both Human Characters & 4-Way Pokémon Campfire Companions, synced to live evolved form!)
     for (const npc of this.currentMap.npcs) {
       let resolvedSpeciesId = npc.speciesId;
+      let resolvedCompanionId: string | undefined;
       if (resolvedSpeciesId) {
-        const tagMatch = npc.nameTag?.match(/·([^ [·]+)/);
-        const callSign = tagMatch?.[1];
-        if (callSign) {
-          const liveMon = this.campaign.roster.find((r) => r.nickname?.startsWith(`${callSign}·`));
-          if (liveMon) resolvedSpeciesId = liveMon.speciesId;
+        const compInfo = resolveLiveCompanionIdentity(npc.nameTag, [], this.campaign);
+        if (compInfo) {
+          resolvedSpeciesId = compInfo.speciesId;
+          resolvedCompanionId = compInfo.profile.companionId;
         }
       }
       const nu = spawnStageBattleUnit(
@@ -813,6 +829,7 @@ export class SinnohWorldEngine {
           isTrainer: !resolvedSpeciesId,
           trainerId: resolvedSpeciesId ? undefined : npc.charId,
           speciesId: resolvedSpeciesId ?? 'turtwig',
+          companionId: resolvedCompanionId,
           level: 10,
           x: npc.x,
           y: npc.y,
@@ -1127,7 +1144,8 @@ export class SinnohWorldEngine {
         speakerName: `阿土 (${sp.name})`,
         pokemonDexPortrait: sp.dexNo,
         side: 'left',
-        text: `（落回拒马木桩上抖了抖翅膀）……别往那边瞎转了。${msg}`,
+        gesture: 'double_hop',
+        text: `……别往拒马那边瞎转了！${msg}`,
       };
     } else if (hasDuanfeng) {
       const sp = SPECIES[hasDuanfeng.speciesId] ?? SPECIES.scyther;
@@ -1136,7 +1154,8 @@ export class SinnohWorldEngine {
         speakerName: `断风 (${sp.name})`,
         pokemonDexPortrait: sp.dexNo,
         side: 'left',
-        text: `（横起单镰抵在木栅前）${msg}`,
+        gesture: 'challenge_strike',
+        text: `且慢，前面木栅有哨卡！${msg}`,
       };
     } else {
       line = {
@@ -2567,27 +2586,173 @@ export class SinnohWorldEngine {
     }
   }
 
+  public triggerUnitGesture(
+    unit: BattleUnit,
+    gesture: CutsceneGesture,
+    dirX = 0,
+    dirY = 0
+  ) {
+    this.cutsceneGestures = this.cutsceneGestures.filter((g) => g.unit.uid !== unit.uid);
+    unit.jumpArc = 0;
+    unit.lungeX = 0;
+    unit.lungeY = 0;
+
+    const duration =
+      gesture === 'double_hop' || gesture === 'challenge_strike'
+        ? 0.5
+        : gesture === 'cheer_hop'
+        ? 0.54
+        : gesture === 'recoil_back' || gesture === 'shiver'
+        ? 0.46
+        : 0.36;
+
+    if (gesture === 'challenge_strike') {
+      unit.animState = unit.isTrainer ? 'throw' : 'attack';
+      unit.animTimer = duration;
+    } else if (gesture === 'recoil_back') {
+      unit.animState = 'hurt';
+      unit.animTimer = duration;
+    }
+
+    this.cutsceneGestures.push({
+      unit,
+      gesture,
+      elapsed: 0,
+      duration,
+      dirX: Math.sign(dirX),
+      dirY: Math.sign(dirY),
+    });
+  }
+
+  private resolveDialogueSpeakerUnit(beat: StoryDialogueLine): BattleUnit | undefined {
+    if (beat.narration) return undefined;
+
+    // 1. Named Pokémon companion (matches live unit on battlefield / camp first!)
+    const compInfo = resolveLiveCompanionIdentity(beat.speakerName, this.units, this.campaign);
+    if (compInfo) {
+      if (compInfo.liveUnit) return compInfo.liveUnit;
+      const hiddenComp = this.units.find(
+        (u) =>
+          u.hp > 0 &&
+          !u.isTrainer &&
+          (u.companionId === compInfo.profile.companionId ||
+            u.name === compInfo.profile.callSign ||
+            u.name.startsWith(`${compInfo.profile.callSign}·`))
+      );
+      if (hiddenComp) return hiddenComp;
+    }
+
+    // 2. Hero leader
+    if (beat.charId === 'hero') {
+      return this.units.find((u) => u.isHeroLeader) ?? this.heroUnit;
+    }
+
+    // 3. Explicit focusActor when it matches the speaker's side or trainerId / speakerName
+    if (beat.focusActor && beat.focusActor !== 'hero_trainer') {
+      const explicit = this.units.find(
+        (u) => u.hp > 0 && (u.uid === beat.focusActor || u.npcId === beat.focusActor)
+      );
+      if (explicit) {
+        const sameSide =
+          (beat.side === 'right' && explicit.team === 'enemy') ||
+          (beat.side === 'left' && explicit.team !== 'enemy') ||
+          explicit.trainerId === beat.charId ||
+          (beat.speakerName && explicit.name.includes(beat.speakerName));
+        if (sameSide) return explicit;
+      }
+    }
+
+    // 4. Trainer character or Free-Roam NPC on screen matching charId / speakerName
+    if (beat.speakerName) {
+      const byName = this.units.find(
+        (u) =>
+          u.hp > 0 &&
+          (u.name === beat.speakerName ||
+            u.overheadQuestTag?.includes(beat.speakerName!))
+      );
+      if (byName) return byName;
+    }
+
+    const byTrainer = this.units.find(
+      (u) => u.hp > 0 && u.isTrainer && u.trainerId === beat.charId
+    );
+    if (byTrainer) return byTrainer;
+
+    if (this.worldPhase === 'free_roam') {
+      const npcDef = this.currentMap.npcs.find((n) => n.charId === beat.charId && !n.speciesId);
+      if (npcDef) {
+        const npcUnit = this.units.find((u) => u.npcId === npcDef.id);
+        if (npcUnit) return npcUnit;
+      }
+    }
+
+    return undefined;
+  }
+
   private applyBeatChoreography(beat: StoryDialogueLine) {
     const findActor = (key: string) =>
       this.units.find(
         (u) =>
           u.uid === key ||
+          u.npcId === key ||
+          u.companionId === key ||
           u.trainerId === key ||
           ((key === 'hero' || key === 'hero_trainer') && u.isHeroLeader)
       );
 
-    if (beat.focusActor) {
-      const target = findActor(beat.focusActor);
-      if (target) {
-        this.cursorX = target.x;
-        this.cursorY = target.y;
-        this.focusCameraOnCoord(target.x, target.y, false);
+    if (beat.narration) {
+      this.activeSpeakerUid = null;
+    }
+
+    const speakerUnit = this.resolveDialogueSpeakerUnit(beat);
+    if (speakerUnit) {
+      // Never let a speaking Pokémon remain invisible on the battlefield!
+      if (speakerUnit.hiddenInCutscene) {
+        speakerUnit.hiddenInCutscene = false;
+        speakerUnit.flashFrames = 10;
+        this.addVFX(
+          this.heroUnit.x,
+          this.heroUnit.y,
+          speakerUnit.x,
+          speakerUnit.y,
+          '#fff2a6',
+          'summon_beam',
+          0.5
+        );
+      }
+      this.activeSpeakerUid = speakerUnit.uid;
+    } else if (!beat.narration) {
+      this.activeSpeakerUid = null;
+    }
+
+    const explicitFocus = beat.focusActor ? findActor(beat.focusActor) : undefined;
+    const primaryFocus =
+      explicitFocus && beat.focusActor !== 'hero_trainer'
+        ? explicitFocus
+        : speakerUnit ?? explicitFocus;
+
+    if (primaryFocus) {
+      this.cursorX = primaryFocus.x;
+      this.cursorY = primaryFocus.y;
+      if (
+        speakerUnit &&
+        speakerUnit.uid !== primaryFocus.uid &&
+        Math.abs(speakerUnit.x - primaryFocus.x) + Math.abs(speakerUnit.y - primaryFocus.y) <= 10
+      ) {
+        this.focusCameraOnCoord(
+          (speakerUnit.x + primaryFocus.x) * 0.5,
+          (speakerUnit.y + primaryFocus.y) * 0.5,
+          false
+        );
+      } else {
+        this.focusCameraOnCoord(primaryFocus.x, primaryFocus.y, false);
       }
     }
 
     if (beat.moveActor) {
       const actor = findActor(beat.moveActor.actor);
       if (actor) {
+        actor.hiddenInCutscene = false;
         const oldX = actor.renderX ?? actor.x;
         const oldY = actor.renderY ?? actor.y;
         actor.facing =
@@ -2614,8 +2779,78 @@ export class SinnohWorldEngine {
       }
     }
 
+    // Expressive On-Screen Dialogue Acting: Mutual Facing + Gesture Hop/Strike/Recoil + Pixel Emote!
+    if (speakerUnit && !beat.narration) {
+      const isWalkingNow = this.cutsceneWalks.some((w) => w.unit.uid === speakerUnit.uid);
+      let listener: BattleUnit | undefined;
+      if (explicitFocus && explicitFocus.uid !== speakerUnit.uid) {
+        listener = explicitFocus;
+      } else if (this.worldPhase === 'free_roam') {
+        listener = speakerUnit.uid === this.heroUnit.uid ? undefined : this.heroUnit;
+      } else if (speakerUnit.team === 'enemy') {
+        listener = this.heroUnit;
+      } else {
+        const actionProbe = inferDialogueStageAction(beat);
+        if (actionProbe.gesture === 'challenge_strike' || actionProbe.gesture === 'recoil_back') {
+          listener = this.units
+            .filter((u) => u.team === 'enemy' && u.hp > 0 && !u.hiddenInCutscene)
+            .sort(
+              (a, b) =>
+                Math.abs(a.x - speakerUnit.x) +
+                Math.abs(a.y - speakerUnit.y) -
+                (Math.abs(b.x - speakerUnit.x) + Math.abs(b.y - speakerUnit.y))
+            )[0];
+        } else if (speakerUnit.uid !== this.heroUnit.uid) {
+          listener = this.heroUnit;
+        }
+      }
+
+      let dirX = 0;
+      let dirY = 0;
+      if (listener && (listener.x !== speakerUnit.x || listener.y !== speakerUnit.y)) {
+        dirX = Math.sign(listener.x - speakerUnit.x);
+        dirY = Math.sign(listener.y - speakerUnit.y);
+        if (!isWalkingNow) {
+          speakerUnit.facing = facingFromDelta(
+            listener.x - speakerUnit.x,
+            listener.y - speakerUnit.y,
+            speakerUnit.facing
+          );
+        }
+        // Nearby comrade / Hero turns attentively toward the speaker!
+        if (
+          listener.team === speakerUnit.team &&
+          Math.abs(listener.x - speakerUnit.x) + Math.abs(listener.y - speakerUnit.y) <= 5 &&
+          !this.cutsceneWalks.some((w) => w.unit.uid === listener!.uid)
+        ) {
+          listener.facing = facingFromDelta(
+            speakerUnit.x - listener.x,
+            speakerUnit.y - listener.y,
+            listener.facing
+          );
+        }
+      } else {
+        const fwd: Record<Facing, [number, number]> = {
+          0: [0, -1],
+          1: [1, 0],
+          2: [0, 1],
+          3: [-1, 0],
+        };
+        [dirX, dirY] = fwd[speakerUnit.facing];
+      }
+
+      const stageAct = inferDialogueStageAction(beat);
+      if (!isWalkingNow && !beat.summonActors) {
+        this.triggerUnitGesture(speakerUnit, stageAct.gesture, dirX, dirY);
+      }
+      if (stageAct.emote && !beat.emote) {
+        speakerUnit.emote = stageAct.emote;
+        speakerUnit.emoteTimer = 1.85;
+      }
+    }
+
     if (beat.emote) {
-      const actor = findActor(beat.emote.actor);
+      const actor = findActor(beat.emote.actor) ?? speakerUnit;
       if (actor) {
         actor.emote = beat.emote.mark;
         actor.emoteTimer = 2.0;
@@ -2737,6 +2972,7 @@ export class SinnohWorldEngine {
         if (b.summonActors || b.moveActor) this.applyBeatChoreography(b);
       }
       const cb = this.postDialogueCallback;
+      this.activeSpeakerUid = null;
       this.activeDialogue = [];
       this.dialoguePages = [];
       this.dialoguePageIdx = 0;
@@ -2749,6 +2985,12 @@ export class SinnohWorldEngine {
     if (this.dialoguePageIdx + 1 < this.dialoguePages.length) {
       this.audio.sfx('cursor');
       this.dialoguePageIdx++;
+      if (this.activeSpeakerUid) {
+        const spk = this.units.find((u) => u.uid === this.activeSpeakerUid);
+        if (spk && !this.cutsceneWalks.some((w) => w.unit.uid === spk.uid)) {
+          this.triggerUnitGesture(spk, 'talk_hop');
+        }
+      }
       this.callbacks.onUIUpdate();
       return;
     }
@@ -2760,6 +3002,7 @@ export class SinnohWorldEngine {
     this.audio.sfx('confirm');
     if (this.dialogueCursor + 1 >= this.activeDialogue.length) {
       const cb = this.postDialogueCallback;
+      this.activeSpeakerUid = null;
       this.activeDialogue = [];
       this.dialoguePages = [];
       this.dialoguePageIdx = 0;
@@ -3227,6 +3470,28 @@ export class SinnohWorldEngine {
                 }
                 spawned.hideOverheadBar = false;
                 spawned.wt = Math.round(getBaseTurnWT(spawned) * 0.45);
+                const backStep: Record<Facing, [number, number]> = {
+                  0: [0, 1],
+                  1: [-1, 0],
+                  2: [0, -1],
+                  3: [1, 0],
+                };
+                const [bx, by] = backStep[spawned.facing];
+                spawned.renderX = spawned.x + bx;
+                spawned.renderY = spawned.y + by;
+                spawned.animState = 'walk';
+                spawned.emote = '!';
+                spawned.emoteTimer = 1.6;
+                spawned.flashFrames = 10;
+                this.cutsceneWalks.push({
+                  unit: spawned,
+                  fromX: spawned.x + bx,
+                  fromY: spawned.y + by,
+                  toX: spawned.x,
+                  toY: spawned.y,
+                  prog: 0,
+                  speed: 2.8,
+                });
                 this.units.push(spawned);
               });
             }
@@ -3234,6 +3499,7 @@ export class SinnohWorldEngine {
               for (const rk of ev.removeActors) {
                 const rem = this.units.find((u) => u.uid === rk || u.companionId === rk);
                 if (rem) {
+                  this.addVFX(rem.x, rem.y, rem.x, rem.y, '#dce8f8', 'burst', 0.55);
                   rem.hp = 0;
                   rem.hiddenInCutscene = true;
                 }
@@ -3303,10 +3569,17 @@ export class SinnohWorldEngine {
                   this.addIconCallout(su.x, su.y, 'def_down');
                 }
                 su.flashFrames = 20;
+                this.triggerUnitGesture(
+                  su,
+                  'recoil_back',
+                  Math.sign(this.heroUnit.x - su.x),
+                  Math.sign(this.heroUnit.y - su.y)
+                );
                 this.addVFX(this.heroUnit.x, this.heroUnit.y, su.x, su.y, '#ffe058', 'bolt', 0.85);
                 this.addCallout(su.x, su.y, '剧情破甲!', '#ffe048');
               }
               if (shocked.length > 0) {
+                this.focusCameraOnCoord(shocked[0].x, shocked[0].y, false);
                 this.audio.sfx('superHit');
                 this.shakeTimer = 0.3;
                 this.showBattleNotice(sk.banner, sk.detail, 3.4);
@@ -3869,6 +4142,54 @@ export class SinnohWorldEngine {
       }
     }
     this.cutsceneWalks = this.cutsceneWalks.filter((cw) => cw.prog < 1);
+
+    // Animate Expressive Cutscene & Combat Sprite Gestures (Hops, Strikes, Lunges, Recoils, Shivers!)
+    for (const cg of this.cutsceneGestures) {
+      cg.elapsed += dt;
+      const p = Math.min(1, cg.elapsed / cg.duration);
+      const u = cg.unit;
+      if (p >= 1) {
+        u.jumpArc = 0;
+        u.lungeX = 0;
+        u.lungeY = 0;
+        continue;
+      }
+      switch (cg.gesture) {
+        case 'talk_hop':
+          u.jumpArc = Math.sin(p * Math.PI) * 11;
+          break;
+        case 'double_hop':
+          u.jumpArc = Math.abs(Math.sin(p * Math.PI * 2)) * 14;
+          break;
+        case 'cheer_hop':
+          u.jumpArc = Math.abs(Math.sin(p * Math.PI * 2)) * 13;
+          break;
+        case 'challenge_strike': {
+          const s = Math.sin(p * Math.PI);
+          u.jumpArc = s * 7;
+          u.lungeX = cg.dirX * s * 0.3;
+          u.lungeY = cg.dirY * s * 0.3;
+          break;
+        }
+        case 'step_forward': {
+          const s = Math.sin(p * Math.PI);
+          u.jumpArc = s * 4;
+          u.lungeX = cg.dirX * s * 0.2;
+          u.lungeY = cg.dirY * s * 0.2;
+          break;
+        }
+        case 'recoil_back': {
+          const s = Math.sin(p * Math.PI);
+          u.lungeX = -cg.dirX * s * 0.24;
+          u.lungeY = -cg.dirY * s * 0.24;
+          break;
+        }
+        case 'shiver':
+          u.lungeX = Math.sin(p * Math.PI * 6) * 0.1;
+          break;
+      }
+    }
+    this.cutsceneGestures = this.cutsceneGestures.filter((cg) => cg.elapsed < cg.duration);
 
     // Smooth GBA HP Bar Drain / Fill Interpolation (`displayHp -> hp`)
     for (const u of this.units) {
@@ -5139,7 +5460,7 @@ export class SinnohWorldEngine {
 
     const targetUnit = this.unitAt(tx, ty);
     const targetSuffix =
-      targetUnit && targetUnit.uid !== attacker.uid ? `（目标：${targetUnit.name}）` : '';
+      targetUnit && targetUnit.uid !== attacker.uid ? ` · 目标：${targetUnit.name}` : '';
 
     this.activeCombatPresentation = {
       kind: 'move',
@@ -5207,18 +5528,23 @@ export class SinnohWorldEngine {
     const effDt = dt * this.gameSpeed;
     seq.timer -= effDt;
 
-    // Stage 1: Attacker Directional Lunge Windup (0.68s)
+    // Stage 1: Attacker Directional Lunge / Self-Skill Hop Windup (0.68s)
     if (seq.stage === 'windup') {
       const p = Math.max(0, Math.min(1, 1 - seq.timer / 0.68));
       const dx = Math.sign(seq.tx - seq.attacker.x);
       const dy = Math.sign(seq.ty - seq.attacker.y);
       const lungeMag = Math.sin(p * Math.PI) * 0.34;
-      seq.attacker.lungeX = dx * lungeMag;
-      seq.attacker.lungeY = dy * lungeMag;
+      if (dx === 0 && dy === 0) {
+        seq.attacker.jumpArc = Math.sin(p * Math.PI) * 13;
+      } else {
+        seq.attacker.lungeX = dx * lungeMag;
+        seq.attacker.lungeY = dy * lungeMag;
+      }
 
       if (seq.timer <= 0) {
         seq.attacker.lungeX = 0;
         seq.attacker.lungeY = 0;
+        seq.attacker.jumpArc = 0;
         seq.stage = 'vfx_travel';
         seq.timer = 0.68;
 
@@ -5306,6 +5632,7 @@ export class SinnohWorldEngine {
         seq.attacker.animState = 'idle';
         seq.attacker.lungeX = 0;
         seq.attacker.lungeY = 0;
+        seq.attacker.jumpArc = 0;
         this.activeCombatPresentation = null;
 
         if (this.checkVictoryOrDefeat()) return;
@@ -5338,6 +5665,7 @@ export class SinnohWorldEngine {
     const target = this.unitAt(tx, ty);
     const def = ITEMS[itemId];
     if (!target || !def) return '使用完毕！';
+    this.triggerUnitGesture(target, 'cheer_hop');
 
     this.audio.sfx('heal');
     const parts: string[] = [];
@@ -5428,6 +5756,7 @@ export class SinnohWorldEngine {
       if (move.allyBuff) {
         if (sameSide) {
           this.audio.sfx('heal');
+          this.triggerUnitGesture(occ, 'cheer_hop');
           if (move.allyBuff === 'atk_spd') {
             const aOk = this.shiftUnitCombatStage(occ, 'atk', 1);
             const sOk = this.shiftUnitSpeedStage(occ, 1);
@@ -5469,6 +5798,7 @@ export class SinnohWorldEngine {
       // 2. Nostalgic Enemy Stat Debuff Moves (Strictly capped at -2 stages!)
       if (move.category === 'Status' && move.enemyDebuff) {
         if (!sameSide) {
+          this.triggerUnitGesture(occ, 'shiver');
           if (occ.abilityId === 'clear_body' && attacker.abilityId !== 'mold_breaker') {
             this.audio.sfx('weakHit');
             logs.push(`${occ.name} 的【恒净之躯】免疫了能力下降`);
@@ -5504,6 +5834,7 @@ export class SinnohWorldEngine {
       // 3. Direct Healing Moves (光合作用 / 治愈波动 / 急救喷雾)
       if (move.healPercent && move.category === 'Status') {
         if (sameSide) {
+          this.triggerUnitGesture(occ, 'cheer_hop');
           const gain = Math.max(4, Math.round((occ.maxHp * move.healPercent) / 100));
           occ.hp = Math.min(occ.maxHp, occ.hp + gain);
           this.audio.sfx('heal');
@@ -5517,6 +5848,7 @@ export class SinnohWorldEngine {
       // 4. Self-Buff Moves (缩入壳中 / 铁壁+2 / 剑舞+2 / 冥想 — Strictly capped at +2 stages!)
       if (move.selfBuff) {
         if (occ.uid === attacker.uid) {
+          this.triggerUnitGesture(attacker, 'cheer_hop');
           this.audio.sfx('heal');
           if (move.id === 'calm_mind') {
             const aOk = this.shiftUnitCombatStage(attacker, 'atk', 1);
@@ -5681,6 +6013,12 @@ export class SinnohWorldEngine {
       occ.flashFrames = 16;
       occ.animState = 'hurt';
       occ.animTimer = 0.55;
+      this.triggerUnitGesture(
+        occ,
+        'recoil_back',
+        Math.sign(attacker.x - occ.x),
+        Math.sign(attacker.y - occ.y)
+      );
       if (occ.team === 'enemy') occ.aiActivated = true;
 
       if (pv.typeTag === 'super' || isCrit) {
@@ -5973,11 +6311,15 @@ export class SinnohWorldEngine {
     syncUnitProgressToRoster(this.campaign, unit);
   }
 
-  private startNextEvolution(afterAction: 'finish_turn' | 'ai_turn') {
+  private startNextEvolution(afterAction: 'finish_turn' | 'ai_turn' | 'victory_summary') {
     const next = this.evolveQueue.shift();
     if (!next) {
-      if (afterAction === 'finish_turn') this.completeActiveUnitTurn();
-      else {
+      if (afterAction === 'victory_summary') {
+        this.mode = 'victory_summary';
+        this.callbacks.onUIUpdate();
+      } else if (afterAction === 'finish_turn') {
+        this.completeActiveUnitTurn();
+      } else {
         this.mode = 'ai_turn';
         this.callbacks.onUIUpdate();
       }
@@ -6069,6 +6411,9 @@ export class SinnohWorldEngine {
         this.startNextEvolution(this.resumeAfterEvolve);
       } else if (this.pendingMoveLearns.length > 0) {
         this.startNextMoveLearn(this.resumeAfterEvolve);
+      } else if (this.resumeAfterEvolve === 'victory_summary') {
+        this.mode = 'victory_summary';
+        this.callbacks.onUIUpdate();
       } else if (this.resumeAfterEvolve === 'finish_turn') {
         this.completeActiveUnitTurn();
       } else {
@@ -6077,11 +6422,14 @@ export class SinnohWorldEngine {
     }
   }
 
-  private startNextMoveLearn(afterAction: 'finish_turn' | 'ai_turn') {
+  private startNextMoveLearn(afterAction: 'finish_turn' | 'ai_turn' | 'victory_summary') {
     const next = this.pendingMoveLearns.shift();
     if (!next) {
       this.activeMoveLearn = null;
-      if (afterAction === 'finish_turn') {
+      if (afterAction === 'victory_summary') {
+        this.mode = 'victory_summary';
+        this.callbacks.onUIUpdate();
+      } else if (afterAction === 'finish_turn') {
         this.completeActiveUnitTurn();
       } else {
         this.advanceToNextInitiativeTurn(false);
@@ -6239,6 +6587,12 @@ export class SinnohWorldEngine {
     this.activeUnit = actor;
     this.cursorX = actor.x;
     this.cursorY = actor.y;
+    if (dec.destX !== actor.x || dec.destY !== actor.y) {
+      actor.facing = facingFromDelta(dec.destX - actor.x, dec.destY - actor.y, actor.facing);
+    } else if (dec.targetX !== undefined && dec.targetY !== undefined) {
+      actor.facing = facingFromDelta(dec.targetX - actor.x, dec.targetY - actor.y, actor.facing);
+    }
+    this.triggerUnitGesture(actor, 'talk_hop');
     this.focusCameraOnCoord(actor.x, actor.y, false);
     this.activeCombatPresentation = {
       kind: 'ai_spotlight',
@@ -6317,14 +6671,21 @@ export class SinnohWorldEngine {
     saveStore.save(this.campaign);
     this.audio.sfx('victory');
 
-    if (enc.victoryDialogue.length > 0) {
-      this.playDialogue(enc.victoryDialogue, () => {
+    const proceedToVictorySummary = () => {
+      if (this.evolveQueue.length > 0) {
+        this.startNextEvolution('victory_summary');
+      } else if (this.pendingMoveLearns.length > 0) {
+        this.startNextMoveLearn('victory_summary');
+      } else {
         this.mode = 'victory_summary';
         this.callbacks.onUIUpdate();
-      });
+      }
+    };
+
+    if (enc.victoryDialogue.length > 0) {
+      this.playDialogue(enc.victoryDialogue, proceedToVictorySummary);
     } else {
-      this.mode = 'victory_summary';
-      this.callbacks.onUIUpdate();
+      proceedToVictorySummary();
     }
     return true;
   }
@@ -6791,7 +7152,7 @@ export class SinnohWorldEngine {
         ? (u.renderH ?? this.tiles[u.y]?.[u.x]?.height ?? 1)
         : (this.tiles[u.y]?.[u.x]?.height ?? 1);
       const { sx, sy } = worldToScreenNDS(rx, ry, rh, W, H, this.cam, this.tiles);
-      const arc = isInterpolating ? (u.jumpArc ?? 0) : 0;
+      const arc = u.jumpArc ?? 0;
       const onWater = this.tiles[Math.round(ry)]?.[Math.round(rx)]?.terrain === 'water';
 
       // Anti-occlusion lateral stagger when two units occupy (x, y) and (x, y±1) so both full bodies peek out side-by-side!
@@ -6833,6 +7194,7 @@ export class SinnohWorldEngine {
           drawNDSUnit(ctx, u, sx, sy, arc, this.cam, this.tick, {
             isCurrentTurn,
             isTimelineHovered,
+            isSpeaking: this.mode === 'dialogue' && this.activeSpeakerUid === u.uid,
             occludeAlpha,
             offsetPxX,
           });

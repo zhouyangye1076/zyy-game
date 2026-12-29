@@ -30,7 +30,7 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
       {
         charId: 'barry',
         side: 'right',
-        text: '（低头把怀表盖子按开又合上，鞋尖全是雪水）戌时三刻了。从这儿翻东岭去真砂哨所搬救兵，来回最快也要一个半时辰。你先把地窖门钉死，别去桥头露面。',
+        text: '戌时三刻了，鞋里全是雪水。从这儿翻东岭去真砂哨所搬救兵，来回最快也要一个半时辰——你先把地窖门钉死，别去桥头露面！',
       },
       {
         charId: 'mom',
@@ -217,7 +217,7 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
             pokemonDexPortrait: 396,
             side: 'left',
             focusActor: 'ally_atu',
-            text: '（蹲在东桥栏杆上抖了抖焦黑的左翅尖）听见没，阿憨？人家只要麦子不烧果园。老头屋檐下那两颗干果我已经放窗台抵过宿费了，趁两翼还没包过来，钻南林子走人。',
+            text: '听见没，阿憨？人家只要麦子不烧果园。老头屋檐下那两颗干果我已经放窗台抵过宿费了，趁两翼还没包过来，赶紧钻南林子走人！',
           },
           {
             charId: 'blacksmith',
@@ -225,7 +225,7 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
             pokemonDexPortrait: 399,
             side: 'left',
             focusActor: 'ally_ahan',
-            text: '（拿前爪拍了拍刚糊满湿泥的西桥木桩）走不得哩。秦老爹咽气前交代过，西桥第三根桩芯子朽了，对岸那两只小拳石一齐踩上来桥就塌，明年村里拉粪车过不去河。',
+            text: '走不得哩，西桥桩刚糊满湿泥。秦老爹咽气前交代过，第三根桩芯子朽了，对岸那两只小拳石一齐踩上来桥就塌，明年村里拉粪车过不去河。',
           },
           {
             charId: 'blacksmith',
@@ -301,7 +301,7 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
                 pokemonDexPortrait: 401,
                 side: 'left',
                 focusActor: 'ally_aming',
-                text: '（教学·行动顺与草丛掩体）看屏幕最下方那排【行动顺】头像——谁速度高谁就先出手，行动完会变灰待机！站在【深草丛】里还能借草叶掩护减免受到的伤害哩！',
+                text: '【教学·行动顺与草丛掩体】看屏幕最下方那排【行动顺】头像——谁速度高谁就先出手，行动完会变灰待机！站在【深草丛】里还能借草叶掩护减免受到的伤害哩！',
               },
             ],
           },
@@ -314,7 +314,7 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
                 pokemonDexPortrait: 396,
                 side: 'left',
                 focusActor: 'ally_atu',
-                text: '（教学·地雷与集火收残）河面飞来两只小超音蝠！记住桥头的【圆柑地雷】只炸陆地敌人炸不着飞兵；攻击锁敌时按方向键可在射程内敌人间快速切换，优先集火把残血敌人清掉！',
+                text: '【教学·地雷与集火收残】河面飞来两只小超音蝠！记住桥头的【圆柑地雷】只炸陆地敌人炸不着飞兵；攻击锁敌时按方向键可在射程内敌人间快速切换，优先集火把残血敌人清掉！',
               },
             ],
             spawns: [
@@ -331,7 +331,7 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
                 pokemonDexPortrait: 399,
                 side: 'left',
                 focusActor: 'ally_ahan',
-                text: '（教学·查看属性与招式）稳住桥口就快赢啦！平时按 [Tab] 能切换左侧面板查看【能力数值 1/2 ↔ 招式威力 2/2】，按 [Q] 键还能快速查看对面敌军的情报！',
+                text: '【教学·查看属性与招式】稳住桥口就快赢啦！平时按 [Tab] 能切换左侧面板查看【能力数值 1/2 ↔ 招式威力 2/2】，按 [Q] 键还能快速查看对面敌军的情报！',
               },
             ],
           },
@@ -349,7 +349,7 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
             side: 'left',
             focusActor: 'hero_trainer',
             emote: { actor: 'hero_trainer', mark: '...' },
-            text: '（带着两名真砂民兵冲到桥南，盯着桥面上十四道焦黑的抓痕喘了半晌，默默把怀表塞回兜里）……还是慢了一刻半。',
+            text: '……桥面上全是焦黑抓痕……我带真砂哨兵翻岭赶回来，还是慢了一刻半。',
           },
           {
             charId: 'barry',
@@ -526,7 +526,7 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
         speakerName: '阿鸣 (圆法师)',
         pokemonDexPortrait: 401,
         side: 'left',
-        text: '（触角轻轻贴在松树皮上）雾里有十二双军靴……奇怪，最靠近水边那个人走路一点轻重变化都没有，像钟摆一样稳。',
+        text: '松树根底下传过来的震动不对……雾里有十二双军靴！奇怪，最靠近水边那个人走路一点轻重变化都没有，像钟摆一样稳。',
       },
     ],
     portals: [
@@ -615,7 +615,7 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
             speakerName: '阿土 (姆克儿)',
             pokemonDexPortrait: 396,
             side: 'left',
-            text: '（把一颗吃剩一半的橙橙果核踢进草丛里）……看什么？树洞里那个红角小不点怕吵，阿憨非让我飞低点别扇响松针，累死鸟了。',
+            text: '……看什么？树洞里那个红角小不点怕吵，阿憨非让我压低翅膀别扇响松针，累死鸟了。',
           },
         ],
       },
@@ -656,7 +656,7 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
             charId: 'cyrus',
             side: 'right',
             focusActor: 'vip_xiaoxing',
-            text: '（半蹲在杉树根前，手里托着一顶内衬铅片的灰色小兜帽，语调平缓得像在念图纸）湿苔藓挡不住低频脑波，小家伙。湖岸这十几个人心里想的是升迁、恐惧和昨天克扣的军粮，你的头角已经在渗血丝了。',
+            text: '湿苔藓挡不住低频脑波，小家伙。湖岸这十几个人心里想的是升迁、恐惧和昨天克扣的军粮，你的头角已经在渗血丝了——戴上这顶隔音铅帽吧。',
           },
           {
             charId: 'dawn',
@@ -679,7 +679,7 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
             pokemonDexPortrait: 399,
             side: 'left',
             focusActor: 'hero_trainer',
-            text: '（呼哧呼哧从芦苇丛钻出来，圆滚滚的背毛上挂满了苍耳刺，把一颗烤热的橙橙果搁在树根边）……可算赶上了。果子还热乎，捂在爪子里比石头暖和。',
+            text: '……呼哧、可算赶上了！俺怀里揣了颗刚烤热的橙橙果，捂在爪子里比石头暖和，小不点快尝尝。',
           },
           {
             charId: 'dawn',
@@ -687,7 +687,7 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
             pokemonDexPortrait: 280,
             side: 'left',
             focusActor: 'vip_xiaoxing',
-            text: '（伸向铅帽的指尖停在半空，缩回来轻轻碰了碰那颗带泥的温果子）……这只大狸猫跑得肺里火辣辣的，可是不苦。我不要戴你的灰帽子了。',
+            text: '……这颗果子暖乎乎的。大狸猫跑得肺里火辣辣的，可是心里一点也不苦……我不要戴你的灰铅帽了！',
           },
           {
             charId: 'cyrus',
@@ -708,7 +708,7 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
             pokemonDexPortrait: 280,
             side: 'left',
             focusActor: 'vip_xiaoxing',
-            text: '（教学·属性克制与远程法师）小心前面那两只岩石小拳石！它们物防很高，但怕【水系/草系】和【特攻】招式；我的【超能】念力还能克制超音蝠和不良蛙的【毒系】，隔着2格远程打不会挨反击，只是得请前排哥哥挡在我身前……',
+            text: '【教学·属性克制与远程法师】小心前面那两只岩石小拳石！它们物防很高，但怕【水系/草系】和【特攻】招式；我的【超能】念力还能克制超音蝠和不良蛙的【毒系】，隔着2格远程打不会挨反击，只是得请前排哥哥挡在我身前……',
           },
           {
             charId: 'riley',
@@ -716,7 +716,7 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
             pokemonDexPortrait: 123,
             side: 'left',
             focusActor: 'mentor_duanfeng_1',
-            text: '（从南面二层石崖阴影里探出半截缺刃的左臂，拿右镰背敲了敲松树干）嗓门那么大，把湖心鸟都惊飞了。下面穿棉袍的小子，水边浅滩泥软走不快，老夫替你盯南崖高坡的弓手，你带人把水泉口扎紧：',
+            text: '嗓门那么大，把湖心鸟都惊飞了！下面穿棉袍的小子，水边浅滩泥软走不快，老夫在南面二层石崖替你盯高坡弓手，你带人把水泉口扎紧：',
             choices: [
               {
                 label: '前卫立刻卡死灵泉西侧芦苇窄口，让小星退到泉眼回血【全军守备+1】',
@@ -759,7 +759,7 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
                 pokemonDexPortrait: 123,
                 side: 'left',
                 focusActor: 'mentor_duanfeng_1',
-                text: '（教学·陡峭山崖与石阶山口）看清老夫脚下这道南岸二层陡崖！陆地宝可梦爬不上陡壁，必须走东、西两处【石阶山口】才能登崖；只有我和阿土这种【飞行/飘浮】宝可梦能直接飞越悬崖！',
+                text: '【教学·陡峭山崖与石阶山口】看清老夫脚下这道南岸二层陡崖！陆地宝可梦爬不上陡壁，必须走东、西两处【石阶山口】才能登崖；只有我和阿土这种【飞行/飘浮】宝可梦能直接飞越悬崖！',
               },
             ],
           },
@@ -772,7 +772,7 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
                 pokemonDexPortrait: 280,
                 side: 'left',
                 focusActor: 'vip_xiaoxing',
-                text: '（教学·治疗支援与灵泉地形）湖面飞来两只超音蝠侦察兵！使用治疗、强化或伤药时，按方向键会自动在己方友军之间快速切换；踩在发光【灵泉】格上每回合还会自动回血！',
+                text: '【教学·治疗支援与灵泉地形】湖面飞来两只超音蝠侦察兵！使用治疗、强化或伤药时，按方向键会自动在己方友军之间快速切换；踩在发光【灵泉】格上每回合还会自动回血！',
               },
             ],
             spawns: [
@@ -789,7 +789,7 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
                 pokemonDexPortrait: 123,
                 side: 'left',
                 focusActor: 'mentor_duanfeng_1',
-                text: '（教学·头目围攻破甲）对面领队的魅力喵带【头目护甲】，单骑硬拼吃亏——先用降低防御的招式或属性克制招式围攻破甲，就能稳稳拿下！',
+                text: '【教学·头目围攻破甲】对面领队的魅力喵带【头目护甲】，单骑硬拼吃亏——先用降低防御的招式或属性克制招式围攻破甲，就能稳稳拿下！',
               },
             ],
           },
@@ -799,7 +799,7 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
             charId: 'mars',
             side: 'right',
             focusActor: 'hero_trainer',
-            text: '（一脚踢飞地上那顶沾了泥的灰铅帽，捂着发麻的手腕后退）……半小时前我在真砂海崖刚料理了一个横冲直撞的黄毛小子，你们双叶村的人怎么一个比一个难缠！撤回祝庆市！',
+            text: '可恶，手腕都被震麻了！半小时前我在真砂海崖刚料理了一个横冲直撞的黄毛小子，你们双叶村的人怎么一个比一个难缠！全队撤回祝庆市！',
           },
           {
             charId: 'dawn',
@@ -807,7 +807,7 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
             pokemonDexPortrait: 280,
             side: 'left',
             focusActor: 'hero_trainer',
-            text: '（蹲下来一点点替阿憨拔掉背毛上的苍耳刺）……你刚才说的黄毛哥哥，是不是总是看怀表？那姐姐身上有他宝可梦留下的烧焦味……他往东边真砂镇去了。',
+            text: '……阿憨哥哥背上沾了好多苍耳刺。你刚才说的黄毛哥哥，是不是总是看怀表？那姐姐身上有他宝可梦留下的烧焦味……他往东边真砂镇去了。',
           },
           {
             charId: 'riley',
@@ -815,7 +815,7 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
             pokemonDexPortrait: 123,
             side: 'right',
             focusActor: 'hero_trainer',
-            text: '（习惯性地抬起空荡荡的左半截前臂想去按刀柄，顿了一下又放下）行了，小娃娃有人照看，老夫也该往北摸摸银河团运煤车的底。',
+            text: '……咳，左臂空了这么些年，还总顺手去摸刀柄。行了，小娃娃有人照看，老夫也该往北摸摸银河团运煤车的底。',
           },
           {
             charId: 'hero',
@@ -955,7 +955,7 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
       {
         charId: 'barry',
         side: 'right',
-        text: '（看见你们进门，脸色僵了一瞬，从怀里摸出两瓶好伤药搁在桌角，眼睛却盯着窗外）……心齐湖你们守下来了？……桌上那两瓶药是我多领的，你们带着大牙狸和圆法师过202山谷走得慢，挨了炸别赖我没留药。',
+        text: '……心齐湖你们守下来了？……桌角那两瓶好伤药是我多领的，你们带着阿憨和阿鸣过202山谷走得慢，挨了炸别赖我没留药。',
       },
       {
         charId: 'barry',
@@ -967,7 +967,7 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
         speakerName: '小星 (拉鲁拉丝)',
         pokemonDexPortrait: 280,
         side: 'left',
-        text: '（看着阿驯快步出门的背影轻声说）他把怀表链子攥得勒进肉里了……他不是嫌阿憨大哥慢，他是怕自己又像双叶桥那天一样晚到半刻钟。',
+        text: '阿驯哥哥刚才把怀表链子攥得勒进肉里了……他不是嫌阿憨大哥慢，他是怕自己又像双叶桥那天一样晚到半刻钟。',
       },
     ],
     portals: [
@@ -1098,7 +1098,7 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
             speakerName: '阿憨 (大牙狸)',
             pokemonDexPortrait: 399,
             side: 'left',
-            text: '（正拿门牙把阿驯留下的伤药木塞咬松一点）阿驯少爷手肿着拧得太死，小星力气小肯定拔不开。俺先给它咬松半扣，战场上用着顺手。',
+            text: '阿驯少爷手肿着把伤药木塞拧得太死，小星力气小肯定拔不开。俺刚拿门牙给它咬松了半扣，战场上用着顺手。',
           },
         ],
       },
@@ -1167,7 +1167,7 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
             pokemonDexPortrait: 396,
             side: 'left',
             focusActor: 'hero_trainer',
-            text: '（压低翅膀掠过谷口，朝西北山梁努了努嘴）谷底押运队结的是重盾密集方阵，全挤在下面硬撞太亏——我刚引机动侧翼顺西坡羊肠小道摸上了【西北二层岩脊】，你们主力在南谷口吸住正兵，听哨声顺石阶俯冲夹击！',
+            text: '谷底押运队结的是重盾密集方阵，全挤在下面硬撞太亏——我刚引机动侧翼顺西坡羊肠小道摸上了【西北二层岩脊】，你们主力在南谷口吸住正兵，听哨声顺石阶俯冲夹击！',
           },
           {
             charId: 'grunt_m',
@@ -1183,7 +1183,7 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
             side: 'left',
             focusActor: 'hero_trainer',
             emote: { actor: 'hero_trainer', mark: '!' },
-            text: '（轻轻拽住阿憨正要拉雷弦的爪子）……最前头那条大岩蛇眼睛已经磨瞎了一只，它是替后面两只小拳石挡鞭子才自己爬到第一排来的。',
+            text: '阿憨哥哥先别拉雷弦……最前头那条大岩蛇眼睛已经磨瞎了一只，它是替后面两只小拳石挡鞭子才自己爬到第一排来的。',
           },
           {
             charId: 'blacksmith',
@@ -1293,7 +1293,7 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
             pokemonDexPortrait: 399,
             side: 'left',
             focusActor: 'hero_trainer',
-            text: '（拿铁钳卡进大岩蛇颈后的生锈卡扣，使劲一别崩断了铁销）……行了老哥，扣子松了。这铁箍内圈磨得全是干血痂，回东边山洞养着去吧。',
+            text: '咔嚓——行了老哥，颈后的生锈铁箍扣子别断了！内圈磨得全是干血痂，快回东边山洞养着去吧。',
           },
           {
             charId: 'blacksmith',
@@ -1419,7 +1419,7 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
       {
         charId: 'looker',
         side: 'right',
-        text: '（压低湿透的风衣领子从邮筒后闪出来）小声点，我是国际刑警【帅哥】。你们那个看怀表的朋友半个时辰前摸进北船坞想烧粮船，正撞上【镇星】和【伙星】调换岗哨的埋伏圈。',
+        text: '嘘，小声点，我是国际刑警【帅哥】。你们那个看怀表的朋友半个时辰前摸进北船坞想烧粮船，正撞上【镇星】和【伙星】调换岗哨的埋伏圈！',
       },
       {
         charId: 'looker',
@@ -1547,13 +1547,13 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
             charId: 'looker',
             side: 'left',
             focusActor: 'jub_saturn',
-            text: '（十字街口宵禁铁栅轰然落下，将先行探进北坊巷道的半数同伴与我的侦察哨隔在了北街！）当心！银河巡防队把南北街区切断了，北巷的伙伴先靠拢我，杀开中桥封锁往运河东岸突围！',
+            text: '当心！十字街口宵禁铁栅突然落下来，把先行探进北坊巷道的同伴隔在北街了！银河巡防队切断了南北街区，北巷的伙伴先靠拢我，杀开中桥封锁往运河东岸突围！',
           },
           {
             charId: 'saturn',
             side: 'right',
             focusActor: 'jub_saturn',
-            text: '（撑着一把黑布伞站在南街石阶上，翻开手里的防水登记簿）西岸滞留矿工三百一十二人，外加你们这支双叶乡勇。南北河堤我已经封死了，强行冲桥，伤亡率至少在七成以上。',
+            text: '登记簿上写得很清楚：西岸滞留矿工三百一十二人，外加你们这支双叶乡勇。南北河堤我已经封死了，强行冲桥，伤亡率至少在七成以上。',
           },
           {
             charId: 'saturn',
@@ -1568,7 +1568,8 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
             side: 'left',
             focusActor: 'hero_trainer',
             emote: { actor: 'hero_trainer', mark: '...' },
-            text: '（没吭声，趁阿憨盯着南街时悄悄解下自己身上的守护护符塞进阿鸣背袋里，低着头往桥西铁栏外迈了两步）……',
+            gesture: 'step_forward',
+            text: '……阿鸣哥，这枚守护护符先放在你背袋里……要是只要我一个人过去，就能换大家平安过河——',
           },
           {
             charId: 'riley',
@@ -1576,7 +1577,7 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
             pokemonDexPortrait: 123,
             side: 'left',
             focusActor: 'ally_duanfeng_bridge',
-            text: '（右镰刀鞘横过来轻轻挡在小星脑门前，把她拨回阿憨身后）鞋带散了就蹲下系，乱走什么。这位管账的大人，十年前黑金矿务局跟老夫谈抚恤煤的时候，也是拿这么一本厚册子哄人的。',
+            text: '站住，鞋带散了就退回阿憨身后系好，乱走什么！这位管账的大人，十年前黑金矿务局跟老夫谈抚恤煤的时候，也是拿这么一本厚册子哄人的。',
           },
           {
             charId: 'mars',
@@ -1640,7 +1641,7 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
                 speakerName: '断风 (独镰飞天螳螂)',
                 pokemonDexPortrait: 123,
                 side: 'left',
-                text: '（伸手从怀里摸出一块包着油布的旧磨刀石，隔着桥栏抛进你怀里）小子，替老夫揣两天，运河水太腥，泡过的油石磨不出快刀。',
+                text: '接着老夫这块油布磨刀石！替我揣两天——运河水太腥，泡过的油石可磨不出快刀！',
               },
               {
                 charId: 'riley',
@@ -1709,7 +1710,7 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
             side: 'right',
             focusActor: 'hero_trainer',
             emote: { actor: 'hero_trainer', mark: '...' },
-            text: '（从东岸芦苇暗渠里爬上来，双手拧着湿透的围巾，指节发白）……船坞那张换班表是镇星昨天下午刚改的。我如果多等半刻钟跟你核对电台本子，前辈根本不用去拔那根桥销。',
+            text: '……我刚顺东岸芦苇暗渠爬上来。船坞那张换班表是镇星昨天下午刚改的——我如果多等半刻钟跟你核对电台本子，前辈根本不用去拔那根桥销。',
           },
           {
             charId: 'hero',
@@ -1721,7 +1722,7 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
             charId: 'barry',
             side: 'right',
             focusActor: 'hero_trainer',
-            text: '（往后退了半步，把手背到身后）……搁你包里吧。我现在手抖，拿不稳前辈的东西。黑金城北坡有一条运煤野道，我去摸镇星煤车的哨位——没把今天欠下的账算清之前，我先不回队里吃锅饭。',
+            text: '……那块油石先搁你包里吧，我现在手抖，拿不稳前辈的东西。黑金城北坡有一条运煤野道，我去摸镇星煤车的哨位——没把今天欠下的账算清之前，我先不回队里吃锅饭。',
           },
           {
             charId: 'blacksmith',
@@ -1933,7 +1934,7 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
             speakerName: '阿鸣 (圆法师)',
             pokemonDexPortrait: 401,
             side: 'left',
-            text: '（轻轻摩挲着小星塞进他袋子里的守护护符）……在祝庆桥上我腿抖得迈不开步子，小星比我还小，却想着一个人去换大家……下一仗我一定站到她斜前头那一格去。',
+            text: '……在祝庆桥上我腿抖得迈不开步子，小星比我还小，却把守护护符塞给我、想着一个人去换大家……下一仗我一定站到她斜前头那一格去。',
           },
         ],
       },
@@ -1974,7 +1975,7 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
             pokemonDexPortrait: 66,
             side: 'right',
             focusActor: 'trial_tiequan',
-            text: '（正蹲在青石碑后拿缠麻布的拳峰一锤一锤修补碑文，鼻子嗅了嗅空气里的油石味，猛地转过身）……黑金青石场的桐油磨刀石。这味道全神奥只有两个人用。',
+            text: '……谁在后头？！你们身上有黑金青石场的桐油磨刀石味——这味道全神奥只有两个人用！',
           },
           {
             charId: 'maylene',
@@ -2087,7 +2088,7 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
             charId: 'looker',
             side: 'left',
             focusActor: 'hero_trainer',
-            text: '（把那本泛黄的《三号井抚恤煤底册》摊在香案石阶上）自己看第三页最后一行吧，铁拳。你瞎眼的养母李婆婆这十年每月领的四十斤过冬炭，担保人栏里按的不是矿主的章，是断风签下「擅离闸口」自毁名声换来的契书。',
+            text: '这本《三号井抚恤煤底册》第三页最后一行，你自己看吧，铁拳。你瞎眼的养母李婆婆这十年每月领的四十斤过冬炭，担保人栏里按的不是矿主的章，是断风签下「擅离闸口」自毁名声换来的契书。',
           },
           {
             charId: 'looker',
@@ -2102,7 +2103,8 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
             side: 'right',
             focusActor: 'hero_trainer',
             emote: { actor: 'hero_trainer', mark: '...' },
-            text: '（盯着底册上那枚缺了左半边纹路的红手印看了很久，一言不发转回青石碑背面，用渗血的大拇指一点点磨平了自己十年前在「断风」二字上凿出的那道深叉）……',
+            gesture: 'shiver',
+            text: '……底册上那枚红手印，缺了左半边纹路……这十年，俺竟一直在青石碑背面拿凿子刻错他的名字……',
           },
           {
             charId: 'maylene',
@@ -2110,7 +2112,7 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
             pokemonDexPortrait: 66,
             side: 'left',
             focusActor: 'hero_trainer',
-            text: '（走进祠堂抱出一只焊着玄铁旧徽记的厚铁筒系在主将背上，声音哑得像砂纸）……铁筒里的蛋十年没动静了，刚才你们上石阶时在里头敲了一下。……东面黑金城的石头门，俺替你们砸。全队的重行李也归俺背。',
+            text: '……祠堂这只焊着玄铁旧徽记的保温铁筒，请主将背上吧。里头的蛋十年没动静了，刚才你们上石阶时在里头敲了一下。东面黑金城的石头门俺替你们砸，全队的重行李也归俺背。',
           },
         ],
         units: [
@@ -2199,7 +2201,7 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
         speakerName: '铁拳 (腕力)',
         pokemonDexPortrait: 66,
         side: 'left',
-        text: '（没吭声，一个人走到队头把挡在路中间的半截破矿车推到沟边）……南面井口有两块重力压石，俺和草根大哥去推。先把井底下的瓢太捞上来，再去东边砸镇星那座三层石头城。',
+        text: '……挡路的破矿车俺推沟边去了。南面井口有两块重力压石，俺和阿憨大哥去推。先把井底下的瓢太捞上来，再去东边砸镇星那座三层石头城。',
       },
     ],
     portals: [
@@ -2332,7 +2334,7 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
             speakerName: '铁拳 (腕力)',
             pokemonDexPortrait: 66,
             side: 'left',
-            text: '（蹲在地上替阿憨把背袋里的五颗圆柑雷码齐，又把最沉的水囊挪到自己肩上）……别瞅俺，俺力气多得没处使。',
+            text: '……圆柑雷俺替阿憨哥码齐了，最沉的水囊也放俺肩上就行。别瞅俺，俺力气多得没处使。',
           },
         ],
       },
@@ -2377,13 +2379,13 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
             pokemonDexPortrait: 66,
             side: 'left',
             focusActor: 'hero_trainer',
-            text: '（一拳砸开东侧通风铁箅，朝熔岩裂隙对岸挥手）井底中央被岩浆沟劈成了两半，挤在一条巷道里施展不开！我领侧翼分队从北梯上【东侧二层高岩台】绕过去，你们走西面主矿轨，到南头铁闸汇合救瓢太！',
+            text: '东侧通风铁箅砸开了！井底中央被岩浆沟劈成了两半，挤在一条巷道里施展不开——我领侧翼分队从北梯上【东侧二层高岩台】绕过去，你们走西面主矿轨，到南头铁闸汇合救瓢太！',
           },
           {
             charId: 'roark',
             side: 'left',
             focusActor: 'vip_roark',
-            text: '（摘下被煤烟熏黑的红头盔擦了把汗，拿铁钎死死别住通风暗道的齿条）老张叔带最后一班矿工过通风井了……大岩蛇，再替我顶三刻钟，别叫火炮震塌了头顶这根旧横梁。',
+            text: '通风暗道的齿条我已经拿铁钎别死了，老张叔正带最后一班矿工撤离……大岩蛇，再替我顶三刻钟，绝不能叫火炮震塌头顶这根旧横梁！',
           },
           {
             charId: 'grunt_f',
@@ -2467,7 +2469,7 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
                 pokemonDexPortrait: 447,
                 side: 'left',
                 focusActor: 'hero_trainer',
-                text: '（揉了揉第一次见火光的眼睛，抬头望向南端那根焦黑的旧铁梁，又歪头听了听铁拳胸口的心跳）……铁筒外面总算不吵了。南头扶着铁钎的那个人，心跳跟十年前把我塞进筒里那双手一模一样。',
+                text: '……铁筒外面总算不吵了。南头扶着铁钎的那个人，心跳跟十年前把我塞进筒里那双手一模一样！',
               },
               {
                 charId: 'riley',
@@ -2514,7 +2516,7 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
             charId: 'roark',
             side: 'left',
             focusActor: 'hero_trainer',
-            text: '（看着地上滚落的保温旧铁筒，指尖摸过上面模糊的「玄铁」刻字，眼圈微红却忍住没掉泪）……当年断风前辈把我放在矿医院台阶上就走了，连这只铁筒被他藏在哪座山神祠里都没留话。',
+            text: '……这只保温铁筒上还刻着模糊的「玄铁」二字。当年断风前辈把我放在矿医院台阶上就走了，连铁筒藏在哪座山神祠里都没留话。',
           },
           {
             charId: 'roark',
@@ -2611,19 +2613,19 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
             charId: 'roark',
             side: 'left',
             focusActor: 'ally_roark_siege',
-            text: '（压低矿灯指了指北面城垣暗门）山岳炮垒正阶摆了密集盾墙，全挤南门太吃亏——入战前我已按矿工检修暗道，把你们的奇袭分队引到了【北角楼石阶口】，待会儿南北双梯齐登破阵！',
+            text: '看北面那扇城垣暗门！山岳炮垒正阶摆了密集盾墙，全挤南门太吃亏——入战前我已按矿工检修暗道，把你们的奇袭分队引到了【北角楼石阶口】，待会儿南北双梯齐登破阵！',
           },
           {
             charId: 'saturn',
             side: 'right',
             focusActor: 'citadel_saturn',
-            text: '（站在三层石坛边缘低头核对怀表）比预计晚了一刻钟。看来三号井的督战队没顶住。传令拉响北塔烟筒，叫外围巡逻骑队提前回援——嗯？引火簧怎么卡住了？',
+            text: '比预计晚了一刻钟，看来三号井的督战队没顶住。传令拉响北塔烟筒，叫外围巡逻骑队提前回援——嗯？引火簧怎么卡住了？',
           },
           {
             charId: 'barry',
             side: 'right',
             focusActor: 'citadel_saturn',
-            text: '（手腕拴在旗杆石座上，靴底踩着半截崩断的铜皮带扣，抬头冲城下喊，声音沙哑却极稳）北塔烟筒被我拿鞋扣别死了，外头骑兵至少要晚四个回合才听得见动静！',
+            text: '别费劲了！北塔烟筒已经被我拿铜鞋扣别死了，外头骑兵至少要晚四个回合才听得见动静！',
           },
           {
             charId: 'barry',
@@ -2644,7 +2646,7 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
             pokemonDexPortrait: 399,
             side: 'left',
             focusActor: 'hero_trainer',
-            text: '（从包里摸出阿驯在真砂留下的那瓶拧松了木塞的好伤药揣在胸口）那少爷这回报的钟点准得很。主将，中门红雷咱们不踩，顺南北石阶一步步往上凿：',
+            text: '阿驯少爷这回报的钟点准得很，他在真砂留下的那瓶好伤药俺一直揣在胸口呢！主将，中门红雷咱们不踩，顺南北石阶一步步往上凿：',
             choices: [
               {
                 label: '南北双梯齐头并进，铁拳与苍牙分拆两翼重盾抢占二层炮台【全军铁壁+1】',
@@ -2710,7 +2712,7 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
                 pokemonDexPortrait: 123,
                 side: 'left',
                 emote: { actor: 'hero_trainer', mark: '!' },
-                text: '（北城墙根的铁篦子哐当一声从底下顶翻，缠着半身湿麻布的青色身影翻上二层垛口，右镰顺势削断了毒蔷薇身前的射击架）……咳，这老排水沟十年没清淤，差点把老夫憋死在里头。',
+                text: '……咳，北城墙根这条老排水沟十年没清淤，差点把老夫憋死在里头！二层垛口的射击架我替你们削断了！',
               },
               {
                 charId: 'maylene',
@@ -2718,7 +2720,8 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
                 pokemonDexPortrait: 66,
                 side: 'left',
                 focusActor: 'hero_trainer',
-                text: '（站在石阶半腰浑身一僵，拳头攥得咔吧响，嘴唇哆嗦了半天只憋出一句）……师、师兄……李婆婆今年的四十斤冬炭，昨天刚送到屋里……',
+                gesture: 'shiver',
+                text: '……师、师兄……李婆婆今年的四十斤冬炭，昨天刚送到屋里……',
               },
               {
                 charId: 'riley',
@@ -2778,13 +2781,13 @@ export const BOOK1_MAPS: SinnohMapDef[] = [
             charId: 'saturn',
             side: 'right',
             focusActor: 'hero_trainer',
-            text: '（看着插上三层石座的连队旗帜，合上湿透的登记簿）……高炉精煤已经分三批运过花苑谷地了，这座空壳矿城留给你们也罢。全员按第二预案撤往【百代军政署】。',
+            text: '……连三层石座也守不住了么。高炉精煤已经分三批运过花苑谷地了，这座空壳矿城留给你们也罢。全员按第二预案撤往【百代军政署】！',
           },
           {
             charId: 'barry',
             side: 'left',
             focusActor: 'hero_trainer',
-            text: '（锁链斩开后揉着发紫的脚踝站起来，接过阿憨递回来的那瓶咬松了木塞的伤药，愣了一下，低头小声说了句）……谢了，木塞挺好拔的。',
+            text: '……锁链总算斩开了。多谢你让阿憨递回来这瓶伤药——木塞咬松过，单手挺好拔的。',
           },
           {
             charId: 'barry',

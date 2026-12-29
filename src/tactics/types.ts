@@ -284,7 +284,7 @@ export interface UnitMoveSlot {
   maxPP: number;
 }
 
-export type UnitEmote = '!' | '?' | '...' | '怒' | '♪';
+export type UnitEmote = '!' | '?' | '...' | '怒' | '♪' | '汗' | '♥';
 
 export type AIRole = 'vanguard' | 'guard' | 'boss';
 
